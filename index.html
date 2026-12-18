@@ -221,19 +221,46 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
 .fxt.t{top:12%;font-size:17px;background:#2a2110;border:2px solid #f2b134;color:#f2b134}
 @keyframes fxp{from{transform:translateX(-50%) scale(.5);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 #sigset input[type=number]{width:70px}
+/* ===== Free Trial banner + Lock ===== */
+.trial{display:flex;align-items:center;gap:8px;margin:12px 0;padding:12px 10px 10px 6px;border-radius:22px;border:2.5px solid #f5c542;background:radial-gradient(120% 130% at 18% 25%,#1d56c8 0%,#0a2a6e 48%,#04122e 100%);box-shadow:0 0 22px rgba(245,197,66,.5),inset 0 0 28px rgba(42,163,255,.4);overflow:hidden}
+.trial .gb{flex:0 0 34%;max-width:140px;aspect-ratio:1/1.05;filter:drop-shadow(0 0 14px rgba(255,210,77,.6))}
+.trial .tb{flex:1;min-width:0;text-align:center}
+.trial .tt{font-family:Arial,"Segoe UI",system-ui,sans-serif;font-size:clamp(19px,6.2vw,30px);font-weight:900;color:#ffd34d;line-height:1.1;text-shadow:0 2px 6px #000}
+.trial .st{color:#f5c542;font-size:11px;letter-spacing:6px;margin:3px 0 1px}
+.trial .tl{font-weight:700;font-size:16px;color:#fff}
+.tm{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:6px}
+.tm div{flex:1;max-width:78px;background:#000;border:1.5px solid #5a5a66;border-radius:12px;padding:4px 0 2px}
+.tm b{display:block;font-size:clamp(22px,7.4vw,34px);color:#ffd34d;line-height:1.1;font-variant-numeric:tabular-nums}
+.tm small{font-size:11px;color:#fff}
+.tm i{font-style:normal;color:#fff;font-weight:900;font-size:22px}
+#lock{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.84);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#tgpop{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.lkc{width:100%;max-width:360px;text-align:center;border-radius:24px;padding:22px 16px;border:2px solid #f5c542;background:linear-gradient(#17110a,#050403);box-shadow:0 0 30px rgba(245,197,66,.45),inset 0 0 22px rgba(245,197,66,.08)}
+#tgpop .lkc{animation:pop2 .3s}
+.lkc h3{margin:10px 0 6px;color:#ffd34d;font-size:19px;line-height:1.4}
+.lkc p{margin:6px 0 14px;color:#e6dfc8;font-size:14px}
+.lkc .gs{width:76px;height:80px;margin:0 auto}
+.gift{display:block;width:150px;height:155px;margin:4px auto 8px;cursor:pointer;background:none;border:0;padding:0;animation:gfl 1.6s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(245,197,66,.85))}
+@keyframes gfl{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-8px) rotate(3deg) scale(1.07)}}
+#otp{width:100%;text-align:center;letter-spacing:12px;font-size:26px;background:#000;color:#ffd34d;border:2px solid #d9a21b;border-radius:14px;padding:12px;font-family:inherit}
+.lkerr{color:#ff5a5f;font-weight:700;min-height:24px;margin:8px 0;font-size:14px}
+.lkerr.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tgl{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#8fd0ff;font-weight:700;text-decoration:none}
+.tgl .pl{width:36px;height:36px;border-radius:50%;background:#2aa3ff;color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.lkc button.lnk{background:none;border:0;color:var(--mu);text-decoration:underline;font:inherit;font-size:13px;margin-top:12px;cursor:pointer}
+.fxc{z-index:120}.fxt{z-index:121}
 </style>
 </head>
 <body>
 <section id="login">
   <div id="lform" class="card">
     <div class="logoslot" style="align-self:center;width:150px"></div>
-    <form id="fReg" class="fv hide"><b>নতুন অ্যাকাউন্ট (Registration)</b>
-      <div class="warn" style="text-align:center">এই অ্যাপ ব্যবহার করতে Admin-এর অনুমতি লাগবে। অনুমতির জন্য Telegram-এ যোগাযোগ করুন:<br><a class="tg" style="margin-top:8px;color:#8fd0ff" href="https://t.me/qsmarufa" target="_blank" rel="noopener">✈ Admin Telegram Support · @qsmarufa</a></div>
+    <form id="fReg" class="fv hide"><b>নতুন অ্যাকাউন্ট তৈরি করুন</b>
       <input id="ru" placeholder="Username" autocapitalize="none" autocomplete="username" required>
-      <input id="rp" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password" required>
+      <input id="rp" type="password" placeholder="New Password" autocomplete="new-password" required>
       <input id="rp2" type="password" placeholder="Confirm Password" autocomplete="new-password" required>
-      <input id="rc" inputmode="numeric" maxlength="6" placeholder="Authenticator-এর ৬ সংখ্যার কোড" autocomplete="off" required>
-      <button>অ্যাকাউন্ট তৈরি করুন</button></form>
+      <button>Create Account</button></form>
     <form id="fLog" class="fv hide"><b>লগইন</b>
       <input id="lu" placeholder="Username" autocapitalize="none" autocomplete="username" required>
       <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
@@ -255,7 +282,7 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
   <div id="dash" class="dash"></div>
   <div id="provs" class="menu"></div>
   <div id="list" class="hide"><h1><button class="back" id="lback" aria-label="ফিরুন">←</button><span id="pname"></span></h1><div id="ctabs" class="tabs"></div><div id="menu"></div></div>
-  <a class="tgbar" href="https://t.me/qsmarufa" target="_blank" rel="noopener"><span class="pl"><i data-ic="plane" class="ico"></i></span><span>Admin Telegram Support</span><span class="un">@qsmarufa</span><i data-ic="chev" class="ico"></i></a>
+  <div id="trial" class="trial hide"><div class="gb" data-gift></div><div class="tb"><div class="tt">24 Hours Free Trial</div><div class="st">★ ★ ★</div><div class="tl">অবশিষ্ট সময়:</div><div class="tm"><div><b id="tH">24</b><small>ঘন্টা</small></div><i>:</i><div><b id="tM">00</b><small>মিনিট</small></div><i>:</i><div><b id="tS">00</b><small>সেকেন্ড</small></div></div></div></div>
   <div class="note"><i data-ic="bulb" class="ico"></i><div>এই অ্যাপ শুধু আপনার হাতে ঢোকানো ফল গোনে। কোনো ক্যাসিনো সাইটের সঙ্গে যুক্ত নয় এবং নিজে বাজি ধরে না।</div></div>
 
 <div id="offg">
@@ -371,6 +398,26 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
   <p class="muted">ইউরোপিয়ান Roulette (0–36)। RED/BLACK/ODD/EVEN-এ ১:১, একক নম্বরে ৩৫:১। ০ এলে RED/BLACK/ODD/EVEN হারে। কয়েন ভার্চুয়াল, আসল টাকা নয়।</p>
 </section>
 </main>
+<div id="lock" class="hide" role="dialog" aria-modal="true">
+  <div class="lkc" id="lkA">
+    <button type="button" class="gift" id="giftBtn" data-gift aria-label="Gift Box"></button>
+    <h3>আপনার ২৪ ঘণ্টার ফ্রি ট্রায়ালের সময় শেষ হয়েছে।</h3>
+    <p>এই অ্যাপ চালিয়ে যেতে গিফট বক্সে ক্লিক করুন।</p>
+  </div>
+  <div class="lkc hide" id="lkB">
+    <div class="gs" data-gift></div>
+    <h3>আপনার ফ্রি সময় শেষ!</h3>
+    <p>অ্যাপ ব্যবহার কন্টিনিউ করতে চাইলে এখানে আপনার গোপন কোড লিখুন।</p>
+    <form id="fAct" autocomplete="off">
+      <input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------" aria-label="6 digit code">
+      <div id="lkerr" class="lkerr" role="alert"></div>
+      <button class="pri" id="actBtn">Verify &amp; Activate</button>
+    </form>
+    <a class="tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener"><span>কোড জানতে এখানে ক্লিক করুন</span><span class="pl"><i data-ic="plane" class="ico"></i></span></a>
+    <div><button type="button" class="lnk" id="actBack">← ফিরুন</button></div>
+  </div>
+</div>
+<div id="tgpop" class="hide" role="dialog" aria-modal="true"><div class="lkc"><h3>অ্যাপটি পুনরায় চালু করতে Admin-এর সাথে যোগাযোগ করুন।</h3><a class="tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener"><span class="pl"><i data-ic="plane" class="ico"></i></span><span>Telegram</span></a><div><button type="button" class="lnk" id="tgx">বন্ধ করুন</button></div></div></div>
 <div id="mdl" class="hide"><div class="card" style="max-width:340px;width:100%;margin:0"><div id="mtx" style="margin-bottom:12px"></div><div class="tools"><button id="myes">হ্যাঁ</button><button id="mno">না</button></div></div></div>
 
 <script>
@@ -1297,6 +1344,7 @@ $('rNew').onclick=function(){ogS().rou=null;ogG('rou');save();RV.bets={};RV.stac
 $('offg').onclick=function(e){var t=e.target.closest('.ogt');if(t)location.hash=t.dataset.go};
 var OGH={'play-andar':'ogab','play-roulette':'ogrou'},curOG=null;
 function route(){
+  if(live_()&&lstate()==='locked'&&location.hash){location.hash='';return}
   var x=location.hash.slice(1),og=OGH[x]||null,was=curOG;
   if(was&&was!==og){if(was==='ogab')abLeave();else rouLeave()}
   route0();
@@ -1492,6 +1540,107 @@ function chkCode(code){
       for(var i=0;i<3;i++)if(l[i]===code&&st[i]>ls){try{localStorage.setItem('pattern-ai-ls',String(st[i]))}catch(e){}return true}
       return false})});
 }
+/* =====================================================================
+   Free Trial / App Lock / Device Authorization
+   CFG_API খালি = লোকাল মোড। worker.js ডেপ্লয় করে URL বসালে সার্ভার মোড চালু হয়।
+   ===================================================================== */
+var CFG_API='';
+var LKEY='pattern-ai-lic',TKEY='pattern-ai-tm',DAY=86400000,TRIAL=DAY,AUTHD=7*DAY,LIC={},SO=0,SYNCED=false,lastSt='',okBusy=false;
+try{LIC=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){LIC={}}
+function sL(){try{localStorage.setItem(LKEY,JSON.stringify(LIC))}catch(e){}}
+function rid(){try{return hex(crypto.getRandomValues(new Uint8Array(16)))}catch(e){return (Math.random().toString(16)+Date.now().toString(16)).replace(/\./g,'')}}
+/* নিরাপদ সময়: সার্ভারের সময় (পেলে), নইলে ঘড়ির সর্বোচ্চ দেখা মান। ঘড়ি পিছিয়ে দিলে সময় থেমে থাকে, ফিরে আসে না */
+function tnow(){
+  var n=Date.now()+(SYNCED?SO:0),m=0;
+  try{m=+localStorage.getItem(TKEY)||0}catch(e){}
+  if(n<m)return m;
+  if(n-m>5000){try{localStorage.setItem(TKEY,String(n))}catch(e){}}
+  return n;
+}
+function lstate(){
+  var n=tnow();
+  if(LIC.tk&&LIC.until&&n<LIC.until)return 'ok';
+  if(!LIC.t0||n<LIC.t0+TRIAL)return 'trial';
+  return 'locked';
+}
+function api(p,b){return fetch(CFG_API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function syncLic(){
+  if(!CFG_API||!A)return;
+  api('/status',{u:A.u,d:LIC.did,tok:LIC.tk||'',t0:LIC.t0}).then(function(r){
+    if(!r||!r.ok)return;
+    SO=r.now-Date.now();SYNCED=true;try{localStorage.setItem(TKEY,String(r.now))}catch(e){}
+    if(r.t0&&r.t0<LIC.t0)LIC.t0=r.t0;
+    if(r.until&&r.until>r.now){LIC.until=r.until}else{delete LIC.until;delete LIC.tk}
+    sL();lastSt='';applyLock();tick();
+  }).catch(function(){});
+}
+function ensureLic(){
+  if(!LIC.did)LIC.did=rid();
+  if(!LIC.t0)LIC.t0=tnow();
+  LIC.u=A&&A.u;sL();syncLic();
+}
+function activate(code){
+  if(CFG_API)return api('/activate',{u:A.u,d:LIC.did,code:code}).then(function(r){
+    if(r&&r.ok){LIC.tk=r.tok;LIC.until=r.until;SO=r.now-Date.now();SYNCED=true;try{localStorage.setItem(TKEY,String(r.now))}catch(e){}sL();return 'ok'}
+    return (r&&r.err==='rate')?'rate':'bad';
+  }).catch(function(){return 'net'});
+  return chkCode(code).then(function(ok){
+    if(!ok)return 'bad';
+    LIC.tk='local';LIC.until=tnow()+AUTHD;sL();return 'ok';
+  });
+}
+function applyLock(){
+  if(okBusy)return;
+  var st=lstate(),L=live_()&&st==='locked',ap=$('app');
+  $('lock').className=L?'':'hide';
+  $('trial').className=(st==='trial')?'trial':'trial hide';
+  if(L){ap.setAttribute('inert','');ap.setAttribute('aria-hidden','true');if(location.hash)location.hash=''}
+  else{ap.removeAttribute('inert');ap.removeAttribute('aria-hidden')}
+}
+function tick(){
+  if(!live_())return;
+  var st=lstate();
+  if(st!==lastSt){lastSt=st;applyLock()}
+  if(st==='trial'){
+    var left=Math.min(TRIAL,Math.max(0,LIC.t0+TRIAL-tnow())),s=Math.max(0,Math.ceil(left/1000)-1);
+    $('tH').textContent=p2(Math.floor(s/3600));$('tM').textContent=p2(Math.floor(s%3600/60));$('tS').textContent=p2(s%60);
+  }
+}
+setInterval(tick,1000);
+function giftSvg(u){return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="gr'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a52"/><stop offset="1" stop-color="#9a0712"/></linearGradient><linearGradient id="gg'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe68a"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs><rect x="14" y="46" width="72" height="44" rx="4" fill="url(#gr'+u+')"/><rect x="9" y="32" width="82" height="19" rx="4" fill="#d81f2b" stroke="#7a0610"/><rect x="44" y="32" width="12" height="58" fill="url(#gg'+u+')"/><path d="M50 32C34 10 16 22 30 30c6 3 13 2 20 2zM50 32C66 10 84 22 70 30c-6 3-13 2-20 2z" fill="url(#gg'+u+')" stroke="#8a5a08" stroke-width="1.2"/><circle cx="50" cy="31" r="5.5" fill="#ffd34d" stroke="#8a5a08"/></svg>'}
+[].forEach.call(document.querySelectorAll('[data-gift]'),function(e,i){e.innerHTML=giftSvg('g'+i)});
+var af=0,al=0;
+function lkFail(t){var er=$('lkerr');er.style.color='';er.textContent=t;er.classList.remove('shake');void er.offsetWidth;er.classList.add('shake');SND.play('lose')}
+function okFx(){
+  var er=$('lkerr');okBusy=true;er.style.color='#2fd47a';er.textContent='✓ Activation সফল!';
+  try{confetti();SND.play('win')}catch(x){}
+  setTimeout(function(){
+    okBusy=false;er.style.color='';er.textContent='';$('otp').value='';
+    $('lkB').classList.add('hide');$('lkA').classList.remove('hide');
+    lastSt='';applyLock();tick();
+  },1500);
+}
+$('giftBtn').onclick=function(){$('lkA').classList.add('hide');$('lkB').classList.remove('hide');$('lkerr').textContent='';setTimeout(function(){try{$('otp').focus()}catch(e){}},120)};
+$('actBack').onclick=function(){$('lkB').classList.add('hide');$('lkA').classList.remove('hide')};
+$('otp').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6)};
+$('fAct').onsubmit=function(e){
+  e.preventDefault();
+  var c=$('otp').value.trim(),btn=$('actBtn');
+  if(Date.now()<al){lkFail('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।');return}
+  if(!/^[0-9]{6}$/.test(c)){lkFail('আপনার দেওয়া কোডটি সঠিক নয়। আবার চেষ্টা করুন।');return}
+  btn.disabled=true;
+  activate(c).then(function(r){
+    btn.disabled=false;
+    if(r==='ok'){af=0;okFx()}
+    else if(r==='net')lkFail('সার্ভারের সঙ্গে যোগাযোগ হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।');
+    else if(r==='rate'){al=Date.now()+60000;lkFail('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।')}
+    else{if(++af>=5){af=0;al=Date.now()+60000}lkFail('আপনার দেওয়া কোডটি সঠিক নয়। আবার চেষ্টা করুন।')}
+  }).catch(function(){btn.disabled=false;lkFail('আপনার দেওয়া কোডটি সঠিক নয়। আবার চেষ্টা করুন।')});
+};
+/* Lock অবস্থায় Gift Box ছাড়া অন্য যেকোনো জায়গায় ক্লিক = Admin popup */
+$('lock').addEventListener('click',function(e){if(e.target===this){$('tgpop').className='';SND.play('warn')}});
+$('tgpop').addEventListener('click',function(e){if(e.target===this||e.target.id==='tgx')this.className='hide'});
+
 function msg(t){$('lmsg').textContent=t}
 function sv(v){['fReg','fLog','fFor'].forEach(function(x){$(x).className=x===v?'fv':'fv hide'});msg('')}
 function guard(){
@@ -1506,10 +1655,12 @@ $('fReg').onsubmit=function(e){
   var u=$('ru').value.trim().toLowerCase(),p=$('rp').value;
   if(u.length<3){msg('ইউজারনেম কমপক্ষে ৩ অক্ষর দিন।');return}
   if(!pwOk(p,$('rp2').value))return;
-  chkCode($('rc').value.trim()).then(function(ok){
-    if(!ok){bad('Authenticator কোড ভুল বা মেয়াদ শেষ। নতুন কোড দিন, আর ফোনের সময় Automatic আছে কিনা দেখুন।');return}
-    var salt=crypto.getRandomValues(new Uint8Array(16));
-    return hashPw(p,salt).then(function(h){A={u:u,s:hex(salt),h:h,on:true};sA();$('rp').value=$('rp2').value=$('rc').value='';fails=0;sv('fLog');msg('অ্যাকাউন্ট তৈরি হয়েছে। এবার লগইন করুন।')})}).catch(function(){bad('রেজিস্ট্রেশন হয়নি, আবার চেষ্টা করুন।')});
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  hashPw(p,salt).then(function(h){
+    A={u:u,s:hex(salt),h:h,on:true};sA();
+    LIC={u:u,did:rid(),t0:tnow()};sL();
+    $('rp').value=$('rp2').value='';fails=0;touch(true);open_();
+  }).catch(function(){bad('রেজিস্ট্রেশন হয়নি, আবার চেষ্টা করুন।')});
 };
 $('fLog').onsubmit=function(e){
   e.preventDefault();if(!guard())return;
@@ -1535,8 +1686,8 @@ function outNow(){try{localStorage.removeItem(LK)}catch(e){}location.hash='';loc
 function live_(){return !$('app').classList.contains('hide')}
 ['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){if(live_())touch()},true)});
 setInterval(function(){if(live_()&&!idleOk())outNow()},60000);
-document.addEventListener('visibilitychange',function(){if(live_()&&!idleOk())outNow()});
-function open_(){$('login').className='hide';$('app').className='';route()}
+document.addEventListener('visibilitychange',function(){if(live_()&&!idleOk())outNow();else if(live_()){tick();syncLic()}});
+function open_(){$('login').className='hide';$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
 $('logout').onclick=outNow;
 if(A&&!A.on){A=null;try{localStorage.removeItem(AK)}catch(e){}}
 if(A&&A.sec){delete A.sec;sA()}
