@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>AI WINNER</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet"><title>AI WINNER</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;--bg:#050403;--card:#0f0c07;--line:#5b4515;--tx:#fff4d6;--mu:#b5a578;--good:#2fd47a;--med:#f2b134;--no:#7d7794;
@@ -376,49 +376,670 @@ body.mm{line-height:1.3}
 .md2 button.on::after{content:"✓ চালু";font-size:10.5px;font-weight:800;color:#2fd47a;margin-top:2px}
 .mm .md2{gap:5px}.mm .md2 button{padding:6px 4px;border-radius:10px;border-width:1.5px}
 .mm .md2 .mi{font-size:18px}.mm .md2 b{font-size:12px}.mm .md2 small{font-size:9.5px}
+
+/* ===== AI WINNER · Red/Black theme (design only) ===== */
+:root{--bg:#050505;--card:#240909;--line:#6e1313;--tx:#fff;--mu:#c9a3a3;--red:#e5111b}
+body{background:#050505!important}
+main{padding-bottom:84px}
+.logoslot,.ht{display:none}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-12px -12px 12px;padding:12px;background:#0b0b0b;border-bottom:1px solid #2a2a2a;position:sticky;top:0;z-index:30}
+.burger{width:42px;height:42px;background:none;border:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;cursor:pointer}
+.burger i{display:block;height:3px;border-radius:2px;background:var(--red)}.burger i:nth-child(1),.burger i:nth-child(3){width:26px}.burger i:nth-child(2){width:20px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:24px;color:#fff;font-family:Arial,system-ui,sans-serif}
+.brand svg{width:34px;height:34px}.brand b{color:var(--red)}
+.hbs{display:flex}.hb{background:none!important;border:0!important;color:var(--red)!important;font-size:12px;font-weight:700;padding:4px 6px}
+.bnr{position:relative;height:150px;border-radius:14px;overflow:hidden;margin-bottom:10px;background:linear-gradient(120deg,#000 0%,#3b0508 55%,#b00d14 100%)}
+.bnr .s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 22px;opacity:0;animation:bn 12s infinite}
+.bnr .s:nth-child(3){animation-delay:4s}.bnr .s:nth-child(4){animation-delay:8s}
+.bnr small{font-size:13px;letter-spacing:1px;color:#ffd0d0}.bnr strong{font-size:32px;line-height:1.1;font-weight:900;color:#fff}.bnr strong b{color:#ff3b43}.bnr .s span{font-size:13px;color:#fff;opacity:.85;margin-top:4px}
+.bnr .c{position:absolute;right:-10px;top:-14px;font-size:120px;color:rgba(255,255,255,.1);font-weight:900}
+@keyframes bn{0%,4%{opacity:0;transform:translateX(16px)}10%,30%{opacity:1;transform:none}36%,100%{opacity:0}}
+.dots{display:flex;gap:8px;justify-content:center;margin:0 0 10px}.dots i{width:32px;height:3px;border-radius:2px;background:#444}.dots i:first-child{background:#ddd}
+.mq{display:flex;align-items:center;gap:10px;background:#1a1a1a;margin:0 -12px;padding:10px 12px;overflow:hidden;white-space:nowrap;font-size:14px;color:#ddd}
+.mq div{display:inline-block;animation:mq 24s linear infinite;padding-left:100%}@keyframes mq{to{transform:translateX(-100%)}}
+.cats{display:flex;overflow-x:auto;margin:0 -12px 12px;background:linear-gradient(#5c0a0e,#c40f16);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;min-width:92px;background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.cats button svg,.bnav svg,.drw svg{stroke:#fff;fill:none;stroke-width:1.6}.cats button svg{width:34px;height:34px}
+.cats button.on{background:#3a0508}
+.sec{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin:4px 0 12px}.sec::before{content:"";width:5px;height:28px;background:var(--red);border-radius:3px}
+#provs.menu{grid-template-columns:repeat(2,1fr);gap:10px}
+.gc.prov{background:#4a090c!important;border:0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;text-align:center;padding:10px}
+.gc.prov .plogo{font:900 30px Arial,sans-serif;color:#fff;line-height:1.1;margin-bottom:6px}.gc.prov .plogo.l{color:#ff3b43}
+.gc.prov b{font-size:15px;font-weight:600}.gc.prov .pill{font-size:12px;color:#ffc9c9}.gc.prov .chev{display:none}
+.gc{border:1px solid #5a0f12;background-color:#1c0707}
+.soon{display:none;text-align:center;padding:30px 12px;color:var(--mu);background:#160606;border-radius:10px;margin-bottom:12px}
+body[data-tab=casino] #offg,body[data-tab=casino] .sec.so,body[data-tab=table] #provs,body[data-tab=table] .sec.sc{display:none!important}
+body[data-tab=soon] #provs,body[data-tab=soon] #offg,body[data-tab=soon] .sec{display:none!important}body[data-tab=soon] .soon{display:block}
+body[data-pv="1"] .bnr,body[data-pv="1"] .dots,body[data-pv="1"] .mq,body[data-pv="1"] .cats,body[data-pv="1"] .sec,body[data-pv="1"] .soon{display:none!important}
+.note{border:1px solid #6e1313;background:#160606}.note .ico{color:var(--red)}
+.trial{background:linear-gradient(#4a090c,#160203)!important;border-color:var(--red)!important;box-shadow:none!important}.trial .tt{color:#fff!important}
+.oh span,.t2{background:none!important;-webkit-text-fill-color:#fff;color:#fff}.oh em{background:linear-gradient(90deg,transparent,var(--red))}.oh .ico{color:var(--red)}
+.ogt{border:2px solid var(--red)!important;box-shadow:none!important;background:linear-gradient(#3a0508,#0a0204)!important}
+.ogt .plb{background:linear-gradient(#ff3b43,#a60c13)!important;color:#fff!important}
+.ct.on{color:#fff!important;border-color:var(--red)!important;box-shadow:none!important;background:#3a0508!important}
+.ct{background:#160606!important;border-color:#5a0f12!important}
+.pri,#lform button{background:linear-gradient(#ff3b43,#b0101a)!important;color:#fff!important}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#111;border-top:1px solid #2a2a2a;padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav button{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:14px;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.bnav svg{width:26px;height:26px}.bnav button.on{color:#ff3b43}.bnav button.on svg{stroke:#ff3b43}
+body:not(.in) .bnav,body:not(.in) .drw,body:not(.in) #drwbg{display:none!important}
+#drwbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none}
+.drw{position:fixed;top:0;bottom:0;left:0;width:min(78vw,300px);background:#212121;z-index:71;overflow-y:auto;transform:translateX(-102%);transition:transform .22s}
+body.dopen .drw{transform:none}body.dopen #drwbg{display:block}
+.drw button{display:flex;align-items:center;gap:18px;width:100%;background:none;border:0;border-bottom:2px solid #3a3a3a;color:#fff;font:inherit;font-size:19px;padding:20px 18px;text-align:left;cursor:pointer}
+.drw svg{width:30px;height:30px;flex:0 0 30px}
+
+.bnr .gh{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:160/150;border-radius:0 14px 14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%);mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.bnr .c{display:none}.bnr .s{padding-right:140px}.bnr strong{font-size:26px}
+body:is([data-tab=slots],[data-tab=crash],[data-tab=arcade],[data-tab=lottery],[data-tab=fishing]) :is(#provs,#offg,.sec){display:none!important}
+body[data-tab=casino] #xl,body[data-tab=soon] #xl{display:none}
+body[data-x="1"] #home{display:none!important}
+#xl .xt,#xg .xt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.xt button{background:#4a090c;border:0;border-radius:8px;color:#fff;font:inherit;padding:16px 8px;text-align:center;cursor:pointer}.xt b{display:block;font-size:17px}.xt small{color:#ffc9c9}
+.xh{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:20px;font-weight:700}
+.xb{background:#160606;border:1px solid #5a0f12;border-radius:10px;padding:12px;margin-bottom:10px}
+.xv{display:flex;justify-content:space-between;align-items:center;font-size:15px}.xv b{color:#ffd34d;font-size:20px}
+.xr{min-height:76px;text-align:center;font-size:20px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.pc{display:inline-block;background:#fff;color:#111;border-radius:6px;padding:6px 8px;font-style:normal;font-weight:700;margin:0 3px}.pc.r{color:#d6202a}
+.xo{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-bottom:10px}
+.xo button,.xc button{background:#240909;border:2px solid #5a0f12;border-radius:10px;color:#fff;font:inherit;font-weight:700;padding:12px 4px;cursor:pointer}
+.xo button.on,.xc button.on{border-color:#ff3b43;background:#6a0b10}.xo small{display:block;font-weight:400;color:#ffc9c9}
+.xc{display:flex;gap:8px;margin-bottom:10px}.xc button{flex:1}
+.xg1{width:100%;border:0;border-radius:12px;padding:15px;font:inherit;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(#ff3b43,#b0101a);cursor:pointer;margin-bottom:10px}
+.xn{font-size:12px;color:var(--mu);text-align:center;margin-top:6px}.win{color:#2fd47a}.lose{color:#ff6b6b}
+.xs{font-size:44px;letter-spacing:8px}
+
+.mg{background:linear-gradient(#5b3f9a 0%,#b878b0 30%,#e79ab8 48%,#c0603f 49%,#8a3f2a 70%,#4a1f16 100%);margin:-12px;padding:12px 12px 14px;min-height:100vh;border-radius:0}
+.mg .tt{text-align:center;margin:6px auto 8px;width:78%;background:linear-gradient(#6b4527,#3c2412);border:3px solid #d9a74a;border-radius:14px;color:#ffd77a;font:900 24px/1.1 Georgia,serif;padding:8px;text-shadow:0 2px 0 #000}
+.mg .wy{text-align:center;color:#fff;font-weight:800;font-size:13px;letter-spacing:1px;margin-bottom:6px;text-shadow:0 1px 3px #000}
+.mgr{display:flex;gap:3px;background:#7a5a30;border:5px solid #c9a15a;border-radius:10px;padding:4px;height:300px}
+.mgr .rl{flex:1;display:flex;flex-direction:column;gap:2px}
+.mgr .cl{flex:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font:900 26px Georgia,serif;color:#fff;min-height:0;overflow:hidden}
+.mgr .cl.l{background:#f6efd8;color:#b8860b;text-shadow:0 1px 0 #fff}.mgr .cl.w{background:linear-gradient(#ffe27a,#c18a12);color:#5a2a00;font-size:15px}.mgr .cl.s{background:#6a2d9e}
+.mgb{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.mgb .st{flex:1.3;background:#e8e8e8;border:3px solid #d9a74a;border-radius:10px;text-align:center;color:#111;font-weight:800;padding:2px}
+.mgb .st small{display:block;background:#222;color:#fff;font-size:11px;border-radius:4px}.mgb .st div{display:flex;gap:4px;margin-top:2px}.mgb .st button{flex:1;border:0;border-radius:6px;background:#2e9a3a;color:#fff;font-size:16px;cursor:pointer}
+.mgb .sq{width:50px;border:3px solid #d9a74a;border-radius:10px;background:#2b5f9a;color:#fff;font-size:20px;cursor:pointer}.mgb .sq.on{background:#2e9a3a}
+.mgb .sp{flex:1.4;border:3px solid #d9a74a;border-radius:10px;background:linear-gradient(#4ccd52,#1f8a2a);color:#fff;font-size:34px;cursor:pointer}
+.mgf{display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:13px;margin-top:8px;text-shadow:0 1px 2px #000}
+.mgi{display:none;background:rgba(0,0,0,.75);color:#fff;border-radius:10px;padding:10px;font-size:12px;margin-top:8px}
+
+/* ===== Fan Tan নতুন ডিজাইন (শুধু #game.fan) ===== */
+#game.nd #finCard{background:none;border:0;box-shadow:none;padding:0;margin:0}
+#game.nd .fh{display:none}
+#game.fan .card{border-radius:18px;border:1.5px solid #8a6a1f}
+#game.fan #pills{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:nowrap;min-height:34px}
+#game.fan .ft{flex:1;min-width:0;font-size:16px;font-weight:800;color:#f5c542;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game.fan .fp{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 3px 4px;font-weight:800;flex:0 0 auto}
+#game.fan .fp i{font-style:normal;border-radius:999px;padding:1px 9px;font-size:12px;background:rgba(0,0,0,.28);color:#fff}
+#game.fan .fp b{font-size:16px;color:#fff;min-width:22px;text-align:center}
+#game.fan .fp.a{background:linear-gradient(#f0b930,#c98a12)}
+#game.fan .fp.b{background:linear-gradient(#4cc04a,#2f8a2c)}
+#game.fan #stbar{min-height:34px}
+#game.fan .bar{height:22px;margin:6px 0 4px;border-radius:11px}
+#game.fan .bar div{font-size:13px}
+#game.fan #road{min-height:156px;margin-top:6px!important}
+#game.fan .board{zoom:.88;height:174px;border-radius:14px}
+#game.fan .cell.f{font-size:13px}
+#game.fan .bd{width:15px;height:15px;top:-2px;right:-6px;font-size:10px;line-height:11px;color:#fff;border:2px solid #fff;font-style:normal;font-weight:800}
+#game.fan .bd.gok,#game.fan .bd.mok{background:#2a8cff;border-color:#fff}
+#game.fan .bd.gbad,#game.fan .bd.mbad{background:#e5262d;border-color:#2a8cff;color:#fff}
+#game.fan .lg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 4px;margin-top:8px;font-size:11px;color:#b5a578}
+#game.fan .lg span{display:flex;align-items:center;gap:5px;grid-column:span 2;white-space:nowrap;overflow:hidden}
+#game.fan .lg span.w{grid-column:span 3}
+#game.fan .lg i{width:16px;height:16px;flex:0 0 16px;border-radius:50%;margin:0;vertical-align:0}
+#game.fan .lg i.lo{background:radial-gradient(circle,#fff 0 26%,#9a9aa4 30%)}
+#game.fan .lg i.lx{background:#e5262d;border:2px solid #8a8a94}
+#game.fan .fsig{margin-bottom:10px}
+#game.fan .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+#game.fan .fc{position:relative;height:204px;border-radius:16px;border:2px solid #3b3556;background:#0a0805;padding:8px 5px 4px;text-align:center;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+#game.fan .fc::before{content:"";position:absolute;left:8%;right:8%;top:-2px;height:5px;border-radius:0 0 6px 6px;background:var(--ac)}
+#game.fan .fc.c1{--ac:#d9a21b;--tc:#2f8cff}
+#game.fan .fc.c2{--ac:#ff3d8f;--tc:#ff3d8f}
+#game.fan .fc.c3{--ac:#a45cff;--tc:#a45cff}
+#game.fan .ftl{font-weight:800;font-size:14px;margin-top:4px;color:var(--tc);white-space:nowrap}
+#game.fan .fpl{margin:4px 0 2px;background:linear-gradient(#f2c23a,#c98a12);color:#2a1c00;font-weight:800;font-size:12px;border-radius:999px;padding:1px 10px;min-width:44px}
+#game.fan .fcl{font-weight:800;font-size:12px;color:#8b86a0;white-space:nowrap}
+#game.fan .fcl.med{color:#f2b134}
+#game.fan .fcl.good{color:#2fd47a}
+#game.fan .fcl.stop{color:#ff6b6b}
+#game.fan .fdash{width:22px;height:3px;background:#555;margin:38px 0 10px;border-radius:2px}
+#game.fan .fnone{color:#8b86a0;font-size:14px;line-height:1.3;padding:0 4px}
+#game.fan .fbb{width:100%;display:flex;flex-direction:column;gap:4px;margin-top:5px}
+#game.fan .fb{height:28px;border-radius:10px;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid transparent}
+#game.fan .fb.big{background:linear-gradient(#e0ac2a,#8a6212)}
+#game.fan .fb.sm{background:linear-gradient(#2c7a35,#143d1a)}
+#game.fan .fb.dim{filter:saturate(.45) brightness(.6);color:#c9c9c9}
+#game.fan .fb.rec{height:34px;border-color:#fff4c2;box-shadow:0 0 12px rgba(255,225,120,.75)}
+#game.fan .fbar{width:100%;height:6px;border-radius:4px;background:#3a2d10;margin-top:6px;overflow:hidden}
+#game.fan .fbar i{display:block;height:100%;background:linear-gradient(90deg,#e0ac2a,#8a6212)}
+#game.fan .fstk{font-weight:800;font-size:14px;color:#fff;margin-top:2px}
+#game.fan .fen{display:flex;gap:4px;align-items:center;justify-content:center;margin-top:2px;font-size:11px;color:var(--mu)}
+#game.fan .fen button{border:1px solid #6b5320;background:#140f06;color:#fff;border-radius:8px;padding:1px 8px;font:inherit;font-size:11px;cursor:pointer}
+#game.fan .fen button.on{border-color:#f5c542;color:#f5c542;background:#3a2705}
+#game.fan .frs{border:2px solid #2fd47a;border-radius:16px;background:#0a0805;padding:6px 12px;height:86px;overflow-y:auto}
+#game.fan .frs h2{font-size:15px;margin:0 0 2px;color:#f5c542;display:block}
+#game.fan .frt{font-size:13px;line-height:1.45;color:#fff4d6}
+#game.fan .frt b{color:#f5c542}
+#game.fan #finCard{padding:10px 12px}
+#game.fan .fh h2{font-size:17px;margin:0 0 4px;display:block}
+#game.fan .fh .muted{font-size:12px;margin-bottom:8px}
+#game.fan #btns{gap:8px;margin-bottom:0}
+#game.fan #btns button{height:54px;border-radius:14px;font-size:20px;line-height:1.15;border:2px solid rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#game.fan #btns button small{display:block;font-size:11px;font-weight:700}
+/* ===== Fan Tan: ৩ সিগন্যাল কার্ড + ভিউ বদল ===== */
+#game.fan .fc{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#game.fan .fc.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 0 16px rgba(255,255,255,.14)}
+#game.fan .fb.od{background:linear-gradient(#ff5aa5,#a3175c)}
+#game.fan .fb.ev{background:linear-gradient(#22c2e3,#0d6f86)}
+#game.fan .fnum{display:flex;gap:4px;width:100%;margin-top:5px}
+#game.fan .fnum b{flex:1;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;border:2px solid #fff4c2;box-shadow:0 0 10px rgba(164,92,255,.7)}
+#game.fan .fbar.pk{background:#40122a}#game.fan .fbar.pk i{background:linear-gradient(90deg,#ff5aa5,#a3175c)}
+#game.fan .fbar.pu{background:#2a1a45}#game.fan .fbar.pu i{background:linear-gradient(90deg,#a45cff,#6b2fc4)}
+#game.fan #pills.wr{flex-wrap:wrap}
+#game.fan #pills.wr .ft{flex:1 1 100%}
+#game.fan .fp.o{background:linear-gradient(#ff5aa5,#a3175c)}
+#game.fan .fp.e{background:linear-gradient(#22c2e3,#0d6f86)}
+#game.fan .fp.s{flex:1;justify-content:space-between;padding:3px 8px 3px 3px}
+#game.fan .fp.n1{background:#3f9a3a}#game.fan .fp.n2{background:#2a8cff}#game.fan .fp.n3{background:#d49a22}#game.fan .fp.n4{background:#e5622d}
+#game.fan .bd.xoeok{background:#ff3d8f;border-color:#fff}
+#game.fan .bd.xoebad{background:#e5262d;border-color:#ff3d8f;color:#fff}
+#game.fan .bd.xnumok{background:#a45cff;border-color:#fff}
+#game.fan .bd.xnumbad{background:#e5262d;border-color:#a45cff;color:#fff}
+/* ===== কার্ড ছোট করা + হ্যাঁ/না স্পষ্ট ===== */
+#game.fan .fc{height:162px;padding:6px 4px 5px}
+#game.fan .ftl{font-size:13px;margin-top:2px}
+#game.fan .fcl{font-size:12px;margin:2px 0 1px}
+#game.fan .fbb{margin-top:3px;gap:3px}
+#game.fan .fb{height:22px;font-size:15px;border-radius:8px}
+#game.fan .fb.rec{height:27px}
+#game.fan .fnum{margin-top:3px}
+#game.fan .fnum b{height:28px;font-size:17px;border-radius:8px}
+#game.fan .fbar{display:none}
+#game.fan .fstk{font-size:12px;margin-top:2px}
+#game.fan .fdash{margin:8px 0 6px}
+#game.fan .fnone{font-size:13px}
+#game.fan .fen{flex-wrap:wrap;gap:3px;margin-top:auto;width:100%}
+#game.fan .fen>span{flex:0 0 100%;font-size:11px;font-weight:800;color:#f5c542}
+#game.fan .fen button{flex:1;height:26px;padding:0;border:2px solid #6b5320;border-radius:8px;background:#1a1408;color:#d8d0b8;font-size:13px;font-weight:800}
+#game.fan .fen button[data-en="1"].on{background:#1fa04a;border-color:#8ef0ae;color:#fff}
+#game.fan .fen button[data-en="0"].on{background:#c8323a;border-color:#ff9a9f;color:#fff}
+#game.fan .frs{height:78px}
+/* ===== সব গেমে একই ছোট ডিজাইন ===== */
+#game.fan .fh .muted{display:none}
+#game.fan .fh h2{font-size:15px;margin:0 0 6px}
+#game.nd #btns button{height:44px;font-size:16px;border-radius:12px}
+#game.fan .fgrid.one{grid-template-columns:1fr}
+#game.fan .fgrid.one .fc{height:auto;min-height:0;padding:8px 10px;align-items:stretch}
+#game.fan .fgrid.one .fbb{flex-direction:row;gap:8px}
+#game.fan .fgrid.one .fb,#game.fan .fgrid.one .fb.rec{flex:1;height:34px}
+#game.fan .fgrid.one .fdash{margin:4px auto}
+#game.fan .fgrid.one .fen{flex-wrap:nowrap;margin-top:6px}
+#game.fan .fgrid.one .fen>span{flex:0 0 auto;font-size:13px;align-self:center;padding-right:4px}
+#game.fan .fgrid.one .fen button{height:30px}
+#game.fan .fgrid.one .fstk{margin-top:6px}
+#game.fan .fgrid.one .frs{margin-top:0}
+/* ===== সিগন্যাল নদী (হিস্ট্রি) ===== */
+#cRiver .rvr{margin-bottom:8px}
+#cRiver .rvh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13px;margin-bottom:3px}
+#cRiver .rvh b{font-weight:800}
+#cRiver .rvp{font-weight:800;white-space:nowrap}
+#cRiver .rvp small{font-weight:600;color:var(--mu)}
+#cRiver .rvb{position:relative;overflow-x:auto;overflow-y:hidden;height:92px;background:#0a0805;border:1px solid #3b3556;border-radius:10px}
+#cRiver .rvb>div{position:relative;height:88px}
+#cRiver .rc{position:absolute;width:19px;height:19px;border-radius:50%;text-align:center;font:800 12px/19px sans-serif;color:#fff;font-style:normal}
+#cRiver .rc.w{background:#1fa04a}#cRiver .rc.l{background:#d3303a}#cRiver .rc.t{background:#6b7280}
+#cRiver .rc.m{opacity:.62;outline:1.5px dashed #fff;outline-offset:-2px}
+#cRiver .rvn{font-size:11px;color:var(--mu);margin-top:2px}
+#cRiver .rve{color:var(--mu);font-size:12px;padding:6px 2px}
+/* ===== Computer Mode: গেমের ভিতরেও ছোট ও ঘন ===== */
+.mm #game.fan .card{border-radius:12px;padding:8px}
+.mm #game.fan #pills{gap:5px;min-height:26px;margin-bottom:5px}
+.mm #game.fan .ft{font-size:12.5px}
+.mm #game.fan .fp{padding:2px 8px 2px 3px;gap:4px}
+.mm #game.fan .fp i{font-size:10px;padding:0 7px}
+.mm #game.fan .fp b{font-size:13px;min-width:18px}
+.mm #game.fan #stbar{min-height:0}
+.mm #game.fan .bar{height:17px;margin:4px 0 3px;border-radius:9px}
+.mm #game.fan .bar div{font-size:10.5px}
+.mm #game.fan #road{min-height:118px}
+.mm #game.fan .board{zoom:.72;height:150px;border-radius:10px}
+.mm #game.fan .cell.f{font-size:12px}
+.mm #game.fan .lg{font-size:10px;gap:3px 4px;margin-top:5px}
+.mm #game.fan .lg i{width:12px;height:12px;flex:0 0 12px}
+.mm #game.fan .fsig{margin-bottom:7px}
+.mm #game.fan .fgrid{gap:6px;margin-bottom:6px}
+.mm #game.fan .fc{height:128px;padding:4px 3px;border-radius:12px}
+.mm #game.fan .ftl{font-size:11px;margin-top:1px}
+.mm #game.fan .fcl{font-size:10.5px;margin:1px 0}
+.mm #game.fan .fb{height:18px;font-size:12px;border-radius:6px}
+.mm #game.fan .fb.rec{height:22px}
+.mm #game.fan .fnum b{height:22px;font-size:14px;border-radius:6px}
+.mm #game.fan .fstk{font-size:10.5px;margin-top:1px}
+.mm #game.fan .fdash{margin:5px 0 4px;height:2px}
+.mm #game.fan .fnone{font-size:11px}
+.mm #game.fan .fen>span{font-size:9.5px}
+.mm #game.fan .fen button{height:21px;font-size:11px;border-radius:6px;border-width:1.5px}
+.mm #game.fan .frs{height:62px;padding:4px 9px;border-radius:12px}
+.mm #game.fan .frs h2{font-size:12px}
+.mm #game.fan .frt{font-size:11px;line-height:1.35}
+.mm #game.fan #finCard{padding:6px 8px}
+.mm #game.fan .fh h2{font-size:12.5px;margin-bottom:4px}
+.mm #game.fan #btns{gap:5px}
+.mm #game.fan #btns button{height:38px;border-radius:10px;font-size:16px;border-width:1.5px}
+.mm #game.fan #btns button small{font-size:9px}
+.mm #game.nd #btns button{height:36px;font-size:14px}
+.mm #game.fan .fgrid.one .fc{height:auto;padding:5px 8px}
+.mm #game.fan .fgrid.one .fb,.mm #game.fan .fgrid.one .fb.rec{height:26px}
+.mm #game.fan .fgrid.one .fen button{height:24px}
+.mm #cRiver .rvb{zoom:.85}
+.mm #cRiver .rvh{font-size:12px}
+
+/* ===== Login / Sign up: Banglabet-style dark teal design (AI WINNER) ===== */
+body:not(.in){background:#131a1c!important}
+#login{display:block;min-height:100vh;padding:0;background:#131a1c;color:#fff}
+.lhd{position:relative;height:51px;background:#2d3b3e;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;color:#fff;border-bottom:1px solid #26343a}
+.lx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:none!important;border:0!important;color:#fff!important;font-size:24px!important;padding:0!important;margin:0!important;cursor:pointer}
+#login #lform{max-width:480px;margin:0 auto;padding:6px 22px 30px;background:none;border:0;box-shadow:none;border-radius:0;gap:0}
+.lbrand{display:flex;justify-content:center;margin:26px 0 30px}
+.lbrand svg{width:190px;height:auto}
+#login .fv{display:flex;flex-direction:column;gap:0}
+#login label{display:block;font-size:16px;font-weight:500;color:#fff;margin:18px 0 10px 2px}
+#login #lform input{width:100%;height:48px;background:#38494b;color:#fff;border:1px solid #455b5e;border-radius:8px;padding:0 16px;font:inherit;font-size:16px;outline:none;transition:border-color .15s}
+#login #lform input::placeholder{color:#5d7a7c}
+#login #lform input:focus{border-color:#d9a21b;box-shadow:none}
+#login .pwb{position:relative}
+#login .pwb input{padding-right:54px}
+#login #lform .eye{position:absolute;right:6px;top:0;bottom:0;width:46px;margin:0!important;padding:0!important;background:none!important;border:0!important;color:#6b8a8c!important;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#login .eye .sl{display:block}#login .eye.on .sl{display:none}#login #lform .eye.on{color:#b9cfd0!important}
+#login .rules{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+#login .rules li{display:flex;align-items:flex-start;gap:12px;color:#d8dfe0;font-size:15px;line-height:1.35}
+#login .rules li svg{flex:0 0 30px;color:#8e9a9a;margin-top:-3px}
+#login .rules li.ok svg{color:#2fd47a}
+#login .rules li.ok{color:#fff}
+#login .frow{display:flex;justify-content:flex-end;margin:12px 0 0}
+#login .frow.c{justify-content:center;margin:12px 0 0}
+#login #lform button.lnk{background:none!important;border:0;color:#e0a526!important;font:inherit;font-size:16px;font-weight:500;text-decoration:none;padding:4px 2px;margin:0;cursor:pointer}
+#login .frow.c button.lnk{color:#98a9aa!important;text-decoration:underline}
+#login #lform button.gold{width:100%;height:52px;margin:30px 0 0;border:0;border-radius:6px;background:#6b4f14!important;color:#a5946a!important;font:inherit;font-size:20px;font-weight:500;letter-spacing:0;cursor:pointer;transition:background .15s,color .15s}
+#login .frow+button.gold{margin-top:0}
+#login #fLog:valid button.gold,#login #fReg:valid button.gold,#login #fFor:valid button.gold{background:linear-gradient(#e6b32a,#c8921a)!important;color:#1a1204!important;font-weight:700}
+#login #lform button.gold:active{filter:brightness(.92)}
+#login #lform a{color:#e0a526}
+#login .warn{background:#2a2110;border:1px solid #5a4516;color:#f2d28a;border-radius:8px;padding:10px;font-size:13px;margin:16px 0 0}
+#lmsg{margin-top:18px;min-height:20px;text-align:center;font-size:14px;color:#e0a526}
+
+#login .phb{display:flex;align-items:center;height:48px;background:#38494b;border:1px solid #455b5e;border-radius:8px;padding:0 6px 0 12px;gap:10px}
+#login .phb:focus-within,#login .capb:focus-within input{border-color:#d9a21b}
+#login .phb:focus-within{border-color:#d9a21b}
+#login .phb .flg{display:flex;flex:0 0 26px}#login .phb .flg svg{width:26px;height:26px}
+#login .phb .cc{color:#fff;font-size:16px}
+#login .phb .dv{width:1px;height:26px;background:#52696c}
+#login #lform .phb input{border:0!important;background:none!important;height:44px;padding:0 6px;flex:1;min-width:0}
+#login .capb{position:relative}
+#login .capb input{padding-right:190px}
+#login .capb canvas{position:absolute;right:50px;top:50%;transform:translateY(-50%);width:92px;height:34px;background:#fff;border-radius:2px;cursor:pointer}
+#login #lform .caprf{position:absolute;right:4px;top:0;bottom:0;width:44px;margin:0!important;padding:0!important;background:none!important;border:0!important;color:#6b8a8c!important;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* ===== Home theme: Banglabet-style dark teal + gold (AI WINNER) ===== */
+:root{--bg:#131a1c;--card:#1d2729;--line:#3a4c50;--mu:#9fb2b4;--red:#e0a526}
+html,body,body.in{background:#131a1c!important}
+.card{background:#1d2729!important;border:1px solid #34474b!important;box-shadow:none!important}
+.hd{background:#161f21!important;border-bottom:1px solid #2d3b3e!important}
+.burger i{background:#e8472c!important}
+.brand{font-style:italic}
+.brand b{color:#fff!important}
+.brand svg rect{fill:#c8151f}
+.hb{color:#e8472c!important}
+.bnr{background:linear-gradient(120deg,#1a2527 0%,#2d3b3e 55%,#6b4f14 100%)!important;border-radius:8px;height:150px}
+.bnr .s{padding-right:22px!important}
+.bnr small{color:#e0a526!important}.bnr strong b{color:#e0a526!important}
+.bnr::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:18px solid rgba(224,165,38,.18);box-shadow:inset 0 0 0 14px rgba(224,165,38,.08)}
+.dots i{background:#46585b!important;width:30px;height:3px}.dots i:first-child{background:#9fb2b4!important}
+.mq{background:#e0a526!important;color:#1a1204!important;font-weight:600;margin:0 -12px 0!important;padding:8px 12px!important;height:42px}
+.mq svg{flex:0 0 30px}
+.cats{background:#222d30!important;margin:0 -12px 14px!important}
+.cats button{color:#fff!important;font-weight:700;min-width:98px;position:relative;padding:12px 8px 12px!important}
+.cats button svg{width:24px!important;height:24px!important;padding:11px;box-sizing:content-box;border-radius:50%;background:#46585b;stroke:#dfe7e8!important}
+.cats button.on{background:#2f3f42!important}
+.cats button.on::after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:9px solid transparent;border-bottom-color:#131a1c;border-top:0}
+.sec{color:#fff}.sec::before{background:#e0a526!important;width:5px}
+.tile{background:#232f32!important;border:1px solid #3a4c50!important;box-shadow:none!important}
+.tile .ring{border-color:#e0a526!important;color:#e0a526!important;box-shadow:none!important}
+.gc.prov{background:#2a3a3c!important;border:0!important;border-radius:4px!important}
+.gc.prov .plogo,.gc.prov .plogo.l{color:#e0a526!important}.gc.prov .plogo:not(.l){color:#fff!important}
+.gc.prov b{color:#fff}
+.gc.prov .pill,.pill{background:linear-gradient(#f0c14a,#c8921a)!important;color:#1a1204!important}
+.gc{background-color:#2a3a3c!important;border:1px solid #3a4c50!important;color:#fff}
+.ct{background:#26343a!important;border-color:#3a4c50!important;color:#b9cfd0!important}
+.ct.on{background:#2f3f42!important;border-color:#e0a526!important;color:#e0a526!important}
+.note{background:#1d2729!important;border:1px solid #e0a526!important}.note .ico{color:#e0a526!important}
+.trial{background:linear-gradient(135deg,#2d3b3e,#161f21)!important;border:2px solid #e0a526!important}
+.trial .tt,.tm b{color:#e0a526!important}
+.tm div{background:#101719!important;border-color:#3a4c50!important}
+#offg{background:linear-gradient(#1f2b2e,#161f21 80%)!important;border:2px solid #3a4c50!important;box-shadow:none!important}
+.oh span{color:#fff!important}.oh em{background:linear-gradient(90deg,transparent,#e0a526)!important}.oh .ico{color:#e0a526!important}
+.ogt{background:#26343a!important;border:2px solid #e0a526!important;box-shadow:none!important}
+.ogt .rib{background:linear-gradient(#8a6212,#5c410b)!important}
+.ogt .plb{background:linear-gradient(#f0c14a,#c8921a)!important;color:#1a1204!important}
+.reset{border-color:#e0a526!important}
+.stat,.tools button,.tools input,.tools label.fbtn,textarea,.seg button,.back,.stk,.ob,.hb{background-color:#26343a!important;border-color:#3a4c50!important}
+.back{color:#e0a526!important}
+.pri,#lform button.pri{background:linear-gradient(#f0c14a,#c8921a)!important;color:#1a1204!important}
+.bnav{background:#161f21!important;border-top:1px solid #2d3b3e!important}
+.bnav button{color:#dfe7e8!important;margin:5px 6px;border-radius:24px;padding:6px 2px 6px!important}
+.bnav svg{stroke:#dfe7e8!important}
+.bnav button.on{background:#2f3f42!important;color:#e0a526!important}
+.bnav button.on svg{stroke:#e0a526!important}
+.drw{background:#1d2729!important}.drw button{border-bottom:1px solid #34474b!important}
+.drw svg{stroke:#e0a526!important}
+body.mm .cats button svg{width:20px!important;height:20px!important;padding:9px}
+.bnr .s:nth-child(1){animation-delay:0s!important}.bnr .s:nth-child(2){animation-delay:4s!important}.bnr .s:nth-child(3){animation-delay:8s!important}
+/* কম্পিউটার মোডে নিচের নেভিগেশনের নিচে কনটেন্ট কাটা পড়া ঠিক */
+main#app,.mm main#app{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+.mm .bnav button{margin:3px 5px;padding:4px 2px!important;font-size:12px}
+.mm .bnav svg{width:22px;height:22px}
+
+/* =====================================================================
+   AI WINNER · সাত রঙের প্রিমিয়াম থিম (শুধু রং/ডিজাইন, লজিক অপরিবর্তিত)
+   রং: লাল #ff3d5a · কমলা #ff8a1f · সোনালি #ffc928 · সবুজ #20d46b
+       আকাশি #19c6ff · নীল #4a7dff · বেগুনি #a65cff · গোলাপি #ff4fa3
+   ===================================================================== */
+:root{--bg:#07041a;--card:#150c33;--line:#3b2a78;--mu:#b9a9ef;--red:#ff3d5a;--tx:#fff}
+html,body,body.in,body:not(.in){background:radial-gradient(130% 60% at 50% -10%,#3a1580 0%,#14093a 45%,#07041a 100%) fixed,#07041a!important}
+body{color:#fff}
+.muted{color:#c6b8f5}
+
+/* ---- কার্ড ---- */
+.card{background:linear-gradient(160deg,#1c1042,#0e0727)!important;border:1.5px solid #5b3fc4!important;box-shadow:0 0 18px rgba(166,92,255,.18)!important}
+h2{color:#ffc928}
+
+/* ---- হেডার ---- */
+.hd{background:linear-gradient(90deg,#1a0b45,#2b0d5c 55%,#4a0d4a)!important;border-bottom:3px solid transparent!important;border-image:linear-gradient(90deg,#ff3d5a,#ff8a1f,#ffc928,#20d46b,#19c6ff,#4a7dff,#a65cff,#ff4fa3) 1!important}
+.burger i:nth-child(1){background:#ff3d5a!important}.burger i:nth-child(2){background:#ffc928!important}.burger i:nth-child(3){background:#19c6ff!important}
+.brand{color:#fff}.brand b{background:linear-gradient(90deg,#ffc928,#ff8a1f,#ff4fa3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+.brand svg rect{fill:#ff3d5a}
+.hb{color:#ffc928!important;background:linear-gradient(#3a1a7a,#1c0d45)!important;border:1.5px solid #ffc928!important;border-radius:12px!important}
+
+/* ---- ব্যানার ---- */
+.bnr{background:linear-gradient(120deg,#5b1fd6 0%,#c21fa0 45%,#ff6a1f 100%)!important;border-radius:14px!important;box-shadow:0 0 22px rgba(255,79,163,.35)}
+.bnr::after{border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 14px rgba(255,255,255,.07)!important}
+.bnr small{color:#ffe9a8!important}.bnr strong{color:#fff}.bnr strong b{color:#ffe14d!important}
+.dots i{background:#4a3a8a!important}.dots i:first-child{background:#ffc928!important}
+
+/* ---- মার্কি ---- */
+.mq{background:linear-gradient(90deg,#ff3d5a,#ff8a1f,#ffc928)!important;color:#2a0a00!important;font-weight:700}
+.mq svg{stroke:#2a0a00!important}
+
+/* ---- ক্যাটাগরি বার ---- */
+.cats{background:linear-gradient(#24104f,#150a35)!important;border-bottom:1px solid #4a2fa0}
+.cats button{color:#fff!important}
+.cats button svg{stroke:#fff!important}
+.cats button:nth-child(1) svg{background:linear-gradient(135deg,#ff3d5a,#ff8a1f)!important;box-shadow:0 0 12px rgba(255,90,60,.6)}
+.cats button:nth-child(2) svg{background:linear-gradient(135deg,#19c6ff,#4a7dff)!important;box-shadow:0 0 12px rgba(40,150,255,.6)}
+.cats button.on{background:rgba(255,255,255,.08)!important}
+.cats button.on::after{border-bottom-color:#07041a!important}
+.sec{color:#fff}.sec::before{background:linear-gradient(#ff3d5a,#ffc928,#20d46b)!important}
+
+/* ---- ড্যাশবোর্ড টাইল ---- */
+.tile{background:linear-gradient(135deg,var(--c1),#0b0620)!important;border:1.5px solid var(--c)!important;box-shadow:0 0 14px rgba(255,255,255,.05)!important}
+.tile .ring{border-color:var(--c)!important;color:var(--c)!important;box-shadow:0 0 12px var(--c)!important}
+
+/* ---- প্রোভাইডার কার্ড (Evolution / Pragmatic / Sexy) ---- */
+.gc.prov{border:2px solid!important;border-radius:16px!important;min-height:118px}
+.gc.prov.evo{background:linear-gradient(145deg,#6b3d00,#2a1500 70%)!important;border-color:#ffc928!important;box-shadow:0 0 18px rgba(255,201,40,.4)}
+.gc.prov.pp{background:linear-gradient(145deg,#5a1fc8,#1a0846 70%)!important;border-color:#a65cff!important;box-shadow:0 0 18px rgba(166,92,255,.45)}
+.gc.prov.sx{background:linear-gradient(145deg,#c01a73,#3d0524 70%)!important;border-color:#ff4fa3!important;box-shadow:0 0 18px rgba(255,79,163,.45)}
+.gc.prov .plogo:not(.l){color:#ffe27a!important}
+.gc.prov.pp .plogo{color:#d9b8ff!important}.gc.prov.sx .plogo{color:#ffc2e0!important}
+.gc.prov b{color:#fff}
+.pill,.gc.prov .pill{background:linear-gradient(#ffe27a,#ff9a1f)!important;color:#2a1200!important}
+.gc.prov.pp .pill{background:linear-gradient(#d6a8ff,#8a3fe0)!important;color:#fff!important}
+.gc.prov.sx .pill{background:linear-gradient(#ff9acb,#e0207a)!important;color:#fff!important}
+.chev{border-color:#fff!important;color:#fff!important;background:rgba(0,0,0,.35)!important}
+
+/* ---- ক্যাটাগরি ট্যাব ---- */
+.ct{background:linear-gradient(#24104f,#150a35)!important;border:1.5px solid #4a2fa0!important;color:#d6c9ff!important}
+.ct:nth-child(7n+1){--k:#ff3d5a}.ct:nth-child(7n+2){--k:#ff8a1f}.ct:nth-child(7n+3){--k:#20d46b}
+.ct:nth-child(7n+4){--k:#19c6ff}.ct:nth-child(7n+5){--k:#a65cff}.ct:nth-child(7n+6){--k:#ff4fa3}.ct:nth-child(7n+7){--k:#ffc928}
+.ct svg{color:var(--k)}
+.ct.on{background:linear-gradient(#2e1670,#1a0c48)!important;border-color:var(--k)!important;color:#fff!important;box-shadow:0 0 14px var(--k)!important}
+
+/* ---- গেম কার্ড (প্রতিটির আলাদা রঙ) ---- */
+.gc{background-color:#190e3d!important;border:1.5px solid #4a2fa0!important;color:#fff}
+#menu .menu .gc:nth-child(8n+1){border-color:#ff3d5a!important;background-color:#34091a!important}
+#menu .menu .gc:nth-child(8n+2){border-color:#ff8a1f!important;background-color:#33190a!important}
+#menu .menu .gc:nth-child(8n+3){border-color:#ffc928!important;background-color:#332a07!important}
+#menu .menu .gc:nth-child(8n+4){border-color:#20d46b!important;background-color:#06301a!important}
+#menu .menu .gc:nth-child(8n+5){border-color:#19c6ff!important;background-color:#062a3a!important}
+#menu .menu .gc:nth-child(8n+6){border-color:#4a7dff!important;background-color:#0b1a44!important}
+#menu .menu .gc:nth-child(8n+7){border-color:#a65cff!important;background-color:#24104f!important}
+#menu .menu .gc:nth-child(8n+8){border-color:#ff4fa3!important;background-color:#3a0a28!important}
+.gico{color:#ffc928}
+.hi{background-color:#190e3d!important}
+
+/* ---- নোট / ট্রায়াল ---- */
+.note{background:linear-gradient(135deg,#1c1042,#0e0727)!important;border:1.5px solid #ff4fa3!important}
+.note .ico{color:#ffc928!important}
+.trial{background:linear-gradient(135deg,#3a1590,#0d1a5a 60%,#06303f)!important;border:2.5px solid #ffc928!important;box-shadow:0 0 22px rgba(255,201,40,.4)!important}
+.trial .tt,.tm b{color:#ffe14d!important}
+.tm div{background:#080420!important;border-color:#4a7dff!important}
+
+/* ---- অফলাইন গেম ---- */
+#offg{background:linear-gradient(#2a0f66,#0d0626 80%)!important;border:2px solid #a65cff!important;box-shadow:0 0 22px rgba(166,92,255,.45)!important}
+.oh span{background:linear-gradient(90deg,#ffc928,#ff8a1f,#ff4fa3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.oh em{background:linear-gradient(90deg,transparent,#ffc928)!important}.oh .ico{color:#ffc928!important}
+.ogt{background:#150a35!important;box-shadow:0 0 16px rgba(255,255,255,.1)!important}
+.ogt:nth-child(1){border:2px solid #ff4fa3!important}.ogt:nth-child(2){border:2px solid #20d46b!important}
+.ogt:nth-child(1) .rib{background:linear-gradient(#ff4fa3,#a3145c)!important}
+.ogt:nth-child(2) .rib{background:linear-gradient(#20d46b,#0a6a35)!important}
+.ogt:nth-child(1) .plb{background:linear-gradient(#ff9acb,#e0207a)!important;color:#fff!important}
+.ogt:nth-child(2) .plb{background:linear-gradient(#7af0a8,#14a850)!important;color:#05200f!important}
+.otb,.rwrap{background:radial-gradient(120% 90% at 50% 0,#0f6a35,#06301a 70%)!important;border-color:#ffc928!important}
+.ob{background:linear-gradient(#2a1566,#150a35)!important;border:1.5px solid #6b4fd8!important}
+.obar .ob:nth-child(1){border-color:#ffc928!important}.obar .ob:nth-child(2){border-color:#20d46b!important}
+.obar .ob:nth-child(3){border-color:#ff3d5a!important}.obar .ob:nth-child(4){border-color:#19c6ff!important}
+
+/* ---- বাটনসমূহ: জায়গা অনুযায়ী আলাদা রঙ ---- */
+.pri,#lform button.pri{background:linear-gradient(#ffe27a,#ff9a1f)!important;color:#2a1200!important;box-shadow:0 0 16px rgba(255,160,40,.45)}
+#trChg{background:linear-gradient(#c58bff,#7a35d6)!important;color:#fff!important}
+#snew{background:linear-gradient(#4be08a,#0f9a48)!important;color:#04200f!important}
+#abDeal{background:linear-gradient(#ff8a5a,#e0207a)!important;color:#fff!important}
+#rSpin{background:linear-gradient(#4be08a,#0f9a48)!important;color:#04200f!important}
+.back{background:linear-gradient(#3a1a7a,#1c0d45)!important;border:1.5px solid #ffc928!important;color:#ffc928!important}
+.seg button{background:linear-gradient(#24104f,#150a35)!important;border:1.5px solid #6b4fd8!important;color:#fff!important}
+.seg button:nth-child(1){border-color:#19c6ff!important}.seg button:nth-child(2){border-color:#ff4fa3!important}
+.tools button,.tools label.fbtn{background:linear-gradient(#2a1566,#170a3d)!important;border:1.5px solid #6b4fd8!important;color:#fff!important}
+.tools button:nth-child(7n+1){border-color:#19c6ff!important}.tools button:nth-child(7n+2){border-color:#ffc928!important}
+.tools button:nth-child(7n+3){border-color:#ff4fa3!important}.tools button:nth-child(7n+4){border-color:#20d46b!important}
+.tools button.on{border-color:#ffc928!important;color:#ffc928!important}
+.tools input,textarea{background:#0d0626!important;border:1.5px solid #5b3fc4!important;color:#fff!important}
+.tools input:focus,textarea:focus{border-color:#ffc928!important}
+.chips button:nth-child(1){background:radial-gradient(circle at 35% 30%,#ff6b8a,#b0102f)}
+.reset{background:linear-gradient(#ff3d5a,#8a0612)!important;border-color:#ffc928!important}
+.eb button[data-en="1"]{background:linear-gradient(#20d46b,#0b6a33)!important}
+.eb button[data-en="0"]{background:linear-gradient(#ff5a6e,#a3122a)!important}
+.tg,.tgbar{background:linear-gradient(135deg,#0b3a6b,#06182e)!important;border-color:#19c6ff!important;color:#7fe0ff!important}
+
+/* ---- পরিসংখ্যান বক্স: প্রতিটি আলাদা রঙ ---- */
+.stat{background:linear-gradient(135deg,#1f1050,#0e0727)!important;border:1px solid #4a2fa0!important;border-left:4px solid var(--k,#a65cff)!important}
+.grid .stat:nth-child(6n+1){--k:#19c6ff}.grid .stat:nth-child(6n+2){--k:#20d46b}.grid .stat:nth-child(6n+3){--k:#ffc928}
+.grid .stat:nth-child(6n+4){--k:#ff4fa3}.grid .stat:nth-child(6n+5){--k:#a65cff}.grid .stat:nth-child(6n+6){--k:#ff8a1f}
+.stk{background:linear-gradient(135deg,#2a1566,#150a35)!important;border:1px solid #ffc928!important}
+.warn{background:linear-gradient(135deg,#4a2a05,#2a1503)!important;border:1px solid #ff8a1f!important;color:#ffd9a0!important}
+.sig.good{border-color:#20d46b!important;background:linear-gradient(#073a1d,#0b0620)!important}
+.sig.med{border-color:#ffc928!important;background:linear-gradient(#3a2d05,#0b0620)!important}
+.sig.cool{border-color:#a65cff!important;background:linear-gradient(#2a1060,#0b0620)!important}
+.sig.stop{border-color:#ff3d5a!important}
+td{border-bottom:1px solid #3b2a78!important}
+.board{border-color:#a65cff!important}
+
+/* ---- Fan Tan / গেমের ভেতরের কার্ড ---- */
+#game.fan .card{border-color:#6b4fd8!important}
+#game.fan .fc{background:linear-gradient(#1c1042,#0b0620)!important}
+#game.fan .frs{background:linear-gradient(#0a2a1a,#07101a)!important;border-color:#20d46b!important}
+#game.nd #finCard{background:none!important;border:0!important;box-shadow:none!important}
+#cRiver .rvb{background:#0d0626!important;border-color:#4a2fa0!important}
+
+/* ---- নিচের নেভিগেশন (প্রতিটি আইকনের আলাদা রঙ) ---- */
+.bnav{background:linear-gradient(#1c0d45,#0b0626)!important;border-top:2px solid #6b4fd8!important}
+.bnav button{color:#d6c9ff!important}
+.bnav button:nth-child(1){--k:#ff8a1f}.bnav button:nth-child(2){--k:#20d46b}.bnav button:nth-child(3){--k:#19c6ff}.bnav button:nth-child(4){--k:#ff4fa3}
+.bnav svg{stroke:var(--k)!important}
+.bnav button.on{background:linear-gradient(#34187a,#1c0d48)!important;color:#fff!important;box-shadow:0 0 14px var(--k)}
+.bnav button.on svg{stroke:var(--k)!important}
+
+/* ---- সাইড ড্রয়ার ---- */
+.drw{background:linear-gradient(#1c0d45,#0b0626)!important}
+.drw button{border-bottom:1px solid #3b2a78!important}
+.drw button:nth-child(1) svg{stroke:#ff8a1f!important}.drw button:nth-child(2) svg{stroke:#ff3d5a!important}
+.drw button:nth-child(3) svg{stroke:#19c6ff!important}.drw button:nth-child(4) svg{stroke:#20d46b!important}.drw button:nth-child(5) svg{stroke:#ff4fa3!important}
+
+/* ---- সেটিংস ---- */
+.md2 button{background:linear-gradient(#24104f,#150a35)!important;border-color:#4a2fa0!important}
+.md2 button.on{background:linear-gradient(#3a1a8a,#1c0d48)!important;border-color:#ffc928!important;color:#ffc928!important;box-shadow:0 0 14px rgba(255,201,40,.4)!important}
+.swr input[type=checkbox]:checked{background:#0f6a35!important;border-color:#20d46b!important}
+.swr input[type=checkbox]:checked::after{background:#7af0a8!important}
+.swr input[type=range]{accent-color:#ff4fa3}
+.swr{border-bottom:1px solid #3b2a78!important}
+#mdl{background:rgba(5,2,20,.8)}
+.lkc{background:linear-gradient(#24104f,#0b0626)!important;border-color:#ffc928!important}
+
+/* ---- লগইন / সাইন আপ ---- */
+#login{background:radial-gradient(120% 55% at 50% -8%,#3a1580,#0b0626 70%)!important}
+.lhd{background:linear-gradient(90deg,#4a1fc8,#a31f9a,#ff6a1f)!important;border-bottom:0!important;color:#fff}
+#login #lform input,#login .phb{background:#1d1050!important;border:1.5px solid #5b3fc4!important;color:#fff}
+#login .phb input{background:none!important;border:0!important}
+#login #lform input::placeholder{color:#8f7fd0}
+#login #lform input:focus,#login .phb:focus-within{border-color:#ffc928!important}
+#login .rules li.ok svg{color:#20d46b}
+#login #lform button.gold{background:linear-gradient(90deg,#6a3fc8,#a31f9a)!important;color:#e6d9ff!important}
+#login #fLog:valid button.gold,#login #fReg:valid button.gold,#login #fFor:valid button.gold{background:linear-gradient(90deg,#ffc928,#ff8a1f,#ff4fa3)!important;color:#2a0a00!important;box-shadow:0 0 18px rgba(255,138,31,.5)}
+#login #lform button.lnk{color:#ffc928!important}
+#login label{color:#fff}
+
+/* ===== Guide tab ===== */
+.cats button[data-t=guide]{min-width:190px;flex:1 0 auto;white-space:nowrap}
+.cats button[data-t=guide] svg{background:linear-gradient(135deg,#ffc928,#ff8a1f)!important;box-shadow:0 0 12px rgba(255,170,40,.6)}
+.cats button[data-t=hist] svg{background:linear-gradient(135deg,#a65cff,#ff4fa3)!important;box-shadow:0 0 12px rgba(166,92,255,.6)}
+.gd{border-radius:16px;padding:14px 14px 10px;margin-bottom:12px;border:1.5px solid var(--k);background:linear-gradient(150deg,var(--b),#0b0620);box-shadow:0 0 16px var(--k)}
+.gd1{--k:#20d46b;--b:#073a1d}.gd2{--k:#19c6ff;--b:#06304a}.gd3{--k:#ffc928;--b:#3a2d05}.gd4{--k:#ff3d5a;--b:#3a0a18}
+.gd h3{margin:0 0 8px;font-size:17px;color:var(--k)}
+.gd ul,.gd ol{margin:0;padding-left:20px}
+.gd li{margin-bottom:8px;font-size:14px;line-height:1.6;color:#fff}
+.mm .gd{padding:9px 10px 5px;margin-bottom:8px}.mm .gd h3{font-size:13.5px}.mm .gd li{font-size:12px;margin-bottom:5px}
+.mm .cats button[data-t=guide]{min-width:150px}
+
+/* ===== Credits-style scrolling banner ===== */
+.bnr .cr{position:absolute;inset:0;overflow:hidden;z-index:2;-webkit-mask-image:linear-gradient(transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 16%,#000 84%,transparent 100%)}
+.bnr .crt{position:absolute;left:0;right:0;top:0;padding:0 18px;text-align:center;animation:crUp 60s linear infinite;will-change:transform}
+.bnr .crt p{margin:0 0 14px;font-size:14.5px;line-height:1.75;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.bnr .crt p.h{font-size:17px;font-weight:800;color:#ffe14d}
+.bnr .crt p.g{font-weight:800;color:#7af0a8}
+.mm .bnr .crt p{font-size:12.5px;margin-bottom:10px}.mm .bnr .crt p.h{font-size:14px}
+@keyframes crUp{from{transform:translateY(var(--ch,150px))}to{transform:translateY(-100%)}}
+
+/* ===== Stylish credits text ===== */
+.bnr .crt{padding:0 20px}
+.bnr .crt p{font-family:"Tiro Bangla","Noto Serif Bengali","Hind Siliguri",serif;font-size:16px;line-height:1.95;letter-spacing:.2px;margin-bottom:20px;color:#fff6e0;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.bnr .crt p.h{font-family:"Galada","Tiro Bangla","Hind Siliguri",cursive;font-size:23px;line-height:1.5;font-weight:400;background:linear-gradient(90deg,#ffe14d,#ff9a3c,#ff6fb5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none}
+.bnr .crt p.g{font-family:"Galada","Tiro Bangla","Hind Siliguri",cursive;font-size:20px;font-weight:400;background:linear-gradient(90deg,#7af0a8,#19c6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none}
+.mm .bnr .crt p{font-size:14px;line-height:1.85;margin-bottom:16px}.mm .bnr .crt p.h{font-size:19px}.mm .bnr .crt p.g{font-size:17px}
+
+/* ===== Marquee: right-to-left, readable speed ===== */
+.mq{height:46px!important}
+.mq div#mqt{font-family:"Tiro Bangla","Noto Serif Bengali","Hind Siliguri",serif;font-size:16px;font-weight:700;color:#2a0a00;animation:mqx 200s linear infinite!important}
+.mm .mq div#mqt{font-size:14px}
+@keyframes mqx{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+.gd5{--k:#ff4fa3;--b:#3a0a2e}
+.gd5 p{margin:0 0 12px;font-family:"Tiro Bangla","Noto Serif Bengali","Hind Siliguri",serif;font-size:15px;line-height:1.9;color:#fff6e0}
+.gd5 p.hh{font-family:"Galada","Tiro Bangla","Hind Siliguri",cursive;font-size:21px;line-height:1.5;background:linear-gradient(90deg,#ffe14d,#ff9a3c,#ff6fb5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.gd5 p.qq{font-family:"Galada","Tiro Bangla","Hind Siliguri",cursive;font-size:19px;background:linear-gradient(90deg,#7af0a8,#19c6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.mm .gd5 p{font-size:13px;margin-bottom:9px}.mm .gd5 p.hh{font-size:17px}.mm .gd5 p.qq{font-size:15px}
+
+/* ===== Banner: JS slideshow + game ads ===== */
+.dots{display:none!important}
+.bnr .s{animation:none!important;opacity:0;transform:translateX(30px) scale(.96);transition:opacity .6s,transform .6s;pointer-events:none;z-index:2}
+.bnr .s.on{opacity:1;transform:none}
+.bnr .s.ad{align-items:center;text-align:center;padding:0 16px!important;gap:3px}
+.bnr .s.ad small{font-size:13px;letter-spacing:1.5px;font-weight:700;color:var(--ac,#ffe14d)!important}
+.bnr .s.ad strong{font-family:Arial,"Segoe UI",sans-serif;font-size:clamp(21px,7vw,32px);font-weight:900;line-height:1.15;background:linear-gradient(90deg,#fff,var(--ac,#ffe14d));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.bnr .s.ad.on strong{animation:adF 3s ease-in-out infinite}
+.bnr .s.ad span{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:999px;background:rgba(0,0,0,.35);border:1.5px solid var(--ac,#ffe14d);color:#fff;font-size:13px;font-weight:700;opacity:1}
+.bnr .s.ad i{font-style:normal;color:var(--ac,#ffe14d)}
+@keyframes adF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mm .bnr .s.ad strong{font-size:clamp(18px,5.6vw,26px)}.mm .bnr .s.ad span{font-size:11.5px;padding:3px 10px}.mm .bnr .s.ad small{font-size:11px}
+
+/* ===== Prediction page ===== */
+.cats button[data-t=pred]{min-width:190px;flex:1 0 auto;white-space:nowrap}
+.cats button[data-t=pred] svg{background:linear-gradient(135deg,#20d46b,#19c6ff)!important;box-shadow:0 0 12px rgba(32,212,107,.6)}
+#prseg button.on{background:linear-gradient(#3a1a8a,#1c0d48)!important;border-color:#ffc928!important;color:#ffc928!important;box-shadow:0 0 12px rgba(255,201,40,.4)}
+.pm{border-radius:16px;padding:12px 12px 10px;margin-bottom:10px;border:1.5px solid var(--k);background:linear-gradient(150deg,var(--b),#0b0620);box-shadow:0 0 14px rgba(255,255,255,.05)}
+.pm.fb{--k:#20d46b;--b:#06301a}.pm.cr{--k:#ff8a1f;--b:#3a1a05}
+.pm .pt{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--k);font-weight:700;letter-spacing:.3px;margin-bottom:6px}
+.pm .pn{font-size:17px;font-weight:800;line-height:1.35;margin-bottom:8px}.pm .pn i{font-style:normal;color:#b9a9ef;font-weight:600;padding:0 4px}
+.pm .pb{display:flex;height:24px;border-radius:12px;overflow:hidden;background:#2a1a55}
+.pm .pb div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#06120a;min-width:0;white-space:nowrap}
+.pm .pl{display:flex;justify-content:space-between;font-size:11px;color:#c6b8f5;margin:3px 2px 8px}
+.pm .pk{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;color:#05200f;background:linear-gradient(#7af0a8,#20d46b)}
+.pm .pk.med{background:linear-gradient(#ffe27a,#ff9a1f);color:#2a1200}
+.pm .pk.low{background:linear-gradient(#cfc6f0,#8f82c8);color:#1a1040}
+.pm .px{font-size:12px;color:#d6c9ff;margin-top:7px;line-height:1.6}
+.pm .lv{display:inline-block;border-radius:6px;background:#ff3d5a;color:#fff;font-size:10.5px;padding:0 6px;margin-left:6px}
+.mm .pm{padding:8px 9px 7px;margin-bottom:7px}.mm .pm .pn{font-size:14px;margin-bottom:5px}.mm .pm .pb{height:20px}.mm .pm .pb div{font-size:10.5px}.mm .pm .pk{font-size:12px;padding:3px 11px}.mm .pm .px{font-size:11px}
 </style>
 </head>
 <body class="mm">
 <section id="login">
-  <div id="lform" class="card">
-    <div class="logoslot" style="align-self:center;width:150px"></div>
-    <form id="fReg" class="fv hide"><b>নতুন অ্যাকাউন্ট তৈরি করুন</b>
-      <input id="ru" placeholder="Username" autocapitalize="none" autocomplete="username" required>
-      <input id="rp" type="password" placeholder="New Password" autocomplete="new-password" required>
-      <input id="rp2" type="password" placeholder="Confirm Password" autocomplete="new-password" required>
-      <button>Create Account</button></form>
-    <form id="fLog" class="fv hide"><b>লগইন</b>
-      <input id="lu" placeholder="Username" autocapitalize="none" autocomplete="username" required>
-      <input id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
-      <button>লগইন</button><button type="button" class="lnk" id="toFor">পাসওয়ার্ড ভুলে গেছেন?</button></form>
-    <form id="fFor" class="fv hide"><b>নতুন পাসওয়ার্ড সেট</b>
+  <div class="lhd"><span id="ltitle">লগ ইন</span><button type="button" id="lx" class="lx hide" aria-label="বন্ধ করুন">&#10005;</button></div>
+  <div id="lform">
+    <div class="lbrand"><svg viewBox="0 0 220 118" width="220" height="118" role="img" aria-label="AI WINNER"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5232d"/><stop offset="1" stop-color="#8e0710"/></linearGradient></defs><path d="M96 14a42 42 0 1 0 28 74 42 42 0 0 0-28-74z" fill="url(#lgR)"/><path d="M44 78q-14-14 4-34 16-18 40-22-26 8-34 28-6 16-10 28z" fill="#c51b24"/><path d="M52 72l17-44h12l17 44h-12l-3-9H67l-3 9zm18-19h10l-5-14z" fill="#fff"/><path d="M92 28h11l6 26 8-26h9l8 26 6-26h11l-12 44h-10l-8-25-8 25h-10z" fill="#fff"/><text x="110" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-style="italic" font-weight="800" font-size="25" fill="#fff" letter-spacing=".5">AI WINNER</text></svg></div>
+    <form id="fReg" class="fv hide" autocomplete="off">
+      <label for="ru">ব্যবহারকারীর নাম</label>
+      <input id="ru" placeholder="৪-১৫ অক্ষর নাম্বার এলাউ" autocapitalize="none" autocomplete="username" required>
+      <label for="rp">পাসওয়ার্ড</label>
+      <div class="pwb"><input id="rp" type="password" placeholder="৬–২০টি অক্ষর এবং সংখ্যা" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
+      <ul class="rules" id="rules"><li data-r="len"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#131a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>৬~২০ অক্ষরের মধ্যে।</span></li><li data-r="up"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#131a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>অন্তত একটি বড় হাতের বর্ণমালা।</span></li><li data-r="num"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#131a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>কমপক্ষে একটি সংখ্যা। (বিশেষ অক্ষর, যেমন - @#$% প্রতীক অনুমোদিত)</span></li></ul>
+      <label for="rp2">পাসওয়ার্ড নিশ্চিত করুন</label>
+      <div class="pwb"><input id="rp2" type="password" placeholder="পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
+      <label for="rph">ফোন নাম্বার</label>
+      <div class="phb"><span class="flg"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#0a7a35"/><circle cx="18" cy="20" r="9" fill="#e0102a"/></svg></span><span class="cc">+880</span><i class="dv"></i><input id="rph" type="tel" inputmode="numeric" maxlength="11" placeholder="আপনার ফোন নম্বর লিখুন।" autocomplete="tel-national" required></div>
+      <label for="rcap">ভেরিফিকেশন কোড</label>
+      <div class="capb"><input id="rcap" inputmode="numeric" maxlength="4" placeholder="4 ডিজিটের কোড লিখুন" autocomplete="off" required><canvas id="capcv" width="276" height="102" aria-label="ভেরিফিকেশন কোড"></canvas><button type="button" id="caprf" class="caprf" tabindex="-1" aria-label="কোড বদলান"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></svg></button></div>
+      <button class="gold">সাবমিট</button></form>
+    <form id="fLog" class="fv hide" autocomplete="off">
+      <label for="lu">ব্যবহারকারীর নাম</label>
+      <input id="lu" placeholder="৪-১৫ অক্ষর নাম্বার এলাউ" autocapitalize="none" autocomplete="username" required>
+      <label for="lp">পাসওয়ার্ড</label>
+      <div class="pwb"><input id="lp" type="password" placeholder="৬–২০টি অক্ষর এবং সংখ্যা" autocomplete="current-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
+      <div class="frow"><button type="button" class="lnk" id="toFor">পাসওয়ার্ড ভুলে গেছেন?</button></div>
+      <button class="gold">লগ ইন</button></form>
+    <form id="fFor" class="fv hide" autocomplete="off">
       <div class="warn" style="text-align:center">এই অ্যাপ ব্যবহার করতে Admin-এর অনুমতি লাগবে। অনুমতির জন্য Telegram-এ যোগাযোগ করুন:<br><a class="tg" style="margin-top:8px;color:#8fd0ff" href="https://t.me/qsmarufa" target="_blank" rel="noopener">✈ Admin Telegram Support · @qsmarufa</a></div>
-      <input id="fu" placeholder="Username" autocapitalize="none" required>
-      <input id="fp" type="password" placeholder="নতুন Password" autocomplete="new-password" required>
-      <input id="fp2" type="password" placeholder="Confirm Password" autocomplete="new-password" required>
+      <label for="fu">ব্যবহারকারীর নাম</label>
+      <input id="fu" placeholder="৪-১৫ অক্ষর নাম্বার এলাউ" autocapitalize="none" required>
+      <label for="fp">নতুন পাসওয়ার্ড</label>
+      <div class="pwb"><input id="fp" type="password" placeholder="৬–২০টি অক্ষর এবং সংখ্যা" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
+      <label for="fp2">পাসওয়ার্ড নিশ্চিত করুন</label>
+      <div class="pwb"><input id="fp2" type="password" placeholder="পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
+      <label for="fc">Authenticator কোড</label>
       <input id="fc" inputmode="numeric" maxlength="6" placeholder="Authenticator-এর ৬ সংখ্যার কোড" required>
-      <button>পাসওয়ার্ড বদলান</button><button type="button" class="lnk" id="toLog">← লগইনে ফিরুন</button></form>
-    <div id="lmsg" class="muted" role="status"></div>
+      <button class="gold">পাসওয়ার্ড বদলান</button><div class="frow c"><button type="button" class="lnk" id="toLog">← লগইনে ফিরুন</button></div></form>
+    <div id="lmsg" role="status"></div>
   </div>
 </section>
 <main id="app" class="hide">
 <section id="home">
-  <header class="hd"><div class="logoslot"></div><div class="ht"><div class="t1">AI</div><div class="t2">WINNER</div><div class="t3">Gaming Pattern History</div></div>
-  <div class="hbs"><button id="gear" class="hb"><i data-ic="gear" class="ico"></i><span>সেটিংস</span></button><button id="logout" class="hb"><i data-ic="logout" class="ico"></i><span>লগআউট</span></button></div></header>
+  <header class="hd"><button id="burger" class="burger" aria-label="মেনু"><i></i><i></i><i></i></button><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#e5111b"/><path d="M8 31L20 8l12 23h-6l-6-12-6 12z" fill="#fff"/></svg><span>AI <b>WINNER</b></span></div><div class="hbs"><button id="gear" class="hb"><i data-ic="gear" class="ico"></i><span>সেটিংস</span></button></div></header><div class="bnr"><div class="s"><small>WELCOME TO</small><strong>AI <b>WINNER</b></strong><span>Gaming Pattern History</span></div><div class="s"><small>PATTERN SIGNAL</small><strong>ধাপে ধাপে <b>বিশ্লেষণ</b></strong></div></div><div class="dots"><i></i><i></i><i></i></div><div class="mq"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1a1204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 4V6L6 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><div id="mqt"> &nbsp;&nbsp;<b style="color:#7a0a3a">এই অ্যাপ ব্যবহারের সুবিধা ✦</b>&nbsp;&nbsp; আপনার হাতে ঢোকানো ফল থেকে AI নিজে প্যাটার্ন খুঁজে সিগন্যাল দেখায়, তাই আন্দাজে চলতে হয় না। &nbsp;&nbsp;•&nbsp;&nbsp; প্রতিটি সিগন্যালে GOOD বা MEDIUM, সম্ভাবনার শতাংশ এবং কারণ লেখা থাকে। কেন সিগন্যাল এলো তা আপনি নিজে দেখতে পারেন। &nbsp;&nbsp;•&nbsp;&nbsp; স্পষ্ট প্যাটার্ন না থাকলে অ্যাপ "সিগন্যাল নেই" বা "অপেক্ষা করুন" বলে দেয়, জোর করে সিগন্যাল দেয় না। &nbsp;&nbsp;•&nbsp;&nbsp; ব্যালেন্স, স্টেক, জেতা/হারা ও লাভ/লস অ্যাপ নিজে হিসাব করে রাখে। &nbsp;&nbsp;•&nbsp;&nbsp; সব টেবিলের ফল সেভ থাকে। পরে History থেকে দেখে নিজের কাজ যাচাই করা যায়। &nbsp;&nbsp;•&nbsp;&nbsp; Backup নিয়ে রাখলে নতুন ফোনেও সব ডাটা ফেরত পাওয়া যায়। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">কীভাবে সিগন্যাল পাবেন ✦</b>&nbsp;&nbsp; গেম বেছে "সিগন্যাল (লাইভ)" মোডে ঢুকুন। &nbsp;&nbsp;•&nbsp;&nbsp; আসল টেবিলের হিস্ট্রি দেখে একটার পর একটা ফল ইনপুট দিন। যেমন Baccarat-এ PLAYER, BANKER বা TIE, আর Fan Tan-এ ১, ২, ৩, ৪। &nbsp;&nbsp;•&nbsp;&nbsp; কমপক্ষে ১০টি ফল জমলে AI বিশ্লেষণ শুরু করে। সঠিক প্যাটার্ন পেলে পরের হাতের জন্য সিগন্যাল দেখায়। &nbsp;&nbsp;•&nbsp;&nbsp; যত বেশি ফল দেবেন, বিশ্লেষণ তত ভালো হবে। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">আসল ডাটা রাখার নিয়ম ✦</b>&nbsp;&nbsp; গেমের আসল হিস্ট্রি ঠিক যেভাবে এসেছে সেভাবেই ইনপুট দিন। ভুল বা বানানো ফল দেবেন না, কারণ ভুল ডাটা দিলে সিগন্যালও ভুল হবে। &nbsp;&nbsp;•&nbsp;&nbsp; ভুল বাটন চাপলে "শেষটা মুছুন" দিয়ে ঠিক করুন। &nbsp;&nbsp;•&nbsp;&nbsp; টেবিলের কাজ শেষে SAVE &amp; FINISH TABLE চাপলে সেই আসল ফল স্মৃতিতে জমা হয়। AI এই জমা ডাটা দেখে পরের বার আরও ভালো বিশ্লেষণ করে। &nbsp;&nbsp;•&nbsp;&nbsp; পুরোনো হিস্ট্রি একসঙ্গে দিতে চাইলে "প্রশিক্ষণ" মোডে পেস্ট করুন। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;✦&nbsp;&nbsp; </div></div><nav class="cats" id="cats"><button data-t="casino" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-t="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-t="guide" id="guideTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 11h7"/></svg>অ্যাপ ব্যবহারের গাইডলাইন</button><button data-t="pred" id="predTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10zM12 3v4M16 10l4-1M14.500 15l3 4M9.500 15l-3 4M8 10L4 9"/></svg>Football ও Cricket AI</button></nav><div class="sec sc">Casino</div>
   <div id="dash" class="dash"></div>
   <div id="provs" class="menu"></div>
   <div id="list" class="hide"><h1><button class="back" id="lback" aria-label="ফিরুন">←</button><span id="pname"></span></h1><div id="ctabs" class="tabs"></div><div id="menu"></div></div>
   <div id="trial" class="trial hide"><div class="gb" data-gift></div><div class="tb"><div class="tt">30 Minutes Free Trial</div><div class="st">★ ★ ★</div><div class="tl">অবশিষ্ট সময়:</div><div class="tm"><div><b id="tH">00</b><small>ঘন্টা</small></div><i>:</i><div><b id="tM">30</b><small>মিনিট</small></div><i>:</i><div><b id="tS">00</b><small>সেকেন্ড</small></div></div></div></div>
   <div class="note"><i data-ic="bulb" class="ico"></i><div>এই অ্যাপ শুধু আপনার হাতে ঢোকানো ফল গোনে। কোনো ক্যাসিনো সাইটের সঙ্গে যুক্ত নয় এবং নিজে বাজি ধরে না।</div></div>
 
-<div id="offg">
-  <div class="oh"><em></em><i data-ic="pad" class="ico"></i><span>Offline Game</span><em></em></div>
-  <div class="ogs">
-    <button class="ogt" data-go="play-andar" aria-label="AI LIVE ANDAR BAHAR"><span class="art" style="background-image:url(data:image/jpeg;base64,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)"></span><span class="rib">AI LIVE<br>ANDAR BAHAR</span><span class="plb">▶ Play</span></button>
-    <button class="ogt" data-go="play-roulette" aria-label="AI AUTO ROULETTE"><span class="art" style="background-image:url(data:image/jpeg;base64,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)"></span><span class="rib">AI AUTO<br>ROULETTE</span><span class="plb">▶ Play</span></button>
-  </div>
-</div>
-  <button id="reset" class="reset"><i data-ic="refresh" class="ico"></i>Reset App</button>
+<button id="reset" class="reset"><i data-ic="refresh" class="ico"></i>Reset App</button>
   <svg class="foot" viewBox="0 0 360 110"><g fill="#0a0805" stroke="#d9a21b" stroke-width="2"><rect x="62" y="30" width="56" height="76" rx="7" transform="rotate(-18 90 68)"/><rect x="114" y="20" width="56" height="76" rx="7" transform="rotate(-6 142 58)"/><rect x="190" y="20" width="56" height="76" rx="7" transform="rotate(6 218 58)"/><rect x="242" y="30" width="56" height="76" rx="7" transform="rotate(18 270 68)"/></g><g font-family="Arial" font-weight="700" font-size="17" fill="#f5c542"><text x="76" y="62">A♠</text><text x="126" y="50" fill="#ff4d52">A♥</text><text x="202" y="50">A♣</text><text x="254" y="62" fill="#ff4d52">A♦</text></g><path d="M150 104l-9-34 17 14 14-26 14 26 17-14-9 34z" fill="#f5c542" stroke="#8a5a08"/><g fill="#0a0805" stroke="#f5c542" stroke-width="3" stroke-dasharray="6 4"><circle cx="30" cy="88" r="22"/><circle cx="330" cy="88" r="22"/></g></svg>
 </section>
 
@@ -429,10 +1050,11 @@ body.mm{line-height:1.3}
     <div class="pills" id="pills"></div>
     <div id="stbar"></div>
     <div id="road" style="margin-top:10px"></div>
-    <div class="lg"><span><i style="background:var(--good)"></i>GOOD সঠিক ✓</span><span><i style="background:#ff4d52"></i>GOOD ভুল ✗</span><span><i style="background:var(--med)"></i>MEDIUM সঠিক ✓</span><span><i style="background:#b46bff"></i>MEDIUM ভুল ✗</span></div>
+    <div class="lg" id="lg"><span><i style="background:var(--good)"></i>GOOD সঠিক ✓</span><span><i style="background:#ff4d52"></i>GOOD ভুল ✗</span><span><i style="background:var(--med)"></i>MEDIUM সঠিক ✓</span><span><i style="background:#b46bff"></i>MEDIUM ভুল ✗</span></div>
   </div>
   <div id="sig" class="card sig wait"></div>
-  <div class="btns" id="btns"></div>
+  <div class="card" id="finCard"><div class="fh"><h2>ফল ইনপুট (১ - ৪)</h2><div class="muted">টেবিলে যে সংখ্যা এসেছে সেটা চাপুন। ১,২ = SMALL · ৩,৪ = BIG</div></div><div class="btns" id="btns"></div></div>
+  <div class="card" id="cRiver"><h2>সিগন্যাল হিস্ট্রি (নদী)</h2><div id="rvBody"></div></div>
 
   <div class="card" id="cTrain"><h2>প্রশিক্ষণ স্মৃতি</h2><div class="grid" id="trStat"></div>
   <div id="trSyn" style="margin-top:10px"></div>
@@ -483,6 +1105,48 @@ body.mm{line-height:1.3}
   <div id="hdet" class="hide"></div>
 </section>
 
+<section id="guide" class="hide">
+  <h1><button class="back" id="gdback" aria-label="ফিরুন">←</button>অ্যাপ ব্যবহারের গাইডলাইন</h1>
+  <div class="gd gd1"><h3>✨ এই অ্যাপ ব্যবহারের সুবিধা</h3><ul>
+    <li>আপনার হাতে ঢোকানো ফল থেকে AI নিজে প্যাটার্ন খুঁজে সিগন্যাল দেখায়, তাই আন্দাজে চলতে হয় না।</li>
+    <li>প্রতিটি সিগন্যালে GOOD বা MEDIUM, সম্ভাবনার শতাংশ এবং কারণ লেখা থাকে। কেন সিগন্যাল এলো তা নিজে দেখতে পারবেন।</li>
+    <li>স্পষ্ট প্যাটার্ন না থাকলে অ্যাপ "সিগন্যাল নেই" বা "অপেক্ষা করুন" বলে দেয়, জোর করে সিগন্যাল দেয় না।</li>
+    <li>ব্যালেন্স, স্টেক, জেতা/হারা ও লাভ/লস অ্যাপ নিজে হিসাব করে রাখে।</li>
+    <li>সব টেবিলের ফল সেভ থাকে। পরে History থেকে দেখে নিজের কাজ যাচাই করা যায়।</li>
+    <li>Backup নিয়ে রাখলে নতুন ফোনেও সব ডাটা ফেরত পাওয়া যায়।</li></ul></div>
+  <div class="gd gd2"><h3>📡 কীভাবে সিগন্যাল পাবেন</h3><ol>
+    <li>গেম বেছে "সিগন্যাল (লাইভ)" মোডে ঢুকুন।</li>
+    <li>আসল টেবিলের হিস্ট্রি দেখে একটার পর একটা ফল ইনপুট দিন। যেমন Baccarat-এ PLAYER, BANKER বা TIE, আর Fan Tan-এ ১, ২, ৩, ৪।</li>
+    <li>কমপক্ষে ১০টি ফল জমলে AI বিশ্লেষণ শুরু করে। সঠিক প্যাটার্ন পেলে পরের হাতের জন্য সিগন্যাল দেখায়।</li>
+    <li>যত বেশি ফল দেবেন, বিশ্লেষণ তত ভালো হবে।</li></ol></div>
+  <div class="gd gd3"><h3>🗂 আসল ডাটা রাখার নিয়ম</h3><ul>
+    <li>গেমের আসল হিস্ট্রি ঠিক যেভাবে এসেছে সেভাবেই ইনপুট দিন। ভুল বা বানানো ফল দেবেন না, কারণ ভুল ডাটা দিলে সিগন্যালও ভুল হবে।</li>
+    <li>ভুল বাটন চাপলে "শেষটা মুছুন" দিয়ে ঠিক করুন।</li>
+    <li>টেবিলের কাজ শেষে SAVE &amp; FINISH TABLE চাপলে সেই আসল ফল স্মৃতিতে জমা হয়। AI এই জমা ডাটা দেখে পরের বার আরও ভালো বিশ্লেষণ করে।</li>
+    <li>পুরোনো হিস্ট্রি একসঙ্গে দিতে চাইলে "প্রশিক্ষণ" মোডে পেস্ট করুন।</li></ul></div>
+  <div class="gd gd4"><h3>⚠ জরুরি কথা</h3><ul>
+    <li>সিগন্যাল শুধু ইতিহাসের হিসাব। প্রতিটি হাত স্বাধীন, তাই জেতার নিশ্চয়তা নেই।</li>
+    <li>অ্যাপ নিজে বাজি ধরে না। শুধু আপনার দেওয়া ফল গুনে বিশ্লেষণ করে।</li></ul></div>
+  <div class="gd gd5"><h3>💭 আবেগ নিয়ন্ত্রণের কথা</h3>
+    <p class="hh">ক্যাসিনোতে সবচেয়ে বড় প্রতিপক্ষ অন্য কেউ নয়, নিজের আবেগ।</p>
+    <p>একজন খেলোয়ার অনেক কিছু দেখেশুনে ক্যাসিনো খেলে। প্রথম প্রথম কিছু লাভও করে। তখন তার আত্মবিশ্বাস বেড়ে যায়। কিন্তু যখন পরপর লস শুরু হয়, তখন আর তার মাথা কাজ করে না। আবেগের বশে ভুলভাল খেলে আরও লস করে।</p>
+    <p>সে তখন ভাবে, “যেহেতু এবার আসেনি, তাহলে পরেরবার নিশ্চয়ই আসবে।” কিন্তু পরেরবারও লস হলে সে থামে না, অপেক্ষা করে না। নতুন ধারা আসবে, নতুন প্যাটার্ন শুরু হবে—এই চিন্তায় তার মাথা আর কাজ করে না।</p>
+    <p class="qq">এখন নিজেকে একটা প্রশ্ন করুন—</p>
+    <p>আপনি যদি মানুষ না হয়ে একটি AI হতেন, তাহলে লস হলে কি মাথা পাগল হয়ে যেত? নাকি ঠান্ডা মাথায় পুরো বিষয়টি বিশ্লেষণ করে তারপর সিদ্ধান্ত নিতেন?</p>
+    <p>একটি AI আবেগের বশে সিদ্ধান্ত নেয় না। সে তথ্য, গণিত ও সম্ভাবনা সুন্দরভাবে বিশ্লেষণ করে তারপর সিদ্ধান্ত নেয়।</p>
+    <p>তাই আবেগের বশে নিজের নিয়ন্ত্রণ হারাতে না চাইলে AI WINNER-কে দায়িত্ব দিন।</p>
+    <p>আপনি যে টেবিলে খেলছেন, সেই টেবিলের সকল রেজাল্ট হিস্ট্রি AI WINNER-এ ইনপুট করুন। সে আপনার হয়ে খেলার ফলাফল গাণিতিকভাবে বিশ্লেষণ করবে, সিগন্যাল দেবে এবং ব্যাখ্যা করবে এই মুহূর্তে কী করা উচিত।</p>
+    <p>এতে আপনি নিজের আবেগ নিয়ন্ত্রণ করতে পারবেন এবং মাথা গরম করে ভুল সিদ্ধান্ত নেওয়া থেকে বেঁচে থাকতে পারবেন।</p>
+    <p class="hh" style="text-align:center">ধন্যবাদ।</p></div>
+</section>
+<section id="pred" class="hide">
+  <h1><button class="back" id="prback" aria-label="ফিরুন">←</button>Football ও Cricket AI প্রেডিকশন</h1>
+  <div class="seg" id="prseg"><button data-pt="fb">⚽ Football</button><button data-pt="cr">🏏 Cricket</button></div>
+  <div class="card" id="prsetup"></div>
+  <div class="card" id="prstat"></div>
+  <div id="prlist"></div>
+  <p class="muted">এগুলো পরিসংখ্যানভিত্তিক অনুমান, কোনো গ্যারান্টি নয়। ম্যাচের ফল যেকোনো সময় বদলে যেতে পারে। ফুটবলে হোম/অ্যাওয়ে গোলের গড় থেকে Poisson মডেলে এবং ক্রিকেটে আনুমানিক টিম রেটিং থেকে শতাংশ হিসাব করা হয়।</p>
+</section>
 <section id="ogab" class="og hide">
   <h1><button class="back" id="abback" aria-label="ফিরুন">←</button><span>AI LIVE ANDAR BAHAR</span><button class="mute snmute" data-nosnd="1" aria-label="সাউন্ড"></button></h1>
   <div class="obar" id="abBar"></div>
@@ -534,7 +1198,7 @@ body.mm{line-height:1.3}
   <p class="muted">ইউরোপিয়ান Roulette (0–36)। RED/BLACK/ODD/EVEN-এ ১:১, একক নম্বরে ৩৫:১। ০ এলে RED/BLACK/ODD/EVEN হারে। কয়েন ভার্চুয়াল, আসল টাকা নয়।</p>
 </section>
 </main>
-<div id="lock" class="hide" role="dialog" aria-modal="true">
+<div id="drwbg"></div><aside class="drw" id="drw"><button data-d="home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button data-d="casino"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-d="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-d="set"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button><button id="logout"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>Logout</button></aside><div id="lock" class="hide" role="dialog" aria-modal="true">
   <div class="lkc" id="lkA">
     <button type="button" class="gift" id="giftBtn" data-gift aria-label="Gift Box"></button>
     <h3>আপনার ৩০ মিনিটের ফ্রি ট্রায়ালের সময় শেষ হয়েছে।</h3>
@@ -562,7 +1226,7 @@ var KEY='pattern-ai-multi-v1',MIN=10,S={r:{},cfg:{}};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{"r":{},"cfg":{}}')}catch(e){}
 S.r=S.r||{};S.cfg=S.cfg||{};S.t=S.t||{};S.h=S.h||[];S.tn=S.tn||{};S.man=S.man||{};S.pd=S.pd||{};S.synOff=S.synOff||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('সেভ হয়নি: ফোনের ব্রাউজারে জায়গা শেষ। ব্যাকআপ নামিয়ে কিছু প্রশিক্ষণ ডাটা মুছুন।')}}
-var P={evo:'Evolution',pp:'Pragmatic Play'},G={};
+var P={evo:'Evolution',pp:'Pragmatic Play',sx:'Sexy'},PL={evo:'EVO',pp:'PP',sx:'Sexy'},G={};
 var T={bac:{A:['PLAYER','#2f6bff'],B:['BANKER','#e5343d'],N:'TIE',pay:[100,95,0],cat:'Baccarat'},
  dt:{A:['DRAGON','#e5343d'],B:['TIGER','#e0a800'],N:'TIE',pay:[100,100,50],cat:'Hi Lo & Dragon Tiger'},
  fs:{A:['HOME','#e5343d'],B:['AWAY','#2f6bff'],N:'DRAW',pay:[100,100,50],cat:'Hi Lo & Dragon Tiger'},
@@ -570,7 +1234,9 @@ var T={bac:{A:['PLAYER','#2f6bff'],B:['BANKER','#e5343d'],N:'TIE',pay:[100,95,0]
  dice:{A:['PLAYER','#2f6bff'],B:['BANKER','#e5343d'],N:'TIE',pay:[100,100,10],cat:'Sic Bo & Dice'},
  fan:{A:['BIG','#d49a22'],B:['SMALL','#3f9a3a'],N:null,pay:[100,100,0],dig:1,cat:'Fan Tan'},
  ab:{A:['ANDAR','#e0872b'],B:['BAHAR','#2f9fb8'],N:null,pay:[100,100,0],cat:'Andar Bahar'},
- rou:{A:['RED','#e5343d'],B:['BLACK','#15151c'],N:'ZERO',pay:[100,100,100],cat:'Roulette'}};
+ rou:{A:['RED','#e5343d'],B:['BLACK','#15151c'],N:'ZERO',pay:[100,100,100],cat:'Roulette'},
+ thl:{A:['LO','#e5343d'],B:['HI','#6b6b7a'],N:'11',pay:[100,100,100],cat:'Dice'},
+ sed:{A:['EVEN','#e5343d'],B:['ODD','#2f6bff'],N:null,pay:[100,100,0],cat:'Sedie'}};
 function addG(pv,id,type,name){var o={n:name,pv:pv},t=T[type];for(var k in t)o[k]=t[k];G[id]=o}
 addG('evo','bac','bac',"Baccarat");
 addG('evo','evo_speedbac','bac',"Speed Baccarat");
@@ -608,6 +1274,8 @@ addG('pp','pp_powerup','rou',"PowerUP Roulette");
 addG('pp','pp_fortrou','rou',"Fortune Roulette");
 addG('pp','pp_olyrou','rou',"Gates of Olympus Roulette");
 addG('pp','pp_rou3000','rou',"Mega Roulette 3000");
+
+addG('sx','sx_sicbo132','sic',"Extra Sicbo 132");G.sx_sicbo132.cat='Dice';addG('sx','sx_sicboc132','sic',"Extra Sicbo C132");G.sx_sicboc132.cat='Dice';addG('sx','sx_thl122','thl',"Thai Hi Lo 122");G.sx_thl122.cat='Dice';addG('sx','sx_thlc121','thl',"Thai Hi Lo C121");G.sx_thlc121.cat='Dice';addG('sx','sx_bac7','bac',"Baccarat 7");G.sx_bac7.cat='Baccarat';addG('sx','sx_bac8','bac',"Baccarat 8");G.sx_bac8.cat='Baccarat';addG('sx','sx_bac11','bac',"Baccarat 11");G.sx_bac11.cat='Baccarat';addG('sx','sx_bac12','bac',"Baccarat 12");G.sx_bac12.cat='Baccarat';addG('sx','sx_rou','rou',"Roulette");G.sx_rou.cat='Roulette';addG('sx','sx_sedie152','sed',"Sedie 152");G.sx_sedie152.cat='Sedie';addG('sx','sx_sediec151','sed',"Sedie C151");G.sx_sediec151.cat='Sedie';addG('sx','sx_dt','dt',"Dragon Tiger");G.sx_dt.cat='Dragon Tiger';
 var cur=null;
 function R(id){return S.r[id]||(S.r[id]=[])}
 var curP=null;
@@ -765,6 +1433,15 @@ function add(id,k,lab){
   var rs=R(id),p=sigFor(id),has=(p.cls==='good'||p.cls==='med');
   var e={r:k,ts:Date.now(),pred:has?{cls:p.cls,side:p.side,ps:p.ps,rk:p.rk||'',k:p.k||0}:{cls:p.cls}};
   if(lab)e.l=lab;
+  if(G[id].dig&&lab){
+    var q2=sigOE(id),q3=sig3For(id);
+    e.p2=(q2.cls==='good'||q2.cls==='med')?{cls:q2.cls,side:q2.side,ps:q2.ps,rk:q2.rk||'',k:q2.k||0}:{cls:q2.cls};
+    e.p3=(q3.cls==='good'||q3.cls==='med')?{cls:q3.cls,ex:q3.ex,ps:q3.ps,k:q3.k||0}:{cls:q3.cls};
+    S.pd2=S.pd2||{};S.pd3=S.pd3||{};
+    if(e.p2.side){e.p2.en=S.pd2[id]===1?1:0;e.p2.dec=(S.pd2[id]===0||S.pd2[id]===1)?1:0}
+    if(e.p3.ex){e.p3.en=S.pd3[id]===1?1:0;e.p3.dec=(S.pd3[id]===0||S.pd3[id]===1)?1:0}
+    delete S.pd2[id];delete S.pd3[id];
+  }
   if(has){
     var Rr=replay(id),dec=S.pd&&S.pd[id];
     var en=(dec===1&&!(Rr.bust||Rr.halt))?1:0;
@@ -772,25 +1449,36 @@ function add(id,k,lab){
     if(en)e.stk=Math.round(Rr.st*100)/100;
   }
   if(S.pd)delete S.pd[id];
-  rs.push(e);save();render();sigSnd(id,p,k);
+  rs.push(e);save();render();sigSnd(id,p,k,e);
 }
 
-function roadHtml(id,rs){
+function roadHtml(id,rs,vw){
+  vw=vw||'bs';
   var g=G[id],occ={},cells=[],L=-1,c=0,r=0,last=null,tail=false,lc=null;
+  function ky(h){if(vw==='oe')return h.l?((+h.l%2)?'O':'E'):null;if(vw==='num')return h.l?String(h.l):null;return h.r}
   rs.forEach(function(h,i){
     if(h.r==='N'){if(lc)lc.t++;return}
-    if(last===null||h.r!==last){L++;c=L;r=0;tail=false}
+    var kk=ky(h);if(kk===null)return;
+    if(last===null||kk!==last){L++;c=L;r=0;tail=false}
     else if(!tail&&r<5&&!occ[c+','+(r+1)]){r++}
     else{tail=true;c++}
-    var x={c:c,r:r,s:h.r,t:0,i:i};occ[c+','+r]=x;cells.push(x);lc=x;last=h.r;
+    var x={c:c,r:r,s:kk,t:0,i:i};occ[c+','+r]=x;cells.push(x);lc=x;last=kk;
   });
   var mc=0;cells.forEach(function(x){if(x.c>mc)mc=x.c});
   var W=Math.max(mc+2,12)*28,o='<div class="board" id="board"><div class="road" style="width:'+W+'px">';
   cells.forEach(function(x){
-    var rd=rs[x.i],b='',col=colr(g,x.s);
-    if(rd.pred&&rd.pred.side){var ok=rd.pred.side===rd.r,gd=rd.pred.cls==='good';b='<i class="bd '+(gd?'g':'m')+(ok?'ok':'bad')+'">'+(ok?'✓':'✗')+'</i>'}
-    var st=g.dig?'background:'+col+';border-color:'+col:'border-color:'+col;
-    o+='<div class="cell'+(g.dig?' f':'')+'" style="left:'+(x.c*28)+'px;top:'+(x.r*28)+'px;'+st+'">'+(g.dig?(rd.l||''):'')+(x.t?'<u></u>':'')+b+'</div>';
+    var rd=rs[x.i],b='',col=vcol(g,vw,x.s);
+    if(vw==='bs'){
+      if(rd.pred&&rd.pred.side){var ok=rd.pred.side===rd.r,gd=rd.pred.cls==='good';b='<i class="bd '+(gd?'g':'m')+(ok?'ok':'bad')+'">'+(ok?'✓':'✗')+'</i>'}
+    }else{
+      var pr=vw==='oe'?rd.p2:rd.p3;
+      if(pr&&(vw==='oe'?pr.side:pr.ex)){
+        var ok2=vw==='oe'?(pr.side===((+rd.l%2)?'A':'B')):(String(rd.l)!==String(pr.ex));
+        b='<i class="bd x'+vw+(ok2?'ok':'bad')+'">'+(ok2?'✓':'✗')+'</i>';
+      }
+    }
+    var st='background:'+(col==='#15151c'?'#2a2a35':col)+';border-color:'+(col==='#15151c'?'#2a2a35':col);
+    o+='<div class="cell f" style="left:'+(x.c*28)+'px;top:'+(x.r*28)+'px;'+st+'">'+(g.dig?(rd.l||''):'')+(x.t?'<u></u>':'')+b+'</div>';
   });
   return o+'</div></div>';
 }
@@ -872,17 +1560,178 @@ var curC=null;
 function st_(l,v,c){return '<div class="stat"><span class="muted">'+l+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b></div>'}
 function sg(n){return (n>=0?'+':'')+fmt(n)}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+
+var LGO=null,TRK=null,NC={'1':'#3f9a3a','2':'#2a8cff','3':'#d49a22','4':'#e5622d'},OEC={O:'#ff3d8f',E:'#14a7c9'};
+function fvw(id){var g=G[id];if(!g||!g.dig||mode()==='train')return 'bs';return (S.cfg.fv==='oe'||S.cfg.fv==='num')?S.cfg.fv:'bs'}
+function vcol(g,vw,s){return vw==='oe'?OEC[s]:(vw==='num'?NC[s]:colr(g,s))}
+function fLg(vw){
+  var o=function(k){return vw===k?'':' style="opacity:.4"'};
+  return '<span'+o('bs')+'><i style="background:#2a8cff"></i>BIG/SMALL</span><span'+o('oe')+'><i style="background:#ff3d8f"></i>ODD/EVEN</span><span'+o('num')+'><i style="background:#a45cff"></i>৩ সংখ্যা</span><span class="w"><i class="lo"></i>রঙিন ভরাট ✓ = সঠিক</span><span class="w"><i class="lx"></i>লাল + রঙিন কিনারা ✗ = ভুল</span>';
+}
+/* ---- ODD/EVEN সিগন্যাল: একই ইঞ্জিন, শুধু ফল ODD(A)/EVEN(B) ধরে ---- */
+function oeRs(rs){var a=[];rs.forEach(function(r){if(!r.l)return;a.push({r:(+r.l%2)?'A':'B',pred:r.p2})});return a}
+function sigOE(id){TRK='oe';try{return signal(oeRs(R(id)),cfg().win,'',sigX(id))}finally{TRK=null}}
+/* ---- ৩ সংখ্যা সিগন্যাল: ৪টার মধ্যে যে সংখ্যাটা আসার সম্ভাবনা সবচেয়ে কম সেটা বাদ, বাকি ৩টা ধরা ---- */
+function sig3For(id){return sig3(R(id),cfg().win,sigX(id))}
+function sig3(rs,W,X){
+  var recs=rs.filter(function(r){return r.l}),seq=recs.map(function(r){return String(r.l)}),n=seq.length;
+  if(n<MIN)return {cls:'wait',n:n};
+  var f=0,lf=-1,ws=0,ls=-1,i,p;
+  for(i=recs.length-1;i>=0;i--){p=recs[i].p3;if(!p||!p.ex)continue;if(String(recs[i].l)===String(p.ex)){f++;if(lf<0)lf=i}else break}
+  for(i=recs.length-1;i>=0;i--){p=recs[i].p3;if(!p||!p.ex)continue;if(ls<0)ls=i;if(String(recs[i].l)!==String(p.ex))ws++;else break}
+  if(ws>0&&ws%3===0){var hw=recs.length-1-ls;if(hw<X.wp)return {cls:'cool',kind:'win',n:n,ws:ws,left:X.wp-hw}}
+  if(X.lim>0&&X.rounds>=X.warn&&!X.rec)return {cls:'stop',n:n,rounds:X.rounds,lim:X.lim};
+  if(f>=2){var hs=recs.length-1-lf;if(hs<X.skip)return {cls:'cool',kind:'loss',n:n,f:f,left:X.skip-hs}}
+  var cap=W>0?Math.min(W,n):n;cap=Math.min(cap,500);
+  var h=seq.slice(-cap).join(''),m=h.length,best=null,k;
+  for(k=0;k<=3;k++){
+    var ctx=k?h.slice(m-k):'',c={'1':0,'2':0,'3':0,'4':0},t=0,q;
+    for(q=k;q<m;q++){if(k&&h.substr(q-k,k)!==ctx)continue;c[h.charAt(q)]++;t++}
+    if(t<20)continue;
+    var e='1',d;
+    for(d=2;d<=4;d++)if(c[String(d)]<c[e])e=String(d);
+    var hit=t-c[e],ps=(hit+1.5)/(t+2),z=(hit-t*0.75)/Math.sqrt(t*0.1875),cls='no';
+    if(ps>=0.86&&t>=40&&z>=2.6)cls='good';else if(ps>=0.82&&t>=20&&z>=1.6)cls='med';
+    if(cls==='no')continue;
+    if(!best||z>best.z)best={k:k,t:t,e:e,hit:hit,ps:ps,z:z,cls:cls,c:c[e]};
+  }
+  if(!best)return {cls:'no',n:n,why:'স্মৃতিতে ('+m+' হাত) এমন কোনো সংখ্যা পাওয়া যায়নি যেটা শেষ ফলগুলোর পর স্পষ্টভাবে কম এসেছে, তাই ৩ সংখ্যার সিগন্যাল নেই।'};
+  var sl=f>=2?f-1:0;
+  if(sl>0&&!(best.cls==='good'&&best.ps>=0.84))return {cls:'no',n:n,why:'ভুল সিগন্যালের পর কঠোর যাচাই চলছে: ৩ সংখ্যার সিগন্যালের জন্য GOOD মান ও কমপক্ষে ৮৪% দরকার। এখনকার: '+pct(best.ps)+'%। তাই অপেক্ষা।'};
+  var rule=best.k?('শেষ '+best.k+' সংখ্যার মতো পরিস্থিতি'):'শেষ '+m+' হাতের মোট হার';
+  return {cls:best.cls,ex:best.e,ps:best.ps,k:best.t,hit:best.hit,w:m,n:n,rule:rule,
+    txt:rule+' '+best.t+' বার এসেছিল, এর পরে '+best.e+' সংখ্যাটা এসেছে মাত্র '+best.c+' বার, বাকি ৩টা সংখ্যা '+best.hit+' বার (সাধারণ হারের চেয়ে z='+(Math.round(best.z*10)/10)+')'};
+}
+function fanBar(rs,vw){
+  var keys=vw==='oe'?['O','E']:['1','2','3','4'],cnt={},tot=0,i;
+  keys.forEach(function(k){cnt[k]=0});
+  rs.slice(-500).forEach(function(r){if(!r.l)return;var k=vw==='oe'?((+r.l%2)?'O':'E'):String(r.l);cnt[k]++;tot++});
+  if(!tot)return '';
+  var o='<div class="bar">',used=0;
+  keys.forEach(function(k,ix){
+    var w=ix===keys.length-1?100-used:pct(cnt[k]/tot);used+=w;
+    o+='<div style="width:'+w+'%;background:'+(vw==='oe'?OEC[k]:NC[k])+'">'+(vw==='oe'?(k==='O'?'ODD':'EVEN'):k)+' '+w+'%</div>';
+  });
+  return o+'</div>';
+}
+function fanPills(id,rs,tm,T,ca,cb){
+  var g=G[id],vw=fvw(id),n=tm?T.length:rs.length;
+  if(vw==='oe'){var od=0,ev=0;rs.forEach(function(r){if(r.l){if(+r.l%2)od++;else ev++}});
+    return '<span class="ft">ODD / EVEN হিস্ট্রি · #'+n+'</span><span class="fp o"><i>ODD</i><b>'+od+'</b></span><span class="fp e"><i>EVEN</i><b>'+ev+'</b></span>'}
+  if(vw==='num'){var c={'1':0,'2':0,'3':0,'4':0};rs.forEach(function(r){if(r.l&&c[r.l]!==undefined)c[r.l]++});
+    return '<span class="ft">সংখ্যা হিস্ট্রি · #'+n+'</span>'+[1,2,3,4].map(function(k){return '<span class="fp s n'+k+'"><i>'+k+'</i><b>'+c[k]+'</b></span>'}).join('')}
+  if(!g.dig){
+    var cl=function(c){return c==='#15151c'?'#2a2a35':c},tn=0;rs.forEach(function(r){if(r.r==='N')tn++});
+    var sc=g.N?' s':'';
+    return '<span class="ft">রেজাল্ট হিস্ট্রি · #'+n+'</span><span class="fp'+sc+'" style="background:'+cl(g.A[1])+'"><i>'+g.A[0]+'</i><b>'+ca+'</b></span><span class="fp'+sc+'" style="background:'+cl(g.B[1])+'"><i>'+g.B[0]+'</i><b>'+cb+'</b></span>'+(g.N?'<span class="fp s" style="background:#16a34a"><i>'+g.N+'</i><b>'+tn+'</b></span>':'');
+  }
+  return '<span class="ft">রেজাল্ট হিস্ট্রি · #'+n+'</span><span class="fp a"><i>'+g.A[0]+'</i><b>'+ca+'</b></span><span class="fp b"><i>'+g.B[0]+'</i><b>'+cb+'</b></span>';
+}
+function lastFan(id,vw){
+  if(vw==='bs')return lastSig(id);
+  var rs=R(id);
+  for(var i=rs.length-1;i>=0;i--){
+    var r=rs[i],pr=vw==='oe'?r.p2:r.p3;
+    if(!pr||!(vw==='oe'?pr.side:pr.ex))continue;
+    var okk=vw==='oe'?pr.side===((+r.l%2)?'A':'B'):String(r.l)!==String(pr.ex),
+        nmx=vw==='oe'?(pr.side==='A'?'ODD':'EVEN'):('বাদ '+pr.ex);
+    return '<div class="muted" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">শেষ সিগন্যাল ('+nmx+'): প্রকৃত ফল <b>'+esc(r.l)+'</b> · '+(okk?'<b style="color:var(--good)">✓ WIN</b>':'<b style="color:#ff6b6b">✗ LOSS</b>')+' · এন্ট্রি: '+(pr.en?'হ্যাঁ':'না')+'</div>';
+  }
+  return '';
+}
+function whyNo(p){
+  if(p.cls==='wait')return 'ডাটা জমছে: আরও '+Math.max(0,MIN-p.n)+'টা হাত দিন। '+MIN+' হাতের পর থেকে সিগন্যাল শুরু হবে।';
+  if(p.cls==='cool')return p.kind==='win'?'পরপর '+p.ws+'টি সিগন্যাল সঠিক হয়েছে। নতুন পরিস্থিতি ও ডেটা বিশ্লেষণের জন্য আরও '+p.left+'টা হাত না আসা পর্যন্ত নতুন সিগন্যাল বন্ধ।':'টানা '+p.f+'টা সিগন্যাল ভুল হয়েছে। আরও '+(p.left>0?p.left:0)+'টা হাত বাদ দিয়ে নতুন প্যাটার্ন তৈরি না হওয়া পর্যন্ত সিগন্যাল আসবে না।';
+  if(p.cls==='stop')return '<b style="color:#ff6b6b">⚠ এই টেবিলে আর নয়, অপেক্ষা করুন অথবা নতুন টেবিলে যান।</b> টেবিলের কার্ড শেষ পর্যায়ে ('+p.rounds+' রাউন্ড হয়েছে, সীমা '+p.lim+')।';
+  return p.why||'এখন কোনো সিগন্যাল নেই।';
+}
+function enBtns(t,pd){return '<div class="fen"><span>ধরবেন?</span><button data-t="'+t+'" data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-t="'+t+'" data-en="0" class="'+(pd===0?'on':'')+'">না</button></div>'}
+function fanSig(id,p,el){
+  var pd2=S.pd2&&S.pd2[id],pd3=S.pd3&&S.pd3[id];
+  var g=G[id],Rr=replay(id),pd=S.pd&&S.pd[id],blk=Rr.bust||Rr.halt,nm=g.A[0]+' / '+g.B[0],vw=fvw(id);
+  var p2=g.dig?sigOE(id):{cls:'no'},p3=g.dig?sig3For(id):{cls:'no'},isS=function(q){return q.cls==='good'||q.cls==='med'};
+  function card(k,cc,ttl,q,body){
+    var sel=vw===k?' sel':'',h0='<div class="fc '+cc+sel+'" data-v="'+k+'"><div class="ftl">'+ttl+'</div>';
+    if(isS(q)){var gd=q.cls==='good';return h0+'<div class="fcl '+(gd?'good':'med')+'">'+(gd?'GOOD':'MEDIUM')+' · '+pct(q.ps)+'%</div>'+body+'</div>'}
+    var lab={wait:'অপেক্ষা',no:'অপেক্ষা',cool:'বিরতি',stop:'সতর্কতা'}[q.cls]||'অপেক্ষা';
+    var sub=q.cls==='wait'?'আরও '+Math.max(0,MIN-q.n)+'টা হাত':q.cls==='cool'?(q.left>0?'আরও '+q.left+'টা হাত':'অপেক্ষা করুন'):q.cls==='stop'?'এই টেবিলে আর নয়':'সিগন্যাল নেই';
+    return h0+'<div class="fcl'+(q.cls==='stop'?' stop':'')+'">'+lab+'</div><div class="fdash"></div><div class="fnone">'+sub+'</div></div>';
+  }
+  var b1='',b2='',b3='';
+  if(isS(p)){
+    var big=p.side==='A',fill=Math.max(8,Math.min(100,Math.round(Rr.st/Math.max(1,Rr.bal)*100)));
+    var sA=g.dig?'':' style="background:'+g.A[1]+'"',sB=g.dig?'':' style="background:'+(g.B[1]==='#15151c'?'#2a2a35':g.B[1])+'"';
+    b1='<div class="fbb"><div class="fb big'+(big?' rec':' dim')+'"'+sA+'>'+g.A[0]+'</div><div class="fb sm'+(big?' dim':' rec')+'"'+sB+'>'+g.B[0]+'</div></div>'+
+      '<div class="fbar"><i style="width:'+fill+'%"></i></div><div class="fstk">স্টেক '+(blk?'—':fmt(Rr.st))+'</div>'+
+      (blk?'<div class="fen"><span>'+(Rr.halt?'Stop-Loss ছুঁয়েছে':'ব্যালেন্স শেষ')+'</span></div>':'<div class="fen"><span>ধরবেন?</span><button data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-en="0" class="'+(pd===0?'on':'')+'">না</button></div>');
+  }
+  if(isS(p2)){
+    var od=p2.side==='A';
+    b2='<div class="fbb"><div class="fb od'+(od?' rec':' dim')+'">ODD</div><div class="fb ev'+(od?' dim':' rec')+'">EVEN</div></div><div class="fbar pk"><i style="width:'+pct(p2.ps)+'%"></i></div>'+enBtns('oe',pd2);
+  }
+  if(isS(p3)){
+    var ch='';['1','2','3','4'].forEach(function(d){if(d!==String(p3.ex))ch+='<b style="background:'+NC[d]+'">'+d+'</b>'});
+    b3='<div class="fnum">'+ch+'</div><div class="fbar pu"><i style="width:'+pct(p3.ps)+'%"></i></div><div class="fstk">বাদ: '+p3.ex+'</div>'+enBtns('num',pd3);
+  }
+  var c1=card('bs','c1',nm,p,b1),c2=card('oe','c2','ODD / EVEN',p2,b2),c3=card('num','c3','৩ সংখ্যা',p3,b3);
+  var q=vw==='oe'?p2:(vw==='num'?p3:p),ttl=vw==='oe'?'ODD / EVEN':(vw==='num'?'৩ সংখ্যা':nm),why;
+  if(isS(q)){
+    var gd2=q.cls==='good',pick=vw==='oe'?(q.side==='A'?'ODD':'EVEN'):(vw==='num'?'বাদ '+q.ex+' (ধরুন: '+['1','2','3','4'].filter(function(d){return d!==String(q.ex)}).join(', ')+')':g[q.side][0]);
+    why='<b>'+ttl+'</b> ('+(gd2?'GOOD':'MEDIUM')+' · '+pct(q.ps)+'%) → <b>'+pick+'</b>: '+q.txt+(q.cls==='med'?' · আত্মবিশ্বাস সীমিত':'')+
+      '<div class="muted">বিশ্লেষিত শেষ '+(q.W||q.w||'—')+' হাত · প্যাটার্ন: '+esc(q.rule||'—')+'</div>'+
+      (q.cal?'<div class="muted">বাস্তব ফলাফল ('+q.cal+'টি) মিলিয়ে কনফিডেন্স সংশোধিত।</div>':'')+
+      (vw==='bs'&&p.N<100?'<div class="muted">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'')+lastFan(id,vw);
+  }else why='<b>'+ttl+':</b> '+whyNo(q)+lastFan(id,vw);
+  el.className='fsig';
+  el.innerHTML='<div class="fgrid'+(g.dig?'':' one')+'">'+c1+(g.dig?c2+c3:'')+'</div><div class="frs"><h2>সিগন্যালের কারণ</h2><div class="frt">'+why+'</div></div>';
+}
+/* ---- সিগন্যাল নদী: প্রতিটা সিগন্যাল ✓/✗ + শতাংশ ---- */
+function riverItems(rs,vw){
+  var a=[];
+  rs.forEach(function(r,i){
+    var pr=vw==='oe'?r.p2:(vw==='num'?r.p3:r.pred),k;
+    if(!pr)return;
+    if(vw==='num'){if(!pr.ex)return;k=String(r.l)!==String(pr.ex)?'w':'l'}
+    else if(vw==='oe'){if(!pr.side)return;k=pr.side===((+r.l%2)?'A':'B')?'w':'l'}
+    else{if(!pr.side)return;k=r.r==='N'?'t':(r.r===pr.side?'w':'l')}
+    a.push({k:k,m:pr.cls==='med',n:i+1});
+  });
+  return a;
+}
+function riverGrid(a){
+  var occ={},cells=[],L=-1,c=0,r=0,last=null,tail=false,mc=0;
+  a.forEach(function(x){
+    if(last===null||x.k!==last){L++;c=L;r=0;tail=false}
+    else if(!tail&&r<3&&!occ[c+','+(r+1)]){r++}
+    else{tail=true;c++}
+    occ[c+','+r]=1;cells.push({c:c,r:r,x:x});last=x.k;if(c>mc)mc=c;
+  });
+  var W=Math.max(mc+2,10)*22,o='<div class="rvb"><div style="width:'+W+'px">';
+  cells.forEach(function(q){o+='<i class="rc '+q.x.k+(q.x.m?' m':'')+'" title="#'+q.x.n+(q.x.m?' MEDIUM':' GOOD')+'" style="left:'+(q.c*22+2)+'px;top:'+(q.r*22+2)+'px">'+(q.x.k==='w'?'✓':(q.x.k==='l'?'✗':'='))+'</i>'});
+  return o+'</div></div>';
+}
+function fanRiver(id,rs){
+  var g=G[id],tr=g.dig?[['bs',g.A[0]+' / '+g.B[0],'#2a8cff'],['oe','ODD / EVEN','#ff3d8f'],['num','৩ সংখ্যা','#a45cff']]:[['bs',g.A[0]+' / '+g.B[0],'#f5c542']],o='',any=false;
+  tr.forEach(function(t){
+    var a=riverItems(rs,t[0]),w=0,l=0,tt=0;
+    a.forEach(function(x){if(x.k==='w')w++;else if(x.k==='l')l++;else tt++});
+    var d=w+l,p=d?Math.round(w*100/d):null,pc=p===null?'var(--mu)':(p>=60?'#2fd47a':(p>=50?'#f2b134':'#ff6b6b'));
+    o+='<div class="rvr"><div class="rvh"><b style="color:'+t[2]+'">'+t[1]+'</b><span class="rvp" style="color:'+pc+'">'+(p===null?'—':'সঠিক '+p+'%')+' <small>('+w+' ✓ · '+l+' ✗'+(tt?' · '+tt+' টাই':'')+')</small></span></div>'+(a.length?riverGrid(a):'<div class="rve">এখনো কোনো সিগন্যাল ধরা হয়নি।</div>')+'</div>';
+    if(a.length)any=true;
+  });
+  return o+(any?'<div class="rvn">✓ = সিগন্যাল সঠিক · ✗ = ভুল · ফাঁপা কিনারা = MEDIUM</div>':'');
+}
 function renderHome(){
   var pv=curP,H=S.h||[],net=0,rd=0,live=0;
   H.forEach(function(h){net+=+h.net||0;rd+=+h.rounds||0});
   Object.keys(S.r).forEach(function(k){live+=S.r[k].length});
   $('dash').innerHTML=tile_('মোট সেভ সেশন',H.length,'#27b5ff','#0b2a4a','bars')+tile_('মোট সেভ রাউন্ড',rd,'#2fd47a','#0a3a1c','trophy')+tile_('মোট লাভ/লস',sg(net),net>=0?'#2fd47a':'#ff6b6b',net>=0?'#0a3a1c':'#3a0a0e','trend')+tile_('চলমান হাত (সেভ হয়নি)',live,'#b46bff','#2a0f4a','cal');
-  $('provs').style.display=pv?'none':'';$('offg').style.display=pv?'none':'';
-  $('list').className=pv?'':'hide';
+  $('provs').style.display=pv?'none':'';
+  $('list').className=pv?'':'hide';document.body.dataset.pv=pv?'1':'';
   if(!pv){
     $('provs').innerHTML=Object.keys(P).map(function(k){
       var n=Object.keys(G).filter(function(id){return G[id].pv===k}).length;
-      return '<button class="gc prov '+k+'" data-p="'+k+'"><span class="big">'+ic(k==='evo'?'bars':'pad',64)+'</span><b>'+P[k]+'</b><span class="pill">'+n+'টা গেম</span><span class="chev">'+ic('chev',20)+'</span></button>'}).join('');
+      return '<button class="gc prov '+k+'" data-p="'+k+'"><span class="plogo'+(k==='evo'?'':' l')+'">'+(PL[k]||k.toUpperCase())+'</span><b>'+P[k]+'</b><span class="pill">'+n+'টা গেম</span><span class="chev">'+ic('chev',20)+'</span></button>'}).join('');
     return;
   }
   $('pname').textContent=P[pv];
@@ -900,19 +1749,21 @@ function render(){
   var id=cur,g=G[id],rs=R(id),W=cfg().win,p=sigFor(id),ca=0,cb=0,cn=0,tm=mode()==='train',T=(S.man[id]||'')+(S.t[id]||'');
   if(tm){ca=cntCh(T,'A');cb=cntCh(T,'B')}else rs.forEach(function(r){if(r.r==='A')ca++;else if(r.r==='B')cb++;else cn++});
   document.getElementById('gname').textContent=P[g.pv]+' · '+g.n;
+  document.getElementById('game').classList.add('fan');document.getElementById('game').classList.toggle('nd',!g.dig);
+  var lgE=document.getElementById('lg');if(LGO===null)LGO=lgE.innerHTML;lgE.innerHTML=g.dig?fLg(fvw(id)):'<span class="w"><i class="lo"></i>রঙিন ভরাট ✓ = সঠিক</span><span class="w"><i class="lx"></i>লাল + রঙিন কিনারা ✗ = ভুল</span>';
   $('gband').style.background='linear-gradient(90deg,'+g.A[1]+','+g.B[1]+')';var tb=$('tbl');if(document.activeElement!==tb)tb.value=S.tn[id]||'';
   var pl=function(c,t,n){return '<span class="pill"><b style="background:'+c+'">'+t+'</b>'+n+'</span>'};
-  document.getElementById('pills').innerHTML='<span class="muted">#'+(tm?T.length:rs.length)+'</span>'+pl(g.A[1],g.A[0],ca)+pl(g.B[1],g.B[0],cb)+(g.N?pl('#16a34a',g.N,cn):'');
+  document.getElementById('pills').innerHTML=fanPills(id,rs,tm,T,ca,cb)||('<span class="muted">#'+(tm?T.length:rs.length)+'</span>'+pl(g.A[1],g.A[0],ca)+pl(g.B[1],g.B[0],cb)+(g.N?pl('#16a34a',g.N,cn):''));
   var ls=tm?T.slice(-500).split('').map(function(c){return {r:c}}):rs.filter(function(r){return r.r!=='N'}).slice(-500),la=ls.filter(function(r){return r.r==='A'}).length,tot=ls.length;
   document.getElementById('stbar').innerHTML=tot?'<div class="bar"><div style="width:'+pct(la/tot)+'%;background:'+g.A[1]+'">'+g.A[0]+' '+pct(la/tot)+'%</div><div style="width:'+(100-pct(la/tot))+'%;background:'+g.B[1]+'">'+g.B[0]+' '+(100-pct(la/tot))+'%</div></div>':'';
-  var rv=tm?T.slice(-150).split('').map(function(c){return {r:c}}):rs;document.getElementById('road').innerHTML=rv.length?roadHtml(id,rv):'<div class="muted">এখনো কিছু নেই। নিচের বোতাম চাপুন।</div>';
+  var rv=tm?T.slice(-150).split('').map(function(c){return {r:c}}):rs;$('pills').classList.toggle('wr',fvw(id)==='num'||(!g.dig&&!!g.N));if(g.dig&&fvw(id)!=='bs')$('stbar').innerHTML=fanBar(rs,fvw(id));document.getElementById('road').innerHTML=rv.length?roadHtml(id,rv,fvw(id)):'<div class="muted">এখনো কিছু নেই। নিচের বোতাম চাপুন।</div>';
   var bd=document.getElementById('board');if(bd)bd.scrollLeft=bd.scrollWidth;
 
   var bt='',dk='linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),';
   var b=document.getElementById('btns');
   if(g.dig){
     b.style.gridTemplateColumns='repeat(4,1fr)';
-    [['B','1'],['B','2'],['A','3'],['A','4']].forEach(function(x){bt+='<button data-k="'+x[0]+'" data-l="'+x[1]+'" style="background:'+dk+colr(g,x[0])+'">'+x[1]+'</button>'});
+    [['B','1'],['B','2'],['A','3'],['A','4']].forEach(function(x){var gr=x[0]==='A'?'linear-gradient(#f0b930,#c98a12);border-color:#ffe08a':'linear-gradient(#4cc04a,#2f8a2c);border-color:#a6ec9f';bt+='<button data-k="'+x[0]+'" data-l="'+x[1]+'" style="background:'+gr+'">'+x[1]+'<small>'+g[x[0]][0]+' · '+(x[1]%2?'ODD':'EVEN')+'</small></button>'});
   }else{
     b.style.gridTemplateColumns='1fr .8fr 1fr';
     bt='<button data-k="A" style="background:'+dk+g.A[1]+'">'+g.A[0]+'</button><button data-k="N" style="background:'+dk+'#16a34a">'+g.N+'</button><button data-k="B" style="background:'+dk+(g.B[1]==='#15151c'?'#2a2a35':g.B[1])+'">'+g.B[0]+'</button>';
@@ -921,7 +1772,8 @@ function render(){
 
   var el=document.getElementById('sig'),h='';
   el.className='card sig '+p.cls;
-  if(p.cls==='wait')h='<div class="cls">ডাটা জমছে</div><div class="res none">অপেক্ষা</div><div class="muted">আরও '+(MIN-p.n)+'টা হাত দিন। '+MIN+' হাতের পর থেকে সিগন্যাল শুরু হবে।</div>';
+  if(1)h=null;
+  else if(p.cls==='wait')h='<div class="cls">ডাটা জমছে</div><div class="res none">অপেক্ষা</div><div class="muted">আরও '+(MIN-p.n)+'টা হাত দিন। '+MIN+' হাতের পর থেকে সিগন্যাল শুরু হবে।</div>';
   else if(p.cls==='cool')h=p.kind==='win'?'<div class="cls">বিরতি</div><div class="res none">অপেক্ষা করুন</div><div class="muted">পরপর '+p.ws+'টি সিগন্যাল সঠিক হয়েছে। নতুন পরিস্থিতি ও ডেটা বিশ্লেষণের জন্য আরও '+p.left+'টা হাত না আসা পর্যন্ত নতুন সিগন্যাল বন্ধ।</div>':'<div class="cls">বিরতি</div><div class="res none">অপেক্ষা করুন</div><div class="muted">টানা '+p.f+'টা সিগন্যাল ভুল হয়েছে। আরও '+(p.left>0?p.left:0)+'টা হাত বাদ দিয়ে নতুন প্যাটার্ন তৈরি না হওয়া পর্যন্ত সিগন্যাল আসবে না।</div>';
   else if(p.cls==='stop')h='<div class="cls" style="color:#ff6b6b">⚠ সতর্কতা</div><div class="res none" style="font-size:22px;color:#ff6b6b">এই টেবিলে আর নয়, অপেক্ষা করুন অথবা নতুন টেবিলে যান।</div><div class="muted">টেবিলের কার্ড শেষ পর্যায়ে চলে এসেছে। এখন নতুন সিগন্যাল দিলে সেটি ভুল হলে সঠিক সিগন্যাল পাওয়ার আগেই টেবিলের কার্ড শেষ হয়ে যেতে পারে। ('+p.rounds+' রাউন্ড হয়েছে, সীমা '+p.lim+')</div>';
   else if(p.cls==='no')h='<div class="cls">কোনো সিগন্যাল নেই</div><div class="res none">NO SIGNAL</div><div class="muted">'+p.why+'</div>';
@@ -933,7 +1785,7 @@ function render(){
       '<div class="muted" style="margin-top:6px">বিশ্লেষিত শেষ <b>'+(p.W||'—')+'</b> হাত · শনাক্ত প্যাটার্ন: <b>'+esc(p.rule||'—')+'</b></div>'+
       '<div class="muted">'+p.txt+(p.cls==='med'?' · আত্মবিশ্বাস সীমিত':'')+'</div>'+(p.cal?'<div class="muted">বাস্তব ফলাফল ('+p.cal+'টি) মিলিয়ে কনফিডেন্স সংশোধিত।</div>':'')+(p.N<100?'<div class="warn">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'');
   }
-  el.innerHTML=h;bank(id,p,el);if(!tm&&synOn(id)&&!SYN[id])0;
+  if(h===null){fanSig(id,p,el);bank(id,p,document.createElement('div'))}else{el.innerHTML=h;bank(id,p,el)}if(!tm&&synOn(id)&&!SYN[id])0;
   document.getElementById('lPN').style.display=g.N?'':'none';
 
   var sg=rs.filter(function(r){return r.pred&&r.pred.side&&r.r!=='N'});
@@ -957,6 +1809,7 @@ function render(){
   if(A.n<30)note='সিগন্যাল কম ('+A.n+'), তাই শতাংশ এখনো নির্ভরযোগ্য নয়।';
   else if(A.c/A.n<=bc/bn+0.03)note='সতর্কতা: সঠিকতা সাধারণ বেসলাইনের চেয়ে বিশেষ ভালো নয়। ধারাটা এলোমেলো হতে পারে।';
   sigLogUI(rs,g);
+  $('rvBody').innerHTML=fanRiver(id,rs);[].forEach.call(document.querySelectorAll('#cRiver .rvb'),function(b){b.scrollLeft=b.scrollWidth});
   document.getElementById('perfNote').innerHTML=note?'<div class="warn">'+note+'</div>':'';
 
   var seq=rs.filter(function(r){return r.r!=='N'}),w=W>0?seq.slice(-W):seq,wa=w.filter(function(r){return r.r==='A'}).length;
@@ -965,7 +1818,7 @@ function render(){
   if(p.rule)rows+='<tr><td>সক্রিয় নিয়ম</td><td>'+p.rule+'</td></tr>';
   rows+='<tr><td>স্মৃতি (প্রশিক্ষণ + লাইভ)</td><td>'+(T.length+seq.length)+' হাত ('+T.length+' + '+seq.length+')</td></tr>';
   document.getElementById('det').innerHTML=rows;
-  var vis=tm?'none':'';['sig','cBank','cPerf','cSigLog','cDet','cSave'].forEach(function(x){document.getElementById(x).style.display=vis});
+  var vis=tm?'none':'';['sig','cBank','cPerf','cSigLog','cDet','cSave','cRiver'].forEach(function(x){document.getElementById(x).style.display=vis});
   document.getElementById('cTrain').style.display=tm?'':'none';
   [].forEach.call(document.querySelectorAll('#seg button'),function(b){b.style.background=(b.dataset.m===(tm?'train':'live'))?'#4a3610':'#0a0805'});
   if(tm){
@@ -991,7 +1844,7 @@ document.getElementById('menu').onclick=function(e){var t=e.target.closest('.gc'
 document.getElementById('lback').onclick=function(){location.hash=''};
 document.getElementById('back').onclick=function(){location.hash=cur?G[cur].pv:''};
 document.getElementById('btns').onclick=function(e){var t=e.target.closest('button');if(t&&cur){if(mode()==='train'){tadd(cur,t.dataset.k);save();render()}else add(cur,t.dataset.k,t.dataset.l||'')}};
-document.getElementById('undo').onclick=function(){if(cur){if(mode()==='train')S.man[cur]=(S.man[cur]||'').slice(0,-1);else{R(cur).pop();if(S.pd)delete S.pd[cur]}save();render()}};
+document.getElementById('undo').onclick=function(){if(cur){if(mode()==='train')S.man[cur]=(S.man[cur]||'').slice(0,-1);else{R(cur).pop();if(S.pd)delete S.pd[cur];if(S.pd2)delete S.pd2[cur];if(S.pd3)delete S.pd3[cur]}save();render()}};
 function tadd(id,k){if(k!=='A'&&k!=='B')return;var s=(S.man[id]||'')+k;if(s.length>400000)s=s.slice(s.length-400000);S.man[id]=s}
 document.getElementById('seg').onclick=function(e){var b=e.target.closest('button');if(b){S.cfg.mode=b.dataset.m;save();render()}};
 document.getElementById('trAdd').onclick=function(){
@@ -1002,9 +1855,11 @@ document.getElementById('trAdd').onclick=function(){
 document.getElementById('trClr').onclick=function(){ask('এই গেমের বাস্তব টেবিল History (সেভ করা টেবিল থেকে জমা) মুছে যাবে। ম্যানুয়াল ও সিন্থেটিক History অক্ষত থাকবে। নিশ্চিত?',function(){S.t[cur]='';save();render()})};
 document.getElementById('trChg').onclick=function(){ask('CHANGE HISTORY: সব গেমের জন্য নতুন করে ৪,০০,০০০ সিন্থেটিক (কৃত্রিম) History তৈরি হবে, আগেরটি বদলে যাবে। আপনার ম্যানুয়াল ও বাস্তব টেবিল History মুছবে না। এগিয়ে যাবেন?',function(){S.synSeed=newSeed();S.synOff={};SYN={};save();render()})};
 document.getElementById('trAll').onclick=function(){ask('Clear All History: এই গেমের সিন্থেটিক ও ম্যানুয়াল History সব মুছে যাবে। বাস্তব টেবিল History থাকবে। এরপর নিজের হাতে নতুন History বসাতে পারবেন। নিশ্চিত?',function(){S.synOff=S.synOff||{};S.synOff[cur]=1;S.man[cur]='';delete SYN[cur];save();render()})};
-document.getElementById('sig').addEventListener('click',function(e){var b=e.target.closest('button[data-en]');if(!b||!cur||mode()==='train')return;S.pd=S.pd||{};S.pd[cur]=+b.dataset.en;save();render()});
+document.getElementById('sig').addEventListener('click',function(e){
+  if(!e.target.closest('button')){var fc=e.target.closest('.fc[data-v]');if(fc&&cur&&G[cur].dig&&mode()!=='train'){S.cfg.fv=fc.dataset.v;save();render();return}}
+  var b=e.target.closest('button[data-en]');if(!b||!cur||mode()==='train')return;var ky=b.dataset.t==='oe'?'pd2':(b.dataset.t==='num'?'pd3':'pd');S[ky]=S[ky]||{};S[ky][cur]=+b.dataset.en;save();render()});
 document.getElementById('clr').onclick=function(){
-  if(this.dataset.arm==='1'){S.r[cur]=[];if(S.pd)delete S.pd[cur];save();render();this.textContent='এই গেমের সব মুছুন';this.dataset.arm='0'}
+  if(this.dataset.arm==='1'){S.r[cur]=[];if(S.pd)delete S.pd[cur];if(S.pd2)delete S.pd2[cur];if(S.pd3)delete S.pd3[cur];save();render();this.textContent='এই গেমের সব মুছুন';this.dataset.arm='0'}
   else{this.dataset.arm='1';this.textContent='নিশ্চিত? আবার চাপুন'}
 };
 document.getElementById('exp').onclick=function(){
@@ -1013,7 +1868,7 @@ document.getElementById('exp').onclick=function(){
   a.download='pattern-ai-backup.json';a.click();
 };
 window.addEventListener('hashchange',route);
-var ICN={'Roulette':'wheel','Sic Bo & Dice':'dice','Hi Lo & Dragon Tiger':'updown','Baccarat':'cards','Fan Tan':'fan','Andar Bahar':'ab'};
+var ICN={'Roulette':'wheel','Sic Bo & Dice':'dice','Hi Lo & Dragon Tiger':'updown','Baccarat':'cards','Fan Tan':'fan','Andar Bahar':'ab','Dice':'dice','Dragon Tiger':'updown','Sedie':'fan'};
 var IC={bars:'<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M12 14h2M16 14h2M8 18h2M12 18h2"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>',logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',plane:'<path d="M21 4L3 11l6 2 2 6 3-4 5 3 2-14zM9 13l12-9"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>',chev:'<path d="M9 6l6 6-6 6"/>',wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor"><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/></g>',updown:'<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/>',cards:'<rect x="4" y="6" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12M7.5 13.5l1.5-2 1.5 2-1.5 2z"/>',fan:'<circle cx="7" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="3.2"/><circle cx="11.5" cy="16.5" r="3.2"/>',ab:'<path d="M3 19L8 5l5 14M5 14h6M16 5v14h3a3.5 3.5 0 0 0 0-7h-3"/>',history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',backup:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',pad:'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>'};
 function ic(n,sz){return '<svg viewBox="0 0 24 24" width="'+(sz||24)+'" height="'+(sz||24)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
 function logo(u){var g='gd'+u;return '<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="AI WINNER"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe68a"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs><circle cx="60" cy="66" r="50" fill="#0a0703" stroke="url(#'+g+')" stroke-width="4"/><circle cx="60" cy="66" r="42" fill="none" stroke="url(#'+g+')" stroke-width="1.5"/><path d="M34 44l8 8 10-16 8 16 8-16 10 16 8-8-4 20H38z" fill="url(#'+g+')"/><text x="60" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#fff">AI</text><text x="60" y="100" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="16" fill="url(#'+g+')">WINNER</text></svg>'}
@@ -1227,8 +2082,23 @@ $('sndbox').addEventListener('click',function(e){
 snIcon();
 
 /* ---- বর্তমান AI WINNER সিগন্যাল/হিস্ট্রির সাউন্ড ---- */
-function sigSnd(id,p,k){
+function sigSnd(id,p,k,e){
   try{
+    var gg=G[id],vw=fvw(id);
+    if(gg&&gg.dig&&vw!=='bs'&&e){
+      var q=vw==='oe'?e.p2:e.p3,had2=!!(q&&(q.cls==='good'||q.cls==='med')),dl2=0;
+      if(had2){
+        var ok2=vw==='oe'?q.side===((+e.l%2)?'A':'B'):String(e.l)!==String(q.ex);
+        if(ok2){SND.play('cheer');winFx()}else{SND.play('lose');toast('✗ সিগন্যাল ভুল','l')}
+        dl2=1100;
+      }
+      var n2=vw==='oe'?sigOE(id):sig3For(id),pc=q?q.cls:'';
+      setTimeout(function(){
+        if(n2.cls==='good'||n2.cls==='med')SND.play('notif');
+        else if((n2.cls==='cool'||n2.cls==='stop')&&pc!==n2.cls)SND.play('warn');
+      },dl2);
+      return;
+    }
     var had=(p.cls==='good'||p.cls==='med'),dl=0;
     if(had){
       if(k===p.side){SND.play('cheer');winFx()}
@@ -1550,7 +2420,7 @@ $('rReset').onclick=function(){if(RV.busy)return;ogReset('rou',function(){RV.bet
 $('rNew').onclick=function(){ogS().rou=null;ogG('rou');save();RV.bets={};RV.stack=[];rouOpen()};
 
 /* ---- Offline Game বাটন ও নতুন রাউটিং ---- */
-$('offg').onclick=function(e){var t=e.target.closest('.ogt');if(t)location.hash=t.dataset.go};
+
 var OGH={'play-andar':'ogab','play-roulette':'ogrou'},curOG=null;
 function route(){
   if(live_()&&lstate()==='locked'&&location.hash){location.hash='';return}
@@ -1609,8 +2479,8 @@ function perfAgg(){
 /* সিগন্যাল চূড়ান্ত করার আগে: প্রমাণ যাচাই, বাস্তব ফল দিয়ে কনফিডেন্স সংশোধন, ভুলের পর কঠোরতা */
 function refine(o,N,sl,n){
   var k=o.k||0;
-  if(o.cls==='good'&&(k<12||N<100))o.cls='med';
-  var a=perfAgg(),b=o.rk&&a.rk[o.rk];
+  if(o.cls==='good'&&(k<12||(!TRK&&N<100)))o.cls='med';
+  var a=TRK?{rk:{}}:perfAgg(),b=o.rk&&a.rk[o.rk];
   if(b&&b.n>=20){
     if(b.n>=30&&b.h/b.n<0.5)return {cls:'no',n:n,why:'এই নিয়মের এ পর্যন্ত বাস্তব ফল ('+b.h+'/'+b.n+' সঠিক) ভালো নয়, তাই সিগন্যাল দেওয়া হলো না।'};
     o.ps=(o.ps*20+b.h)/(20+b.n);o.cal=b.n;
@@ -1872,7 +2742,7 @@ $('fReg').onsubmit=function(e){
   if(!pwOk(p,$('rp2').value))return;
   var salt=crypto.getRandomValues(new Uint8Array(16));
   hashPw(p,salt).then(function(h){
-    A={u:u,s:hex(salt),h:h,on:true};sA();
+    A={u:u,s:hex(salt),h:h,on:true,ph:($('rph').value||'').trim()};sA();
     LIC={u:u,did:rid(),t0:tnow()};sL();
     $('rp').value=$('rp2').value='';fails=0;touch(true);open_();
   }).catch(function(){bad('রেজিস্ট্রেশন হয়নি, আবার চেষ্টা করুন।')});
@@ -1909,7 +2779,54 @@ if(A&&A.sec){delete A.sec;sA()}
 if(!A)sv('fReg');else sv('fLog');
 if(A&&A.on&&idleOk()){touch(true);open_()}
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>
+<script>(function(){
+var T={fLog:'লগ ইন',fReg:'সাইন আপ',fFor:'নতুন পাসওয়ার্ড সেট'};
+var _sv=window.sv;
+window.sv=function(v){_sv(v);document.getElementById('ltitle').textContent=T[v]||'';document.getElementById('lx').classList.toggle('hide',v==='fLog'||v==='fReg')};
+document.getElementById('lx').onclick=function(){sv('fLog')};
+[].forEach.call(document.querySelectorAll('#login .eye'),function(b){b.onclick=function(){var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.classList.toggle('on',on)}});
+var rp=document.getElementById('rp');
+function rules(){var v=rp.value,ok={len:v.length>=6&&v.length<=20,up:/[A-Z]/.test(v),num:/[0-9]/.test(v)};[].forEach.call(document.querySelectorAll('#rules li'),function(l){l.classList.toggle('ok',!!ok[l.dataset.r])})}
+rp.addEventListener('input',rules);
+var cur=document.getElementById('fReg').classList.contains('hide')?(document.getElementById('fFor').classList.contains('hide')?'fLog':'fFor'):'fReg';
+sv(cur);
+})();</script>
+<script>(function(){
+var cv=document.getElementById('capcv'),code='';
+function rn(n){var a=new Uint32Array(1);try{crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function gen(){
+  code='';for(var i=0;i<4;i++)code+=rn(10);
+  var x=cv.getContext('2d'),W=cv.width,H=cv.height,i;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  for(i=0;i<5;i++){x.strokeStyle='rgba(60,60,60,'+(.25+rn(30)/100)+')';x.lineWidth=2+rn(2);x.beginPath();x.moveTo(rn(W),rn(H));x.bezierCurveTo(rn(W),rn(H),rn(W),rn(H),rn(W),rn(H));x.stroke()}
+  x.textBaseline='middle';x.textAlign='center';
+  for(i=0;i<4;i++){x.save();x.translate(W/8+i*W/4,H/2+rn(14)-7);x.rotate((rn(50)-25)/100);x.font='bold '+(62+rn(12))+'px Arial,sans-serif';x.fillStyle='#222';x.fillText(code.charAt(i),0,0);x.restore()}
+  for(i=0;i<40;i++){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(rn(W),rn(H),2,2)}
+}
+gen();
+cv.onclick=document.getElementById('caprf').onclick=function(){gen();document.getElementById('rcap').value=''};
+var f=document.getElementById('fReg'),orig=f.onsubmit;
+f.onsubmit=function(e){
+  var ph=document.getElementById('rph').value.trim(),cp=document.getElementById('rcap').value.trim();
+  if(!/^0?1[3-9][0-9]{8}$/.test(ph)){e.preventDefault();msg('সঠিক ফোন নম্বর দিন (যেমন 01XXXXXXXXX)।');return}
+  if(cp!==code){e.preventDefault();msg('ভেরিফিকেশন কোড ভুল। আবার চেষ্টা করুন।');gen();document.getElementById('rcap').value='';return}
+  return orig.call(this,e);
+};
+document.getElementById('rph').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,11)};
+document.getElementById('rcap').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,4)};
+})();</script>
+<script>(function(){var b=document.body,$=function(i){return document.getElementById(i)};
+function tab(x){b.dataset.tab=x;[].forEach.call(document.querySelectorAll('#cats button'),function(c){c.className=c.dataset.t===x?'on':''})}
+b.dataset.tab='casino';
+function inObs(){b.classList.toggle('in',!$('app').classList.contains('hide'))}
+new MutationObserver(inObs).observe($('app'),{attributes:true,attributeFilter:['class']});inObs();
+function home(){if(location.hash)location.hash=''}
+function goHist(){location.hash='settings';setTimeout(function(){var h=$('hlist');if(h)h.scrollIntoView()},150)}
+$('cats').onclick=function(e){var t=e.target.closest('button');if(!t)return;if(t.dataset.t==='hist'){goHist();return}tab(t.dataset.t)};
+$('burger').onclick=function(){b.classList.add('dopen')};$('drwbg').onclick=function(){b.classList.remove('dopen')};
+$('drw').onclick=function(e){var t=e.target.closest('button[data-d]');if(!t)return;b.classList.remove('dopen');var d=t.dataset.d;if(d==='set'){location.hash='settings';return}if(d==='hist'){goHist();return}home();tab('casino');scrollTo(0,0)};
+
+})();</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>
 (function(){
   /* mode: 'pc' = Computer Mode (ছোট/ঘন), 'mobile' = Mobile Mode (বড়)। আগের সেভ করা পছন্দ ('pattern-ai-mini') বজায় থাকে। */
   var K='pattern-ai-mini';
@@ -1931,5 +2848,99 @@ if(A&&A.on&&idleOk()){touch(true);open_()}
   });
 })();
 </script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+function show(){$('home').className='hide';$('settings').className='hide';$('game').className='hide';$('guide').className='';scrollTo(0,0)}
+function hide(){if($('guide').className==='')$('guide').className='hide'}
+$('guideTab').addEventListener('click',function(e){e.stopImmediatePropagation();show()},true);
+$('gdback').onclick=function(){hide();location.hash='';$('home').className='';scrollTo(0,0)};
+window.addEventListener('hashchange',hide);
+})();</script>
+<script>(function(){
+var t=document.getElementById('crt');if(!t)return;
+function fit(){var b=t.parentNode.clientHeight||150;t.style.setProperty('--ch',b+'px');var h=t.scrollHeight;t.style.animationDuration=Math.max(60,Math.round((h+b)/11))+'s'}
+fit();window.addEventListener('resize',fit);
+new MutationObserver(function(){setTimeout(fit,50)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+setTimeout(fit,600);
+})();</script>
+<script>(function(){
+var t=document.getElementById('mqt');if(!t)return;
+function fit(){var w=t.scrollWidth;if(w>0)t.style.animationDuration=Math.max(30,Math.round(w/95))+'s'}
+fit();setTimeout(fit,700);window.addEventListener('resize',fit);
+})();</script>
+<script>(function(){
+var bn=document.querySelector('.bnr');if(!bn||typeof G==='undefined')return;
+var PC={evo:'#ffc928',pp:'#c58bff',sx:'#ff6fb5'};
+function mk(cls,ac,html){var d=document.createElement('div');d.className='s '+cls;if(ac)d.style.setProperty('--ac',ac);d.innerHTML=html;bn.appendChild(d)}
+mk('ad','#7af0a8','<small>এই অ্যাপে আছে</small><strong>সব জনপ্রিয় লাইভ গেম</strong><span>✔ প্রতিটিতে <i>AI সিগন্যাল</i> দেওয়া হয়</span>');
+['evo','pp','sx'].forEach(function(pv){
+  Object.keys(G).forEach(function(id){
+    var g=G[id];if(g.pv!==pv)return;
+    var sig=g.dig?'BIG/SMALL · ODD/EVEN · ৩ সংখ্যা':(g.A[0]+' / '+g.B[0]);
+    mk('ad',PC[pv],'<small>'+P[pv].toUpperCase()+' · '+g.cat.toUpperCase()+'</small><strong>'+g.n+'</strong><span>✔ সিগন্যাল দেওয়া হয় · <i>'+sig+'</i></span>');
+  });
+});
+var sl=[].slice.call(bn.querySelectorAll('.s')),i=0;
+function show(){sl.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+show();
+setInterval(function(){i=(i+1)%sl.length;show()},3200);
+})();</script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},PK='pattern-ai-pred',PR={t:'fb',d:null,at:0,err:''};
+try{var c=JSON.parse(localStorage.getItem(PK)||'null');if(c&&c.d){PR.d=c.d;PR.at=c.at}}catch(e){}
+function api(){return ((S.cfg&&S.cfg.predApi)||'').trim()}
+function tm(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return esc(t);try{return d.toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return d.toLocaleString()}}
+function cc(v){return v>=58?'':(v>=46?' med':' low')}
+function lab(v){return v>=58?'শক্তিশালী ধারণা':(v>=46?'মাঝারি ধারণা':'কম নিশ্চিত')}
+function bar(p,cols,txt){var o='<div class="pb">';p.forEach(function(v,i){o+='<div style="width:'+Math.max(v,0)+'%;background:'+cols[i]+'">'+(v>=9?v+'%':'')+'</div>'});o+='</div><div class="pl">';txt.forEach(function(t){o+='<span>'+esc(t)+'</span>'});return o+'</div>'}
+function fbCard(m){
+  var o='<div class="pm fb"><div class="pt"><span>⚽ '+esc(m.comp)+'</span><span>'+tm(m.time)+'</span></div><div class="pn">'+esc(m.home)+'<i>বনাম</i>'+esc(m.away)+'</div>';
+  if(!m.p)return o+'<div class="px">এই ম্যাচের জন্য যথেষ্ট পরিসংখ্যান নেই (কাপ বা নতুন লিগ), তাই প্রেডিকশন দেওয়া হয়নি।</div></div>';
+  var pk=m.pick==='H'?esc(m.home)+' জিতবে':(m.pick==='A'?esc(m.away)+' জিতবে':'ড্র হবে');
+  return o+bar(m.p,['#20d46b','#ffc928','#19c6ff'],['হোম','ড্র','অ্যাওয়ে'])+'<span class="pk'+cc(m.conf)+'">'+pk+' · '+m.conf+'%</span> <span class="muted">'+lab(m.conf)+'</span><div class="px">Over 2.5 গোল: <b>'+m.o25+'%</b> · দুই দলই গোল: <b>'+m.btts+'%</b> · সম্ভাব্য স্কোর: <b>'+esc(m.score)+'</b></div></div>';
+}
+function crCard(m){
+  var o='<div class="pm cr"><div class="pt"><span>🏏 '+esc((m.type||'').toUpperCase())+(m.live?'<b class="lv">চলছে</b>':'')+'</span><span>'+tm(m.time)+'</span></div><div class="pn">'+esc(m.a)+'<i>বনাম</i>'+esc(m.b)+'</div>';
+  if(!m.p)return o+'<div class="px">এই ম্যাচের টিমের রেটিং নেই (মহিলা, ক্লাব বা লিগ দল), তাই প্রেডিকশন দেওয়া হয়নি।</div></div>';
+  var w=m.pick==='A'?m.a:m.b;
+  return o+bar(m.p,['#ff8a1f','#ff4fa3'],[m.a,m.b])+'<span class="pk'+cc(m.conf)+'">'+esc(w)+' জিতবে · '+m.conf+'%</span> <span class="muted">'+lab(m.conf)+'</span></div>';
+}
+function setup(){
+  var u=api();
+  $('prsetup').style.display=u?'none':'';
+  if(!u)$('prsetup').innerHTML='<h2>সার্ভার লিংক বসান</h2><div class="muted" style="margin-bottom:8px">প্রেডিকশন ডাটা আনার জন্য আপনার Worker সার্ভারের লিংক লাগবে (শেষে /predictions থাকবে)। সার্ভার বানানোর নিয়ম README-তে দেওয়া আছে।</div><div class="tools"><input id="prurl" style="width:100%" placeholder="https://your-worker.workers.dev/predictions"></div><button class="pri" id="prsave" style="margin-top:10px">সেভ করে ডাটা আনুন</button>';
+}
+function render(){
+  setup();
+  [].forEach.call(document.querySelectorAll('#prseg button'),function(b){b.classList.toggle('on',b.dataset.pt===PR.t)});
+  var d=PR.d,st=api()?('শেষ আপডেট: '+(PR.at?tm(PR.at):'এখনো আসেনি')):'',er='';
+  if(PR.err)er='<div class="warn">'+esc(PR.err)+'</div>';
+  if(d){var x=PR.t==='fb'?d.football:d.cricket;if(x&&x.err)er+='<div class="warn">'+esc(x.err)+'</div>'}
+  $('prstat').style.display=api()?'':'none';
+  $('prstat').innerHTML='<div class="tools"><span class="muted" style="align-self:center">'+st+'</span><button id="prref" style="margin-left:auto">🔄 রিফ্রেশ</button></div>'+er;
+  var L=$('prlist');
+  if(!api()){L.innerHTML='';return}
+  var x2=d&&(PR.t==='fb'?d.football:d.cricket),ms=(x2&&x2.matches)||[];
+  L.innerHTML=ms.length?ms.map(PR.t==='fb'?fbCard:crCard).join(''):'<div class="card muted">'+(d?'এখন কোনো আসন্ন ম্যাচ পাওয়া যায়নি।':'ডাটা লোড হচ্ছে বা পাওয়া যায়নি। রিফ্রেশ চাপুন।')+'</div>';
+}
+function load(force){
+  var u=api();if(!u)return render();
+  if(!force&&PR.at&&Date.now()-PR.at<1800000)return render();
+  PR.err='';$('prstat').innerHTML='<div class="muted">ডাটা আনা হচ্ছে…</div>';
+  fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(!j||!j.ok)throw 0;PR.d=j;PR.at=j.at||Date.now();try{localStorage.setItem(PK,JSON.stringify({d:j,at:PR.at}))}catch(e){}render();
+  }).catch(function(){PR.err=PR.d?'সার্ভারে যোগাযোগ হয়নি। আগের সেভ করা ডাটা দেখানো হচ্ছে।':'সার্ভারে যোগাযোগ হয়নি। লিংক ঠিক আছে কিনা ও ইন্টারনেট চালু আছে কিনা দেখুন।';render()});
+}
+function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false)}
+function hide(){if($('pred').className==='')$('pred').className='hide'}
+$('predTab').addEventListener('click',function(e){e.stopImmediatePropagation();show()},true);
+$('prback').onclick=function(){hide();location.hash='';$('home').className='';scrollTo(0,0)};
+window.addEventListener('hashchange',hide);
+$('prseg').onclick=function(e){var b=e.target.closest('button');if(b){PR.t=b.dataset.pt;render()}};
+$('pred').addEventListener('click',function(e){
+  if(e.target.id==='prref')load(true);
+  if(e.target.id==='prsave'){var v=($('prurl').value||'').trim();if(!/^https:\/\//.test(v)){$('prurl').value='';$('prurl').placeholder='https:// দিয়ে শুরু হওয়া সঠিক লিংক দিন';return}S.cfg.predApi=v;save();load(true)}
+});
+})();</script>
 </body>
 </html>
