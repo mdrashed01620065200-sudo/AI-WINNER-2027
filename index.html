@@ -255,9 +255,130 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
 .tgl .pl{width:36px;height:36px;border-radius:50%;background:#2aa3ff;color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
 .lkc button.lnk{background:none;border:0;color:var(--mu);text-decoration:underline;font:inherit;font-size:13px;margin-top:12px;cursor:pointer}
 .fxc{z-index:120}.fxt{z-index:121}
+
+/* ===== MINI MODE (মোবাইলে কম্পিউটারের মতো ছোট ও ঘন লেআউট) ===== */
+body.mm{line-height:1.3}
+.mm main{max-width:none;padding:6px 8px}
+.mm h1{font-size:15px;margin:2px 0 6px;gap:6px}
+.mm h2{font-size:12.5px;margin:0 0 5px;gap:5px}
+.mm .back{width:30px;height:30px;font-size:16px;border-radius:8px;flex:0 0 30px}
+.mm .card{padding:8px;margin-bottom:7px;border-radius:11px;box-shadow:0 0 8px rgba(245,197,66,.06)}
+.mm .muted{font-size:11px}
+.mm .ico.sm{width:15px;height:15px}.mm .ico.sm svg{width:15px;height:15px}
+/* হেডার */
+.mm .hd{gap:6px;margin-bottom:6px}
+.mm .logoslot{flex:0 0 46px;width:46px;height:46px}.mm .logoslot svg{width:100%;height:100%}
+.mm .ht{padding-left:6px}.mm .t1{font-size:12px}.mm .t2{font-size:20px}.mm .t3{font-size:9.5px;margin-top:1px}
+.mm .hbs{gap:4px}
+.mm .hb{padding:4px 6px;font-size:9.5px;border-radius:9px;gap:1px;border-width:1px}
+.mm .hb .ico svg{width:15px;height:15px}
+/* ড্যাশবোর্ড টাইল */
+.mm .dash{grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:7px}
+.mm .tile{min-height:0;padding:5px 6px;gap:5px;border-radius:10px;box-shadow:none}
+.mm .tile .ring{flex:0 0 22px;width:22px;height:22px;border-width:1.5px;box-shadow:0 0 6px var(--c)}
+.mm .tile .ring svg{width:13px;height:13px}
+.mm .tile>div{min-width:0}
+.mm .tile small{font-size:8.5px;line-height:1.1}
+.mm .tile b{font-size:14px;line-height:1.1}
+/* প্রোভাইডার ও গেম তালিকা */
+.mm .menu{gap:6px}
+.mm .gc{padding:6px 7px;border-radius:9px}
+.mm .gc b{font-size:12px;padding-right:0;margin-bottom:1px}
+.mm .gico{display:none}
+.mm .gc .mini{margin:3px 0 2px;min-height:8px;gap:2px}.mm .gc .mini i{width:8px;height:8px}
+.mm .tag{padding:0 5px;font-size:10px;border-radius:6px}
+.mm #menu .menu{grid-template-columns:repeat(3,1fr);gap:5px}
+.mm .cat{margin:8px 0 5px}
+.mm .tabs{gap:5px;padding:1px 0 6px}
+.mm .ct{min-width:0;padding:5px 9px;font-size:10.5px;gap:2px;border-radius:10px}
+.mm .ct svg,.mm .ct .ico svg{width:18px;height:18px}
+.mm .prov{min-height:70px;padding:8px;gap:3px;border-width:1.5px}
+.mm .prov .big{top:8px;left:8px}.mm .prov .big svg{width:30px;height:30px}
+.mm .prov b{font-size:15px}
+.mm .pill{padding:1px 9px;font-size:11px}
+.mm .pill b{min-width:18px;height:18px;font-size:10px}
+.mm .chev{width:24px;height:24px;right:7px;bottom:8px;border-width:1.5px}.mm .chev svg{width:14px;height:14px}
+/* হোমের বাকি অংশ */
+.mm .note{padding:6px 8px;font-size:11px;gap:7px;border-radius:9px}.mm .note .ico{flex:0 0 20px}.mm .note .ico svg{width:20px;height:20px}
+.mm .tgbar{margin:6px 0;padding:5px 10px 5px 5px;gap:7px;font-size:12px}
+.mm .tgbar .pl{width:26px;height:26px;flex:0 0 26px}
+.mm .trial{margin:6px 0;padding:6px 8px 6px 4px;gap:6px;border-radius:14px;border-width:2px}
+.mm .trial .gb{flex:0 0 17%;max-width:58px}
+.mm .trial .tt{font-size:14px}.mm .trial .st{font-size:8px;letter-spacing:4px;margin:1px 0}
+.mm .trial .tl{font-size:11px}
+.mm .tm{margin-top:3px;gap:3px}.mm .tm div{max-width:58px;border-radius:8px;padding:2px 0 1px}
+.mm .tm b{font-size:18px}.mm .tm small{font-size:9px}.mm .tm i{font-size:14px}
+.mm #offg{margin:8px 0 2px;padding:7px 6px 7px;border-radius:14px}
+.mm .oh{margin:0 0 6px;gap:6px}.mm .oh span{font-size:17px}.mm .oh .ico svg{width:20px;height:20px}
+.mm .ogs{gap:6px}
+.mm .ogt{padding-bottom:6px;border-radius:11px;border-width:1.5px}
+.mm .ogt .art{height:50px}
+.mm .ogt .rib{font-size:11px;padding:4px 6px;margin:-9px 5px 5px}
+.mm .ogt .plb{font-size:13px;padding:3px;margin:0 10px;gap:5px}
+.mm .reset{margin-top:8px;padding:8px;font-size:14px;gap:8px;border-width:1.5px}
+.mm .reset .ico svg{width:16px;height:16px}
+.mm .foot{display:none}
+/* গেম পেজ */
+.mm .seg{gap:5px;margin-bottom:6px}
+.mm .seg button{padding:6px;border-radius:9px;font-size:12px;border-width:1px}
+.mm .pills{gap:5px;margin-bottom:5px}
+.mm .board{zoom:.75}
+.mm .lg{gap:3px;margin-top:5px;font-size:10px}
+.mm .sig{border-width:1.5px}
+.mm .cls{font-size:12px}
+.mm .res{font-size:30px;margin:2px 0}
+.mm .res.none{font-size:20px;padding:6px 0}
+.mm .bar{height:18px;margin:5px 0 2px;border-radius:9px}.mm .bar div{font-size:10px}
+.mm .stk{margin-top:5px;padding:5px;font-size:12px;border-radius:8px}
+.mm .btns{gap:5px;margin-bottom:7px}
+.mm .btns button{height:46px;border-radius:10px;border-width:1.5px;font-size:clamp(12px,3.5vw,16px)}
+.mm .grid{gap:5px}
+.mm .stat{padding:4px 7px;border-radius:7px}.mm .stat b{font-size:14px}
+.mm table{font-size:11px}.mm td{padding:2px 0}
+.mm .ht{margin-top:2px}.mm .ht th{font-size:10px}.mm .ht td{padding:3px 0}
+.mm .tools{gap:5px}
+.mm .tools button{padding:5px 8px;font-size:11px;border-radius:7px}
+.mm .tools label{font-size:11px}
+.mm .tools input{width:64px;padding:3px 5px;border-radius:6px}
+.mm .tools label.fbtn{padding:5px 8px;border-radius:7px}
+.mm textarea{padding:5px;border-radius:7px}
+.mm .pri{padding:9px;border-radius:10px;font-size:14px}
+.mm .warn{padding:5px 8px;font-size:11px;margin-top:6px;border-radius:8px}
+/* সেটিংস */
+.mm .swr{padding:5px 0;gap:6px}
+.mm .swr b{font-size:12px}.mm .swr small{font-size:10.5px}
+.mm .swr input[type=checkbox]{flex:0 0 36px;width:36px;height:20px;border-radius:10px}
+.mm .swr input[type=checkbox]::after{top:2px;left:2px;width:13px;height:13px}
+.mm .swr input[type=checkbox]:checked::after{transform:translateX(16px)}
+.mm #sigset input[type=number]{width:56px}
+.mm .gc.hi{margin-top:5px!important}
+/* অফলাইন গেম (Andar Bahar / Roulette) */
+.mm .obar{gap:4px;margin-bottom:6px}
+.mm .ob{padding:3px 5px;gap:4px;border-radius:8px}.mm .ob small{font-size:9px}.mm .ob b{font-size:13px}
+.mm .cn{flex:0 0 16px;width:16px;height:16px}
+.mm .side2{gap:6px;margin-bottom:6px}.mm .side2 button{padding:7px 4px;font-size:15px;border-radius:10px}
+.mm .chips button{width:38px;height:38px;font-size:12px;border-width:2px}
+.mm .betrow{margin-bottom:6px;font-size:12px}.mm .betrow b{font-size:16px}
+.mm .rtools{gap:4px;margin:6px 0}.mm .rtools button{padding:5px 2px;font-size:11px;border-radius:7px}
+.mm .nb,.mm .ob2{height:32px;font-size:13px}.mm .ob2{height:36px;font-size:11px}
+.mm .ngrid{gap:3px}
+.mm #rcv{width:min(68vw,250px)}
+.mm .lane{min-height:60px}
+.mm .omsg{font-size:11px;margin-top:4px}
+
+/* ===== Display Mode switch ===== */
+.md2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.md2 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:2px solid #6b5320;background:linear-gradient(#1a1305,#0a0805);color:#b5a578;font:inherit;cursor:pointer;opacity:.8}
+.md2 .mi{font-size:24px;line-height:1}
+.md2 b{font-size:14px}
+.md2 small{font-size:11px;font-weight:500;line-height:1.2;text-align:center}
+.md2 button.on{opacity:1;color:#f5c542;border-color:#f5c542;background:linear-gradient(#3a2705,#1a1204);box-shadow:0 0 14px rgba(245,197,66,.35)}
+.md2 button.on::after{content:"✓ চালু";font-size:10.5px;font-weight:800;color:#2fd47a;margin-top:2px}
+.mm .md2{gap:5px}.mm .md2 button{padding:6px 4px;border-radius:10px;border-width:1.5px}
+.mm .md2 .mi{font-size:18px}.mm .md2 b{font-size:12px}.mm .md2 small{font-size:9.5px}
 </style>
 </head>
-<body>
+<body class="mm">
 <section id="login">
   <div id="lform" class="card">
     <div class="logoslot" style="align-self:center;width:150px"></div>
@@ -343,6 +464,12 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
 <section id="settings" class="hide">
   <h1><button class="back" id="sback" aria-label="ফিরুন">←</button>সেটিংস</h1>
   <div id="sMain">
+    <div class="card"><h2>🖥 Display Mode</h2>
+      <div class="md2" id="mdsw" role="group" aria-label="Display Mode">
+        <button type="button" data-mode="mobile"><span class="mi">📱</span><b>Mobile Mode</b><small>বড় ও আরামদায়ক ডিজাইন</small></button>
+        <button type="button" data-mode="pc"><span class="mi">💻</span><b>Computer Mode</b><small>ছোট ও ঘন, কম জায়গায় সব দেখা যায়</small></button>
+      </div>
+      <div class="muted" id="mdnote" style="margin-top:6px"></div></div>
     <div class="card"><h2>🔊 Sound Settings</h2><div id="sndbox"></div></div>
     <div class="card"><h2>⚙ Signal Settings</h2><div id="sigset"></div></div>
     <div class="card"><h2>📊 সিগন্যাল পরিসংখ্যান</h2><div id="sigstat"></div></div>
@@ -1782,5 +1909,27 @@ if(A&&A.sec){delete A.sec;sA()}
 if(!A)sv('fReg');else sv('fLog');
 if(A&&A.on&&idleOk()){touch(true);open_()}
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script></body>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script><script>
+(function(){
+  /* mode: 'pc' = Computer Mode (ছোট/ঘন), 'mobile' = Mobile Mode (বড়)। আগের সেভ করা পছন্দ ('pattern-ai-mini') বজায় থাকে। */
+  var K='pattern-ai-mini';
+  function get(){try{return localStorage.getItem(K)==='0'?'mobile':'pc'}catch(e){return 'pc'}}
+  function ap(){
+    var m=get();
+    document.body.classList.toggle('mm',m==='pc');
+    var sw=document.getElementById('mdsw');
+    if(sw)[].forEach.call(sw.querySelectorAll('button'),function(b){var on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+    var n=document.getElementById('mdnote');
+    if(n)n.textContent=m==='pc'?'এখন Computer Mode চালু: সবকিছু ছোট ও ঘন করে দেখানো হচ্ছে।':'এখন Mobile Mode চালু: বড় ও আরামদায়ক ডিজাইন দেখানো হচ্ছে।';
+  }
+  ap();
+  var sw=document.getElementById('mdsw');
+  if(sw)sw.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    try{localStorage.setItem(K,b.dataset.mode==='mobile'?'0':'1')}catch(x){}
+    ap();
+  });
+})();
+</script>
+</body>
 </html>
