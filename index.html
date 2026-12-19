@@ -287,7 +287,7 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
   <div id="dash" class="dash"></div>
   <div id="provs" class="menu"></div>
   <div id="list" class="hide"><h1><button class="back" id="lback" aria-label="ফিরুন">←</button><span id="pname"></span></h1><div id="ctabs" class="tabs"></div><div id="menu"></div></div>
-  <div id="trial" class="trial hide"><div class="gb" data-gift></div><div class="tb"><div class="tt">24 Hours Free Trial</div><div class="st">★ ★ ★</div><div class="tl">অবশিষ্ট সময়:</div><div class="tm"><div><b id="tH">24</b><small>ঘন্টা</small></div><i>:</i><div><b id="tM">00</b><small>মিনিট</small></div><i>:</i><div><b id="tS">00</b><small>সেকেন্ড</small></div></div></div></div>
+  <div id="trial" class="trial hide"><div class="gb" data-gift></div><div class="tb"><div class="tt">30 Minutes Free Trial</div><div class="st">★ ★ ★</div><div class="tl">অবশিষ্ট সময়:</div><div class="tm"><div><b id="tH">00</b><small>ঘন্টা</small></div><i>:</i><div><b id="tM">30</b><small>মিনিট</small></div><i>:</i><div><b id="tS">00</b><small>সেকেন্ড</small></div></div></div></div>
   <div class="note"><i data-ic="bulb" class="ico"></i><div>এই অ্যাপ শুধু আপনার হাতে ঢোকানো ফল গোনে। কোনো ক্যাসিনো সাইটের সঙ্গে যুক্ত নয় এবং নিজে বাজি ধরে না।</div></div>
 
 <div id="offg">
@@ -410,7 +410,7 @@ h2{color:#f5c542;display:flex;align-items:center;gap:8px}
 <div id="lock" class="hide" role="dialog" aria-modal="true">
   <div class="lkc" id="lkA">
     <button type="button" class="gift" id="giftBtn" data-gift aria-label="Gift Box"></button>
-    <h3>আপনার ২৪ ঘণ্টার ফ্রি ট্রায়ালের সময় শেষ হয়েছে।</h3>
+    <h3>আপনার ৩০ মিনিটের ফ্রি ট্রায়ালের সময় শেষ হয়েছে।</h3>
     <p>এই অ্যাপ চালিয়ে যেতে গিফট বক্সে ক্লিক করুন।</p>
   </div>
   <div class="lkc hide" id="lkB">
@@ -573,7 +573,7 @@ function backtestW(h,w){
   for(var i=s;i<n;i++){var x=runPat(h.slice(Math.max(0,i-w),i));if(x){tot++;if(x.side===h[i])hit++}}
   return [hit,tot];
 }
-function signal(rs,W,mem,X){X=X||{skip:0,wp:3,lim:0,warn:120,rounds:rs.length,rec:false};
+function signal(rs,W,mem,X){X=X||{skip:4,wp:3,lim:0,warn:120,rounds:rs.length,rec:false};
   var seq=[];
   rs.forEach(function(r){if(r.r!=='N')seq.push(r.r)});
   var n=seq.length;
@@ -587,7 +587,7 @@ function signal(rs,W,mem,X){X=X||{skip:0,wp:3,lim:0,warn:120,rounds:rs.length,re
   if(X.lim>0&&X.rounds>=X.warn&&!X.rec)return {cls:'stop',n:n,rounds:X.rounds,lim:X.lim};
   if(f>=2){var hs=0;for(var i=lf+1;i<rs.length;i++)if(rs[i].r!=='N')hs++;if(hs<X.skip)return {cls:'cool',kind:'loss',n:n,f:f,left:X.skip-hs}}
   /* প্রথম ভুলের পর বাড়তি কঠোরতা নেই; শুধু টানা ২+ ভুলের পর আস্তে আস্তে কঠোর হয় */
-  var sl=0;
+  var sl=f>=2?(f-1)+(X.skip===0?1:0):0;
   var out=null,why='কোনো ধারা বা প্যাটার্ন চলছে না।',cap=W>0?Math.min(W,n):n;
   if(mem&&mem.length>=100){var mr=memSig(mem);if(mr.cls!=='no')out=mr;else why=mr.why}
   var tw=[];TIERS.forEach(function(t){if(t<cap)tw.push(t)});tw.push(cap);
@@ -627,6 +627,9 @@ function signal(rs,W,mem,X){X=X||{skip:0,wp:3,lim:0,warn:120,rounds:rs.length,re
   }
   if(out){out=refine(out,mem?mem.length:0,sl,n);if(out.cls==='no')return out}
   if(!out)return {cls:'no',n:n,why:why};
+  var sides=[];
+  for(var i=rs.length-1;i>=0&&sides.length<2;i--){var p=rs[i].pred;if(p&&p.side)sides.push(p.side)}
+  if(sides.length===2&&sides[0]===out.side&&sides[1]===out.side)return {cls:'no',n:n,why:'একই দিকে টানা ২টা সিগন্যাল হয়ে গেছে, তাই এবার অপেক্ষা।'};
   out.pA=out.side==='A'?out.ps:1-out.ps;out.n=n;out.W=out.w||cap;
   return out;
 }
@@ -683,12 +686,6 @@ function replay(id){
   });
   var ns=Math.min(st,bal);if(c.maxst>0&&ns>c.maxst){ns=c.maxst;capped=true}
   return {log:log,c:c,bal:bal,st:ns,rawst:st,lossAcc:la,w:w,l:l,t:t,low:low,bust:bust,halt:halt,capped:capped,ent:ent};
-}
-function advice(p){
-  var c=pct(p.ps);
-  if(p.cls==='good'&&p.ps>=0.62)return '<div class="stk" style="color:var(--good)">পরামর্শ: Confidence '+c+'% — ধরা যায়।</div>';
-  if(p.ps>=0.57)return '<div class="stk" style="color:var(--med)">পরামর্শ: Confidence '+c+'% — মাঝারি, ধরলে ছোট স্টেকে।</div>';
-  return '<div class="stk" style="color:#ff6b6b">পরামর্শ: Confidence '+c+'% — ধরা উচিত না।</div>';
 }
 function lastSig(id){
   var rs=R(id),g=G[id];
@@ -806,7 +803,6 @@ function render(){
     h='<div class="muted">পরের হাত</div><div class="cls">'+(p.cls==='good'?'GOOD সিগন্যাল':'MEDIUM সিগন্যাল')+' · Confidence '+pct(p.ps)+'%</div><div class="res" style="color:'+(g[p.side][1]==='#15151c'?'#cfcfe0':g[p.side][1])+'">'+g[p.side][0]+'</div>'+
       '<div>এই নিয়মের রেকর্ড অনুযায়ী সম্ভাবনা: <b>'+pct(p.ps)+'%</b> &nbsp; '+g[o][0]+': '+pct(1-p.ps)+'%</div>'+
       '<div class="bar"><div style="width:'+pct(p.pA)+'%;background:'+g.A[1]+'">'+pct(p.pA)+'%</div><div style="width:'+(100-pct(p.pA))+'%;background:'+g.B[1]+'">'+(100-pct(p.pA))+'%</div></div>'+
-      advice(p)+
       '<div class="muted" style="margin-top:6px">বিশ্লেষিত শেষ <b>'+(p.W||'—')+'</b> হাত · শনাক্ত প্যাটার্ন: <b>'+esc(p.rule||'—')+'</b></div>'+
       '<div class="muted">'+p.txt+(p.cls==='med'?' · আত্মবিশ্বাস সীমিত':'')+'</div>'+(p.cal?'<div class="muted">বাস্তব ফলাফল ('+p.cal+'টি) মিলিয়ে কনফিডেন্স সংশোধিত।</div>':'')+(p.N<100?'<div class="warn">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'');
   }
@@ -1452,7 +1448,7 @@ function route(){
 var LASTDUP=false,AGGC=null;
 function hs_(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function fpOf(id,rs){var s='';rs.forEach(function(r){s+=r.r});return id+':'+((rs[0]&&rs[0].ts)||0)+':'+rs.length+':'+hs_(s)}
-function cf2(){var o=S.cfg;return {skip:(o.skip==null?0:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0}}
+function cf2(){var o=S.cfg;return {skip:(o.skip==null?4:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0}}
 function sigX(id){
   var o=cf2(),X={skip:o.skip,wp:o.wp,lim:o.lim,warn:o.warn,rounds:R(id).length,rec:false};
   if(X.lim>0&&X.rounds>=X.warn){try{X.rec=replay(id).lossAcc>0}catch(e){}}
@@ -1550,7 +1546,7 @@ function winFx(){if(cf2().anim){confetti();toast('🎉 সিগন্যাল 
 /* ---- Settings: Signal Settings ---- */
 function sigSetUI(){
   var o=cf2(),h='';
-  h+='<div class="swr" style="display:block;cursor:default"><b>Skip Hands After 2 Losses</b><small>পরপর ২ বার সিগন্যাল ভুল হলে পরের সিগন্যালের আগে কতটি হাত বাদ যাবে। ০ (ডিফল্ট) হলে কোনো হাত বাদ যায় না, প্যাটার্ন পেলেই সিগন্যাল আসে।</small><div class="tools" style="margin-top:8px">'+
+  h+='<div class="swr" style="display:block;cursor:default"><b>Skip Hands After 2 Losses</b><small>পরপর ২ বার সিগন্যাল ভুল হলে পরের সিগন্যালের আগে কতটি হাত বাদ যাবে। ০ হলে হাত বাদ না দিয়ে আরও কঠোরভাবে বিশ্লেষণ হবে।</small><div class="tools" style="margin-top:8px">'+
     [0,1,2,3,4].map(function(v){return '<button data-sk="'+v+'" class="'+(o.skip===v?'on':'')+'">'+v+' হাত</button>'}).join('')+
     '<label>নিজের সংখ্যা <input type="number" id="skc" min="0" max="99" value="'+o.skip+'"></label></div></div>';
   h+='<div class="swr" style="display:block;cursor:default"><b>পরপর ৩টি সঠিক সিগন্যালের পর বিরতি</b><small>তারপর এতটি হাত নতুন সিগন্যাল বন্ধ থাকবে।</small><div class="tools" style="margin-top:8px"><label>বিরতির হাত <input type="number" id="wpi" min="0" max="99" value="'+o.wp+'"></label></div></div>';
@@ -1637,7 +1633,7 @@ function chkCode(code){
    CFG_API খালি = লোকাল মোড। worker.js ডেপ্লয় করে URL বসালে সার্ভার মোড চালু হয়।
    ===================================================================== */
 var CFG_API='';
-var LKEY='pattern-ai-lic',TKEY='pattern-ai-tm',DAY=86400000,TRIAL=DAY,AUTHD=7*DAY,LIC={},SO=0,SYNCED=false,lastSt='',okBusy=false;
+var LKEY='pattern-ai-lic',TKEY='pattern-ai-tm',DAY=86400000,TRIAL=30*60000,AUTHD=30*DAY,LIC={},SO=0,SYNCED=false,lastSt='',okBusy=false;
 try{LIC=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){LIC={}}
 function sL(){try{localStorage.setItem(LKEY,JSON.stringify(LIC))}catch(e){}}
 function rid(){try{return hex(crypto.getRandomValues(new Uint8Array(16)))}catch(e){return (Math.random().toString(16)+Date.now().toString(16)).replace(/\./g,'')}}
@@ -1704,13 +1700,13 @@ function giftSvg(u){return '<svg viewBox="0 0 100 100" width="100%" height="100%
 var af=0,al=0;
 function lkFail(t){var er=$('lkerr');er.style.color='';er.textContent=t;er.classList.remove('shake');void er.offsetWidth;er.classList.add('shake');SND.play('lose')}
 function okFx(){
-  var er=$('lkerr');okBusy=true;er.style.color='#2fd47a';er.textContent='✓ Activation সফল!';
+  var er=$('lkerr');okBusy=true;er.style.color='#2fd47a';er.textContent='🎉 অভিনন্দন! ৩০ দিন ব্যবহার করার জন্য আপনার অনুমোদনটি সফলভাবে সম্পন্ন হয়েছে।';
   try{confetti();SND.play('win')}catch(x){}
   setTimeout(function(){
     okBusy=false;er.style.color='';er.textContent='';$('otp').value='';
     $('lkB').classList.add('hide');$('lkA').classList.remove('hide');
     lastSt='';applyLock();tick();
-  },1500);
+  },2800);
 }
 $('giftBtn').onclick=function(){$('lkA').classList.add('hide');$('lkB').classList.remove('hide');$('lkerr').textContent='';setTimeout(function(){try{$('otp').focus()}catch(e){}},120)};
 $('actBack').onclick=function(){$('lkB').classList.add('hide');$('lkA').classList.remove('hide')};
