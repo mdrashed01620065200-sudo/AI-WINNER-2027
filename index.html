@@ -2888,7 +2888,7 @@ setInterval(function(){i=(i+1)%sl.length;show()},3200);
 <script>(function(){
 var $=function(i){return document.getElementById(i)},PK='pattern-ai-pred',PR={t:'fb',d:null,at:0,err:''};
 try{var c=JSON.parse(localStorage.getItem(PK)||'null');if(c&&c.d){PR.d=c.d;PR.at=c.at}}catch(e){}
-function api(){return ((S.cfg&&S.cfg.predApi)||'').trim()}
+function api(){return 'https://aiwinner-pred2.mdrashedmastargmail.workers.dev/predictions'}
 function tm(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return esc(t);try{return d.toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return d.toLocaleString()}}
 function cc(v){return v>=58?'':(v>=46?' med':' low')}
 function lab(v){return v>=58?'শক্তিশালী ধারণা':(v>=46?'মাঝারি ধারণা':'কম নিশ্চিত')}
