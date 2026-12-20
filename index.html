@@ -1170,6 +1170,15 @@ td{border-bottom:1px solid #3b2a78!important}
 .pr-note{margin:11px 2px 0;font-size:11.5px;line-height:1.55;color:#b5a578}
 body.pr-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.proBtn,.proBtn::after,.pr-crown,.pr-sh{animation:none!important}}
+
+/* ===== Road style: dark board + dot grid + hollow rings + green tie slash ===== */
+.board{background:#1a1a1d!important;border:2px solid #2c2c31!important;border-radius:10px}
+.road{background-color:#1a1a1d;background-image:radial-gradient(circle,#3b3b41 0 2.5px,transparent 3px)!important;background-size:28px 28px!important}
+.cell.ring{background:transparent!important;border-width:4px;width:22px;height:22px;margin:3px;font-size:11px;line-height:14px;font-weight:800;overflow:visible;z-index:1}
+.cell.ring u{left:-6px;right:-6px;height:4px;margin-top:-2px;border-radius:2px;background:#1f9d55;transform:rotate(-45deg);z-index:2}
+.cell.ring s.tn{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-decoration:none;color:#fff;font-size:14px;font-weight:900;line-height:1;z-index:3;text-shadow:0 0 3px #000,0 0 5px #000}
+.cell.ring .bd{z-index:4}
+#game.fan .cell.f.ring{font-size:11px}
 </style>
 </head>
 <body class="mm">
@@ -1659,8 +1668,9 @@ function roadHtml(id,rs,vw){
         b='<i class="bd x'+vw+(ok2?'ok':'bad')+'">'+(ok2?'✓':'✗')+'</i>';
       }
     }
-    var st='background:'+(col==='#15151c'?'#2a2a35':col)+';border-color:'+(col==='#15151c'?'#2a2a35':col);
-    o+='<div class="cell f" style="left:'+(x.c*28)+'px;top:'+(x.r*28)+'px;'+st+'">'+(g.dig?(rd.l||''):'')+(x.t?'<u></u>':'')+b+'</div>';
+    var rc=(col==='#15151c'||col==='#2a2a35')?'#8d8d9c':col;
+    var st='background:transparent;border-color:'+rc+';color:'+rc;
+    o+='<div class="cell f ring" style="left:'+(x.c*28)+'px;top:'+(x.r*28)+'px;'+st+'">'+(g.dig?(rd.l||''):'')+(x.t?'<u></u>'+(x.t>1?'<s class="tn">'+x.t+'</s>':''):'')+b+'</div>';
   });
   return o+'</div></div>';
 }
@@ -1749,7 +1759,7 @@ function fvw(id){var g=G[id];if(!g||!g.dig||mode()==='train')return 'bs';return 
 function vcol(g,vw,s){return vw==='oe'?OEC[s]:(vw==='num'?NC[s]:colr(g,s))}
 function fLg(vw){
   var o=function(k){return vw===k?'':' style="opacity:.4"'};
-  return '<span'+o('bs')+'><i style="background:#2a8cff"></i>BIG/SMALL</span><span'+o('oe')+'><i style="background:#ff3d8f"></i>ODD/EVEN</span><span'+o('num')+'><i style="background:#a45cff"></i>৩ সংখ্যা</span><span class="w"><i class="lo"></i>রঙিন ভরাট ✓ = সঠিক</span><span class="w"><i class="lx"></i>লাল + রঙিন কিনারা ✗ = ভুল</span>';
+  return '<span'+o('bs')+'><i style="background:#2a8cff"></i>BIG/SMALL</span><span'+o('oe')+'><i style="background:#ff3d8f"></i>ODD/EVEN</span><span'+o('num')+'><i style="background:#a45cff"></i>৩ সংখ্যা</span><span class="w"><i class="lo"></i>রিংয়ের কোণে ✓ = সিগন্যাল সঠিক</span><span class="w"><i class="lx"></i>রিংয়ের কোণে ✗ = সিগন্যাল ভুল</span>';
 }
 /* ---- ODD/EVEN সিগন্যাল: একই ইঞ্জিন, শুধু ফল ODD(A)/EVEN(B) ধরে ---- */
 function oeRs(rs){var a=[];rs.forEach(function(r){if(!r.l)return;a.push({r:(+r.l%2)?'A':'B',pred:r.p2})});return a}
@@ -1933,7 +1943,7 @@ function render(){
   if(tm){ca=cntCh(T,'A');cb=cntCh(T,'B')}else rs.forEach(function(r){if(r.r==='A')ca++;else if(r.r==='B')cb++;else cn++});
   document.getElementById('gname').textContent=P[g.pv]+' · '+g.n;
   document.getElementById('game').classList.add('fan');document.getElementById('game').classList.toggle('nd',!g.dig);
-  var lgE=document.getElementById('lg');if(LGO===null)LGO=lgE.innerHTML;lgE.innerHTML=g.dig?fLg(fvw(id)):'<span class="w"><i class="lo"></i>রঙিন ভরাট ✓ = সঠিক</span><span class="w"><i class="lx"></i>লাল + রঙিন কিনারা ✗ = ভুল</span>';
+  var lgE=document.getElementById('lg');if(LGO===null)LGO=lgE.innerHTML;lgE.innerHTML=g.dig?fLg(fvw(id)):'<span class="w"><i class="lo"></i>রিংয়ের কোণে ✓ = সিগন্যাল সঠিক</span><span class="w"><i class="lx"></i>রিংয়ের কোণে ✗ = সিগন্যাল ভুল</span>';
   $('gband').style.background='linear-gradient(90deg,'+g.A[1]+','+g.B[1]+')';var tb=$('tbl');if(document.activeElement!==tb)tb.value=S.tn[id]||'';
   var pl=function(c,t,n){return '<span class="pill"><b style="background:'+c+'">'+t+'</b>'+n+'</span>'};
   document.getElementById('pills').innerHTML=fanPills(id,rs,tm,T,ca,cb)||('<span class="muted">#'+(tm?T.length:rs.length)+'</span>'+pl(g.A[1],g.A[0],ca)+pl(g.B[1],g.B[0],cb)+(g.N?pl('#16a34a',g.N,cn):''));
@@ -2642,7 +2652,7 @@ function route(){
 var LASTDUP=false,AGGC=null;
 function hs_(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function fpOf(id,rs){var s='';rs.forEach(function(r){s+=r.r});return id+':'+((rs[0]&&rs[0].ts)||0)+':'+rs.length+':'+hs_(s)}
-function cf2(){var o=S.cfg;return {skip:(o.skip==null?4:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0,ask:+o.ask===1,mc:(+o.mc>=50&&+o.mc<=90)?Math.floor(+o.mc):55,sg:(o.sg==null?0:Math.max(0,Math.min(9,Math.floor(+o.sg)||0)))}}
+function cf2(){var o=S.cfg;return {skip:(o.skip==null?4:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0,ask:+o.ask===1,mc:(+o.mc>=50&&+o.mc<=90)?Math.floor(+o.mc):50,sg:(o.sg==null?0:Math.max(0,Math.min(9,Math.floor(+o.sg)||0)))}}
 function sigX(id){
   var o=cf2(),X={skip:o.skip,wp:o.wp,lim:o.lim,warn:o.warn,rounds:R(id).length,rec:false};
   if(X.lim>0&&X.rounds>=X.warn){try{X.rec=replay(id).lossAcc>0}catch(e){}}
@@ -3540,5 +3550,96 @@ document.addEventListener('change',function(e){
   if(window.proLocked&&window.proLocked()&&e.target&&e.target.id==='rfile'){e.stopImmediatePropagation();e.target.value='';showPlk()}
 },true);
 })();</script>
+
+<!-- Animated table-specific waiting cards; display only. -->
+<style>
+.board{height:182px}.road{height:176px}
+#waitScene{position:relative;overflow:hidden;isolation:isolate;margin:8px 0 12px;padding:12px;border:1px solid #ffffff38;border-radius:15px;color:white;background:linear-gradient(125deg,var(--ca),var(--cb));box-shadow:0 5px 16px #0004}
+#waitScene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff25 50%,transparent 70%);animation:tableShine 3s linear infinite}
+#waitScene .adrow{display:flex;align-items:center;gap:12px}#waitScene .adart{width:66px;height:66px;flex:none;display:grid;place-items:center;border-radius:14px;background:#0003;border:1px solid #fff4;overflow:hidden}#waitScene .adart svg{width:58px;height:58px;animation:tableFloat 2s ease-in-out infinite}#waitScene .adcopy{min-width:0;flex:1}#waitScene .adtag{font-size:10px;letter-spacing:1px;color:#ffe5a1;font-weight:800}#waitScene .adtitle{font-size:19px;font-weight:900;line-height:1.15;margin:3px 0}#waitScene .admsg{font-size:13px;line-height:1.35;color:#fff}#waitScene .adfoot{font-size:10px;opacity:.75;margin-top:8px;border-top:1px solid #fff3;padding-top:5px}#waitScene .wheel{transform-origin:32px 32px;animation:tableSpin 5s linear infinite}
+@keyframes tableSpin{to{transform:rotate(360deg)}}@keyframes tableFloat{50%{transform:translateY(-4px) rotate(3deg)}}@keyframes tableShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.mm #waitScene{padding:7px;margin:5px 0 7px}.mm #waitScene .adart{width:45px;height:45px}.mm #waitScene .adart svg{width:41px;height:41px}.mm #waitScene .adtitle{font-size:14px}.mm #waitScene .admsg{font-size:11px}.mm #waitScene .adfoot{margin-top:4px}
+@media(prefers-reduced-motion:reduce){#waitScene *,#waitScene:before{animation:none!important}}
+</style>
+<script>(function(){
+var sig=document.getElementById('sig'),name=document.getElementById('gname');if(!sig||!name)return;
+var scene=document.createElement('div');scene.id='waitScene';scene.setAttribute('role','status');sig.insertAdjacentElement('afterend',scene);
+scene.innerHTML='<div class="adrow"><div class="adart" id="adArt"></div><div class="adcopy"><div class="adtag">✦ TABLE • LIVE CARD</div><div class="adtitle" id="adTitle"></div><div class="admsg" id="adMsg"></div></div></div><div class="adfoot" id="adFoot"></div>';
+var $=function(id){return document.getElementById(id)};
+var messages=[
+'আসল টেবিলের রেজাল্ট সঠিকভাবে ইনপুট দিন।',
+'নতুন ফলটি মিলিয়ে তারপর সংখ্যা দিন।',
+'ভুল সংখ্যা দিলে বিশ্লেষণেও ভুল হতে পারে।',
+'এখনও উপযুক্ত সিগন্যাল পাওয়া যায়নি।',
+'সঠিক রেজাল্ট দিলে হিসাব ঠিক থাকবে।',
+'একটু ধৈর্য ধরুন, ফলাফল পর্যবেক্ষণ চলছে।',
+'টেবিলের আসল ফল দেখে ইনপুট দিন।',
+'পরের হাতের ফল ভালো করে যাচাই করুন।',
+'এখনও কোনো সিগন্যাল নেই।',
+'রেজাল্ট দেওয়ার আগে সংখ্যাটি মিলিয়ে নিন।',
+'আসল ফল ছাড়া হিসাব নির্ভুল হবে না।',
+'নতুন ফলটি সঠিকভাবে লিখুন।',
+'অপেক্ষা করুন, উপযুক্ত প্যাটার্ন নেই।',
+'ভুল ইনপুট এড়িয়ে চলুন।',
+'সঠিক ফলাফল দিয়ে পর্যবেক্ষণ চালিয়ে যান।',
+'টেবিলের সংখ্যার সঙ্গে ইনপুট মিলিয়ে নিন।',
+'সিগন্যাল না থাকলে অপেক্ষা করাই ভালো।',
+'নতুন হাতের আসল ফল দিন।',
+'আগের ফলগুলোও ঠিক আছে কিনা দেখুন।',
+'হতাশ হবেন না, ধীরে এগোন।',
+'প্রতিটি ফল সঠিকভাবে রেকর্ড করুন।',
+'এখনও পর্যাপ্ত তথ্য পাওয়া যায়নি।',
+'ভালো করে দেখে আসল সংখ্যাটি দিন।',
+'সঠিক ইনপুট হিসাবের জন্য গুরুত্বপূর্ণ।',
+'পরবর্তী ফল এলে সেটি রেকর্ড করুন।',
+'এখন কোনো উপযুক্ত প্যাটার্ন নেই।',
+'অপেক্ষার সময় আগের ফল মিলিয়ে নিন।',
+'আসল টেবিলের ফলই এখানে দিন।',
+'ধৈর্য ধরে ফলাফল দেখুন।',
+'ভুল সংখ্যা হলে সংশোধন করে নিন।',
+'নতুন ফলের সঙ্গে হিসাব আপডেট হবে।',
+'সিগন্যাল নিশ্চিত নয়, সতর্ক থাকুন।',
+'প্রতিটি হাতের ফল আলাদা করে মিলিয়ে নিন।',
+'সঠিক তথ্য দিলে পরিসংখ্যান ঠিক থাকবে।',
+'এখনও অপেক্ষার পর্যায় চলছে।',
+'আসল ফল দেখে ইনপুট দিতে ভুলবেন না।',
+'সংখ্যা যাচাই করে পরের ফল যোগ করুন।',
+'প্যাটার্ন পাওয়া না গেলে সিগন্যাল দেখানো হবে না।',
+'অল্প তথ্য থেকে সিদ্ধান্ত নেওয়া ঠিক নয়।',
+'টেবিলের ফল আর ইনপুট এক রাখুন।',
+'পর্যবেক্ষণের জন্য সঠিক ফল দরকার।',
+'একটু সময় নিয়ে ফলটি মিলিয়ে দিন।',
+'সিগন্যাল থাকলেও ফল নিশ্চিত নয়।',
+'নতুন রেজাল্ট সঠিকভাবে যোগ করুন।',
+'এখনও উপযুক্ত শর্ত পূরণ হয়নি।',
+'আসল সংখ্যা দিলে হিসাব পরিষ্কার থাকবে।',
+'অপেক্ষা করুন, ভুল ফল ইনপুট দেবেন না।',
+'ফলাফল মিলিয়ে নিয়ে এগিয়ে যান।',
+'প্যাটার্ন বদলাতে পারে, সতর্ক থাকুন।',
+'সঠিক রেকর্ড রাখুন, অনুমানকে নিশ্চিত ভাববেন না।'];
+
+var colors=[['#49205b','#18142f'],['#123e59','#101a35'],['#64232e','#26101c'],['#19483d','#102822'],['#62411b','#20160d'],['#35275f','#16102c'],['#16445b','#111c2b'],['#542640','#211020'],['#3b4420','#171e0b'],['#43251a','#20100d']];
+var svg=function(inner){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+inner+'</svg>'};
+var wheel=svg('<g class="wheel"><circle cx="32" cy="32" r="29" fill="#d5a64b"/><circle cx="32" cy="32" r="24" fill="#17202a"/><path d="M32 32 L32 8 A24 24 0 0 1 49 15 Z M32 32 L56 32 A24 24 0 0 1 49 49 Z M32 32 L32 56 A24 24 0 0 1 15 49 Z M32 32 L8 32 A24 24 0 0 1 15 15 Z" fill="#d83943"/><circle cx="32" cy="32" r="10" fill="#e7b95d"/><circle cx="32" cy="32" r="4" fill="#75431d"/></g>');
+var cards=svg('<rect x="8" y="13" width="30" height="42" rx="4" fill="#e8b34d" transform="rotate(-12 23 34)"/><rect x="25" y="9" width="30" height="43" rx="4" fill="#fff" transform="rotate(10 40 30)"/><text x="31" y="37" font-size="23" fill="#d52b41">♥</text>');
+var dice=svg('<rect x="5" y="23" width="30" height="30" rx="6" fill="#f4d47b" transform="rotate(-12 20 38)"/><rect x="29" y="8" width="29" height="29" rx="6" fill="#fff" transform="rotate(12 43 22)"/><g fill="#a52d39"><circle cx="15" cy="32" r="3"/><circle cx="25" cy="44" r="3"/><circle cx="38" cy="16" r="3"/><circle cx="49" cy="28" r="3"/><circle cx="43" cy="22" r="3"/></g>');
+var fan=svg('<circle cx="23" cy="22" r="11" fill="#efb94c"/><circle cx="42" cy="22" r="11" fill="#d44b59"/><circle cx="23" cy="43" r="11" fill="#39a6cf"/><circle cx="42" cy="43" r="11" fill="#66bc76"/><g font-size="14" text-anchor="middle" fill="#fff" font-weight="bold"><text x="23" y="27">1</text><text x="42" y="27">2</text><text x="23" y="48">3</text><text x="42" y="48">4</text></g>');
+var last='',idx=0;
+function refresh(){var title=(name.textContent||'').trim();if(!title)return;var board=document.getElementById('board'),count=board?board.querySelectorAll('.cell').length:0;var selected=sig.querySelector('.fc.sel'),status=selected?selected.querySelector('.fcl'):null;var has=selected&&!!selected.querySelector('.fbb,.fnum');var state=has?'signal':'wait';if(status&&status.classList.contains('stop'))state='stop';if(!has&&sig.querySelector('.frt')&&/টানা.*ভুল/.test(sig.querySelector('.frt').textContent))state='loss';var key=title+'|'+state+'|'+count+'|'+(status?status.textContent:'');if(key===last)return;last=key;idx++;
+var t=title.toLowerCase(),art=cards;if(/roulette|রুলেট/.test(t))art=wheel;else if(/fan.?tan|ফ্যান/.test(t))art=fan;else if(/dice|sic.?bo|বাউ/.test(t))art=dice;
+var c=colors[(idx-1)%colors.length];scene.style.setProperty('--ca',c[0]);scene.style.setProperty('--cb',c[1]);$('adArt').innerHTML=art;$('adTitle').textContent=title;$('adMsg').textContent=state==='signal'?'সিগন্যাল দেখানো হচ্ছে। ফল নিশ্চিত নয়।':state==='loss'?'মন খারাপ করবেন না, একটু বিরতি নিন।':state==='stop'?'এই টেবিলে সতর্ক থাকুন।':messages[(idx-1)%messages.length];$('adFoot').textContent='✦ '+(state==='wait'?'রেজাল্ট পর্যবেক্ষণ চলছে':state==='loss'?'বিরতি নিন':state==='stop'?'সতর্কতা':'সিগন্যাল স্ট্যাটাস');}
+new MutationObserver(refresh).observe(sig,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(refresh).observe(name,{childList:true,subtree:true,characterData:true});window.addEventListener('hashchange',refresh);refresh();
+})();</script>
+
+<style id="road-readability-update">
+/* Six-row history: retain the grid and show outlined results. */
+#board .cell.f{background:transparent!important;border-width:3px;color:#20202a!important;font-weight:800;box-sizing:content-box;}
+#board .cell.f .bd{background:#fff!important;color:#20202a!important;border:1px solid currentColor;}
+#board .cell.f .bd.gok,#board .cell.f .bd.xoeok,#board .cell.f .bd.xnumok{color:#16803b!important;}
+#board .cell.f .bd.gbad{color:#c82030!important;}
+#pills .pill{font-size:17px;font-weight:800;line-height:1.4;}
+#pills .pill b{font-size:14px;min-width:28px;height:28px;}
+.mm #pills .pill{font-size:15px;}
+</style>
 </body>
 </html>
