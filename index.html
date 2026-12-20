@@ -3331,19 +3331,19 @@ run();
 <button class="pr-x" data-x="1" aria-label="বন্ধ করুন">✕</button>
 <div class="pr-crown">👑</div>
 <h2 id="prT">PRO SUBSCRIPTION</h2>
-<p class="pr-sub">৩০ দিনের জন্য প্রিমিয়াম আনলক করুন</p>
+<p class="pr-sub">৩০ দিনের জন্য ২৫০০ টাকা নিচের নম্বরে পেমেন্ট করুন</p>
 <div class="pr-price"><div><small>রিচার্জ</small><b>২৫০০ টাকা</b></div><span>৩০ দিন</span></div>
-<ul class="pr-steps"><li><i>১</i><span>নিচের নম্বরে বিকাশে ২৫০০ টাকা পাঠান।</span></li><li><i>২</i><span>আপনার বিকাশ নম্বর ও Transaction ID নিচের ঘরে লিখুন।</span></li><li><i>৩</i><span>“পেমেন্ট কনফার্ম” চাপুন। Google Authenticator কোডের ঘর আসবে।</span></li><li><i>৪</i><span>নিচের Telegram লিংকে অ্যাডমিনকে জানান, কোড নিয়ে ঘরে বসান। ৩০ দিনের জন্য আনলক হবে।</span></li></ul>
+<ul class="pr-steps"><li><i>১</i><span>নিচের বিকাশ নম্বরে ২৫০০ টাকা পেমেন্ট করুন।</span></li><li><i>২</i><span>পেমেন্ট শেষে বিকাশ থেকে পাওয়া Transaction ID এবং আপনার বিকাশ নম্বর নিচের ঘরে লিখুন।</span></li><li><i>৩</i><span>“পেমেন্ট কনফার্ম” বাটনে চাপুন। আপনার তথ্য সঙ্গে সঙ্গে অ্যাডমিনের কাছে পৌঁছে যাবে।</span></li><li><i>৪</i><span>এরপর কোডের ঘর খুলবে। কোড সংগ্রহ করতে নিচের Telegram বাটনে অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</span></li><li><i>৫</i><span>অ্যাডমিনের দেওয়া ৬ সংখ্যার কোডটি ঘরে বসিয়ে Verify করুন। ৩০ দিনের জন্য অ্যাপ চালু হয়ে যাবে।</span></li></ul>
 <div class="pr-pay"><div class="pr-bk"><span class="pr-logo">bKash</span>বিকাশ পেমেন্ট</div>
 <div class="pr-row"><b id="prNum" aria-label="বিকাশ নম্বর, কপি করলে পুরো নম্বর দেখা যাবে">0199 •••• 250</b><button type="button" class="pr-cp" id="prCopy"><span id="prCpT">📋 কপি</span></button></div>
-<small id="prHint">নিরাপত্তার জন্য কিছু সংখ্যা লুকানো আছে। কপি করলে পুরো নম্বর কপি হবে ও দেখা যাবে।</small></div>
-<label>Transaction ID<input id="prTrx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="যেমন: 8N7A6D5E4C"></label>
-<label>আপনার বিকাশ নম্বর<input id="prFrom" type="tel" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="01XXXXXXXXX"></label>
+<small id="prHint">নিরাপত্তার জন্য নম্বরের কিছু অংশ লুকানো আছে। “কপি” চাপলে পুরো নম্বর দেখা যাবে এবং কপি হয়ে যাবে।</small></div>
+<label>বিকাশ Transaction ID<input id="prTrx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="যেমন: 8N7A6D5E4C"></label>
+<label>আপনার বিকাশ নম্বর <em>(যে নম্বর থেকে পেমেন্ট করেছেন)</em><input id="prFrom" type="tel" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="01XXXXXXXXX"></label>
 <div id="prSt" class="pr-st" role="status"></div>
 <div class="pr-act"><button type="button" id="prCf">✅ পেমেন্ট কনফার্ম</button></div>
-<div id="prCodeBox" class="pr-code hide"><label>Google Authenticator-এর ৬ সংখ্যার কোড<input id="prCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------"></label><button type="button" id="prVerify">✅ Verify &amp; Activate</button></div>
-<a id="prTgL" class="pr-tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener">✈ কোড পেতে Telegram-এ অ্যাডমিনকে জানান · @qsmarufa</a>
-<p class="pr-note">অ্যাডমিনের কোড সঠিক হলে এই ডিভাইসে ৩০ দিনের জন্য প্রিমিয়াম চালু হবে। সিগন্যাল শুধু বিশ্লেষণ ও শেখার জন্য, জেতার নিশ্চয়তা নয়।</p>
+<div id="prCodeBox" class="pr-code hide"><label>অ্যাডমিনের দেওয়া ৬ সংখ্যার কোড (Google Authenticator)<input id="prCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------"></label><button type="button" id="prVerify">✅ Verify &amp; Activate</button></div>
+<a id="prTgL" class="pr-tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener">✈ কোড নিতে Telegram-এ যোগাযোগ করুন · @qsmarufa</a>
+<p class="pr-note">অ্যাডমিনের দেওয়া কোড সঠিক হলে এই ডিভাইসে ৩০ দিনের জন্য প্রিমিয়াম সক্রিয় হবে। সিগন্যাল শুধুমাত্র বিশ্লেষণ ও শেখার জন্য, জেতার কোনো নিশ্চয়তা নেই।</p>
 </div></div>
 <script>(function(){
 var NUM='01993259250',WA='8801993259250',KEY='pro-req-v1',$=function(i){return document.getElementById(i)};
@@ -3358,7 +3358,7 @@ function remask(){clearTimeout(hideT);num.textContent=MASK;num.classList.remove(
 function open(){
   var r=load();clr();remask();
   if(r&&r.trx){trx.value=r.trx;from.value=r.from||'';
-    msg('✅ আপনার Transaction ID ('+r.trx+') সেভ আছে'+(r.sent?' — কনফার্ম করা হয়েছে। Authenticator কোড নিচের ঘরে দিন।':'। এবার “পেমেন্ট কনফার্ম” চাপুন।')+(r.ts?' ['+new Date(r.ts).toLocaleDateString('bn-BD')+']':''),'ok')}
+    msg('✅ আপনার Transaction ID ('+r.trx+') সেভ আছে'+(r.sent?' — পেমেন্ট কনফার্ম করা হয়েছে। কোড সংগ্রহ করে নিচের ঘরে বসান।':'। এবার “পেমেন্ট কনফার্ম” বাটনে চাপুন।')+(r.ts?' ['+new Date(r.ts).toLocaleDateString('bn-BD')+']':''),'ok')}
   showCode(!!(r&&r.sent));setTg(r&&r.trx?r:null);
   pro.classList.add('on');document.body.classList.add('pr-open');
 }
@@ -3377,37 +3377,121 @@ trx.oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,
 from.oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,11);this.classList.remove('bad')};
 function valid(){
   var t=trx.value.trim(),f=from.value.trim();
-  if(!/^[A-Z0-9]{6,20}$/.test(t)){trx.classList.add('bad');trx.focus();msg('সঠিক Transaction ID লিখুন (কমপক্ষে ৬টি অক্ষর/সংখ্যা)।','er');return null}
-  if(!/^0?1[3-9][0-9]{8}$/.test(f)){from.classList.add('bad');from.focus();msg('আপনার বিকাশ নম্বর সঠিকভাবে লিখুন (যেমন 01XXXXXXXXX)।','er');return null}
+  if(!/^[A-Z0-9]{6,20}$/.test(t)){trx.classList.add('bad');trx.focus();msg('অনুগ্রহ করে সঠিক Transaction ID লিখুন (কমপক্ষে ৬টি অক্ষর বা সংখ্যা)।','er');return null}
+  if(!/^0?1[3-9][0-9]{8}$/.test(f)){from.classList.add('bad');from.focus();msg('অনুগ্রহ করে আপনার বিকাশ নম্বর সঠিকভাবে লিখুন (যেমন: 01XXXXXXXXX)।','er');return null}
   return {trx:t,from:f}}
-function text(v){return 'প্রো সাবস্ক্রিপশন (৩০ দিন)\nরিচার্জ: ২৫০০ টাকা\nবিকাশ Transaction ID: '+v.trx+'\nআমার বিকাশ নম্বর: '+v.from+'\nঅ্যাপ: AI WINNER'}
+function text(v){return 'প্রো সাবস্ক্রিপশন অনুরোধ (৩০ দিন)\nপরিমাণ: ২৫০০ টাকা\nবিকাশ Transaction ID: '+v.trx+'\nআমার বিকাশ নম্বর: '+v.from+'\nঅ্যাপ: AI WINNER\nঅনুগ্রহ করে যাচাই করে কোড পাঠান।'}
 function showCode(on){$('prCodeBox').classList.toggle('hide',!on)}
 function setTg(v){var a=$('prTgL');if(a)a.href='https://t.me/qsmarufa'+(v&&v.trx?'?text='+encodeURIComponent(text(v)):'')}
-function done(v){v.ts=Date.now();v.sent=true;save(v);showCode(true);setTg(v);msg('✅ পেমেন্টের তথ্য সেভ হয়েছে। নিচে Authenticator কোডের ঘর এসেছে। কোড পেতে নিচের Telegram লিংকে অ্যাডমিনকে জানান। Transaction ID: '+v.trx,'ok');setTimeout(function(){try{$('prCode').focus()}catch(e){}},400)}
+function done(v){var pr0=load(),fresh=!(pr0&&pr0.sent&&pr0.trx===v.trx&&pr0.from===v.from);v.ts=Date.now();v.sent=true;save(v);if(fresh&&window.tgPay){try{window.tgPay(v)}catch(e){}}showCode(true);setTg(v);msg('✅ আপনার পেমেন্টের তথ্য অ্যাডমিনের কাছে পাঠানো হয়েছে। এখন নিচের Telegram বাটনে যোগাযোগ করে কোড সংগ্রহ করুন এবং কোডের ঘরে বসান। Transaction ID: '+v.trx,'ok');setTimeout(function(){try{$('prCode').focus()}catch(e){}},400)}
 $('prCf').onclick=function(){var v=valid();if(!v)return;done(v)};
 var vf=0,vl=0;
 $('prCode').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6);this.classList.remove('bad')};
 $('prVerify').onclick=function(){
   var c=$('prCode').value.trim(),b=this;
-  if(Date.now()<vl){msg('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।','er');return}
-  if(!/^[0-9]{6}$/.test(c)){$('prCode').classList.add('bad');msg('৬ সংখ্যার সঠিক কোড দিন।','er');return}
+  if(Date.now()<vl){msg('অনেকবার ভুল কোড দেওয়া হয়েছে। অনুগ্রহ করে ১ মিনিট পরে আবার চেষ্টা করুন।','er');return}
+  if(!/^[0-9]{6}$/.test(c)){$('prCode').classList.add('bad');msg('অনুগ্রহ করে ৬ সংখ্যার সঠিক কোড লিখুন।','er');return}
   b.disabled=true;
   var go;try{go=activate(c)}catch(e){go=Promise.resolve('bad')}
   go.then(function(r){
     b.disabled=false;
     if(r==='ok'){vf=0;try{localStorage.removeItem(KEY)}catch(e){}
-      msg('🎉 অভিনন্দন! ৩০ দিনের জন্য এই ডিভাইসে অ্যাপ আনলক হয়েছে।','ok');
+      msg('🎉 অভিনন্দন! আপনার অ্যাপ ৩০ দিনের জন্য সক্রিয় হয়েছে।','ok');
       try{confetti();SND.play('win')}catch(e){}
       lastSt='';applyLock();tick();try{window.__prRender&&window.__prRender()}catch(e){}
       setTimeout(function(){close();$('prCode').value='';showCode(false)},2400)}
-    else if(r==='net')msg('সার্ভারের সঙ্গে যোগাযোগ হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।','er');
-    else if(r==='rate'){vl=Date.now()+60000;msg('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।','er')}
-    else{if(++vf>=5){vf=0;vl=Date.now()+60000}$('prCode').classList.add('bad');msg('কোডটি সঠিক নয়। আবার চেষ্টা করুন।','er')}
-  }).catch(function(){b.disabled=false;msg('কোডটি সঠিক নয়। আবার চেষ্টা করুন।','er')});
+    else if(r==='net')msg('সার্ভারের সঙ্গে সংযোগ হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।','er');
+    else if(r==='rate'){vl=Date.now()+60000;msg('অনেকবার ভুল কোড দেওয়া হয়েছে। অনুগ্রহ করে ১ মিনিট পরে আবার চেষ্টা করুন।','er')}
+    else{if(++vf>=5){vf=0;vl=Date.now()+60000}$('prCode').classList.add('bad');msg('কোডটি সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।','er')}
+  }).catch(function(){b.disabled=false;msg('কোডটি সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।','er')});
 };
 /* ব্যানারে ছোট কিন্তু নজরকাড়া বাটন */
 function addBtn(){var b=document.querySelector('.bnr');if(!b||b.querySelector('.proBtn'))return;
   var x=document.createElement('button');x.type='button';x.className='proBtn';x.id='proBtn';x.innerHTML='<span class="pcr">👑</span>Pro Subscription';x.setAttribute('aria-label','Pro Subscription');x.onclick=function(e){e.stopPropagation();open()};b.appendChild(x)}
+})();</script>
+<script>(function(){
+/* ===== Telegram রিপোর্ট: SAVE চাপলে প্রতিটি সেশনের সিগন্যাল তালিকা ও লাভ/লস অ্যাডমিনের Telegram-এ যায় ===== */
+var TG_TOKEN='9293378295:AAEwWxDbSabhkTW9fYQb5efMZbgRNELES10',TG_CHAT='8924506425';
+var KD='pattern-ai-tgdev',KN='pattern-ai-tgno',KQ='pattern-ai-tgq',busy=false;
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function api(m,b){return fetch('https://api.telegram.org/bot'+TG_TOKEN+'/'+m,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
+function myId(){var d=ls(KD);if(!d||!/^[0-9a-f]{8}$/.test(d)){try{d=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(4)),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}catch(e){d=Math.random().toString(16).slice(2,10).padEnd(8,'0')}ss(KD,d)}return d}
+var HEAD='📱 Device Registry (মুছবেন না)';
+/* ডিভাইস নম্বর: Telegram চ্যাটের পিন করা তালিকায় নতুন ডিভাইস যুক্ত হয়, তাই যেকোনো ডিভাইসে নম্বর আলাদা ও স্থির থাকে */
+function devNo(){
+  var c=+ls(KN);if(c>0)return Promise.resolve(c);
+  var id=myId();
+  return api('getChat',{chat_id:TG_CHAT}).then(function(r){
+    var pm=r&&r.ok&&r.result&&r.result.pinned_message,tx=pm&&pm.text||'';
+    if(pm&&tx.indexOf(HEAD)===0){
+      var ids=[],m,re=/^(\d+)\.\s*([0-9a-f]{8})/gm,found=0;
+      while((m=re.exec(tx))){ids.push(m[2]);if(m[2]===id)found=+m[1]}
+      if(found){ss(KN,String(found));return found}
+      var n=ids.length+1,nt=tx+'\n'+n+'. '+id+' · '+new Date().toLocaleDateString('bn-BD');
+      return api('editMessageText',{chat_id:TG_CHAT,message_id:pm.message_id,text:nt}).then(function(e){if(!e||!e.ok)throw 0;ss(KN,String(n));return n});
+    }
+    return api('sendMessage',{chat_id:TG_CHAT,text:HEAD+'\n1. '+id+' · '+new Date().toLocaleDateString('bn-BD')}).then(function(s){
+      if(!s||!s.ok)throw 0;
+      return api('pinChatMessage',{chat_id:TG_CHAT,message_id:s.result.message_id,disable_notification:true}).then(function(){ss(KN,'1');return 1});
+    });
+  });
+}
+function rd(x){return Math.round(x*100)/100}
+function sec(title,a){
+  if(!a.length)return '';
+  var w=0,l=0,t=0,cur=0,best=0,o;
+  a.forEach(function(x){if(x[1]>0){w++;cur++;if(cur>best)best=cur}else if(x[1]<0){l++;cur=0}else t++});
+  o='\n'+title+'\nমোট '+a.length+' · ✅ সঠিক '+w+' · ❌ ভুল '+l+(t?' · ➖ টাই '+t:'')+' · 🔥 টানা সঠিক (সর্বোচ্চ) '+best+'\n';
+  var ic=function(x){return x[1]>0?'✅':(x[1]<0?'❌':'➖')};
+  if(a.length<=60)o+=a.map(function(x,i){return (i+1)+'. '+x[0]+' '+ic(x)}).join('\n');
+  else{var parts=a.map(function(x,i){return (i+1)+'.'+x[0]+ic(x)}),ln=[];for(var i=0;i<parts.length;i+=5)ln.push(parts.slice(i,i+5).join(' | '));o+=ln.join('\n')}
+  return o+'\n';
+}
+function build(h){
+  var g=(window.G&&G[h.g])||{A:['A'],B:['B']},main=[],oe=[],n3=[];
+  (h.rs||[]).forEach(function(r){
+    var p=r.pred;
+    if(p&&p.side&&g[p.side])main.push([g[p.side][0],r.r==='N'?0:(r.r===p.side?1:-1)]);
+    if(r.p2&&r.p2.side&&r.l){var od=(+r.l)%2===1;oe.push([r.p2.side==='A'?'ODD':'EVEN',((r.p2.side==='A')===od)?1:-1])}
+    if(r.p3&&r.p3.ex&&r.l)n3.push(['বাদ '+r.p3.ex,String(r.l)!==String(r.p3.ex)?1:-1]);
+  });
+  return {gn:h.gn,tbl:h.tbl||'',en:h.en,pf:+h.pf||0,ls:+h.ls||0,net:+h.net||0,b0:h.b0,b1:h.b1,rounds:h.rounds,main:main,oe:oe,n3:n3};
+}
+function text(r,no){
+  var d=new Date(r.en||Date.now()),when;try{when=d.toLocaleString('bn-BD',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){when=d.toLocaleString()}
+  var o='📱 ডিভাইস নম্বর: '+no+'\n🎲 গেম: '+r.gn+'\n🪑 টেবিল নম্বর: '+(r.tbl||'—')+'\n🕒 '+when+'\n🃏 মোট রাউন্ড: '+r.rounds+'\n━━━━━━━━━━━━';
+  o+=sec('📡 সিগন্যাল হিস্ট্রি',r.main)+sec('🔢 ODD / EVEN সিগন্যাল',r.oe)+sec('🎯 ৩ সংখ্যা সিগন্যাল',r.n3);
+  if(!r.main.length&&!r.oe.length&&!r.n3.length)o+='\nএই টেবিলে কোনো সিগন্যাল আসেনি।\n';
+  o+='━━━━━━━━━━━━\n💰 লাভ: '+rd(r.pf)+' কয়েন\n📉 লস: '+rd(r.ls)+' কয়েন\n📊 নিট: '+(r.net>=0?'+':'')+rd(r.net)+' কয়েন';
+  if(r.b0!=null&&r.b1!=null)o+='\n🏦 ব্যালেন্স: '+rd(r.b0)+' → '+rd(r.b1);
+  return o;
+}
+function payText(r,no){
+  var d=new Date(r.ts||Date.now()),when;try{when=d.toLocaleString('bn-BD',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){when=d.toLocaleString()}
+  return '💳 নতুন পেমেন্ট অনুরোধ\n━━━━━━━━━━━━\n📱 ডিভাইস নম্বর: '+no+(r.u?'\n👤 ইউজার: '+r.u:'')+'\n📞 গ্রাহকের বিকাশ নম্বর: '+r.from+'\n🧾 Transaction ID: '+r.trx+'\n💵 পরিমাণ: ২৫০০ টাকা (৩০ দিনের Pro)\n🕒 '+when+'\n━━━━━━━━━━━━\n✅ পেমেন্ট যাচাই করে গ্রাহককে Google Authenticator-এর কোড দিন।'}
+function chunks(t){var out=[],cur='';t.split('\n').forEach(function(l){if((cur+l).length>3800){out.push(cur);cur=''}cur+=l+'\n'});if(cur)out.push(cur);return out}
+function q(){try{return JSON.parse(ls(KQ)||'[]')}catch(e){return[]}}
+function sq(a){ss(KQ,JSON.stringify(a.slice(-40)))}
+function flush(){
+  if(busy)return;var a=q();if(!a.length)return;busy=true;
+  devNo().then(function(no){
+    var seq=Promise.resolve();
+    a.forEach(function(r){seq=seq.then(function(){
+      var parts=chunks(r.pay?payText(r,no):text(r,no)),p=Promise.resolve();
+      parts.forEach(function(t){p=p.then(function(){return api('sendMessage',{chat_id:TG_CHAT,text:t,disable_web_page_preview:true}).then(function(x){if(!x||!x.ok)throw 0})})});
+      return p.then(function(){var c=q();c.shift();sq(c)});
+    })});
+    return seq;
+  }).then(function(){busy=false;if(a.some(function(r){return !r.pay})){try{toast('✈ Telegram-এ রিপোর্ট পাঠানো হয়েছে','t')}catch(e){}}})
+  .catch(function(){busy=false;if(a.some(function(r){return !r.pay})){try{toast('Telegram-এ পাঠানো যায়নি, নেট এলে নিজে থেকে যাবে','l')}catch(e){}}});
+}
+window.tgPay=function(v){var a=q();a.push({pay:1,trx:v.trx,from:v.from,u:(typeof A!=='undefined'&&A&&A.u)||'',ts:Date.now()});sq(a);flush()};
+window.tgNotify=function(h){var a=q();a.push(build(h));sq(a);flush()};
+var _s=window.saveSession;
+if(typeof _s==='function')window.saveSession=function(id){var n=(S.h||[]).length;var r=_s.apply(this,arguments);try{if((S.h||[]).length>n)window.tgNotify(S.h[S.h.length-1])}catch(e){}return r};
+window.addEventListener('online',flush);
+setTimeout(flush,4000);
 })();</script>
 <style>
 .pr-act{grid-template-columns:1fr!important}
@@ -3420,19 +3504,25 @@ function addBtn(){var b=document.querySelector('.bnr');if(!b||b.querySelector('.
 #prVerify{width:100%;border:0;border-radius:13px;padding:13px 8px;font:inherit;font-size:15px;font-weight:900;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);cursor:pointer}
 #prVerify:disabled{opacity:.6}
 .tlock{display:inline-block;filter:blur(3.5px);user-select:none;cursor:pointer;color:#f5c542}
-#plk{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:130;max-width:90vw;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#plk{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:130;width:max-content;max-width:88vw;padding:10px 16px;border-radius:16px;font-size:13px;line-height:1.5;text-align:center;font-weight:800;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:normal}
 #plk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
 </style>
 <script>(function(){
 var pl=null,pt=0;
 function hidePlk(){if(pl)pl.classList.remove('on')}
 function showPlk(){try{SND.play('warn')}catch(e){}if(window.openPro)window.openPro()}
+function showMsg(t){
+  if(!pl){pl=document.createElement('div');pl.id='plk';pl.setAttribute('role','status');pl.onclick=function(){hidePlk();if(window.openPro)window.openPro()};document.body.appendChild(pl)}
+  pl.textContent=t;pl.classList.add('on');clearTimeout(pt);pt=setTimeout(hidePlk,7000);
+  try{SND.play('warn')}catch(e){}
+}
 /* ট্রায়াল শেষ ও Pro না থাকলে: সিগন্যাল, ফল ইনপুট/ইমপোর্ট, Restore আর টিমের নামে চাপলে শুধু ছোট বার্তা */
 var BLOCK='#sig,#finCard,#btns,.fc,[data-en],label.fbtn,#rfile,.tlock,#pred .pn';
 document.addEventListener('click',function(e){
   if(!window.proLocked||!window.proLocked())return;
   var t=e.target;if(!t||!t.closest)return;
   if(t.closest('#pro,#plk,#proBtn,[data-pro]'))return;
+  if(t.closest('.gc.prov:not(.pred),.s.tb')){e.preventDefault();e.stopImmediatePropagation();showMsg('⏰ ৩০ মিনিটের ফ্রি সময় শেষ হয়েছে। অনুগ্রহ করে Pro Subscription নিয়ে অ্যাপটি সক্রিয় করুন। (এখানে চাপুন)');return}
   if(t.closest(BLOCK)){e.preventDefault();e.stopImmediatePropagation();showPlk()}
 },true);
 document.addEventListener('change',function(e){
