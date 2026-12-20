@@ -1579,6 +1579,93 @@ function backtestW(h,w){
   for(var i=s;i<n;i++){var x=runPat(h.slice(Math.max(0,i-w),i));if(x){tot++;if(x.side===h[i])hit++}}
   return [hit,tot];
 }
+
+/* =====================================================================
+   লাইভ ট্রেন্ড ইঞ্জিন: বর্তমান টেবিলের শেষ হাতগুলোকে সবচেয়ে বেশি গুরুত্ব দেয়।
+   চার বিশ্লেষক (ঝোঁক, ভাঙার হিসাব, ওঠানামা, ছন্দ) আলাদা মত দেয়; প্রতিটির এই টেবিলের
+   সাম্প্রতিক রেকর্ড (walk-forward) যাচাই করে ওজন দেওয়া হয়। কমপক্ষে ২টি একমত না হলে সিগন্যাল নেই।
+   ===================================================================== */
+function lvRuns(h){var r=[],i;for(i=0;i<h.length;i++){if(r.length&&r[r.length-1].s===h[i])r[r.length-1].l++;else r.push({s:h[i],l:1})}return r}
+function lvShare(h,w){var m=Math.min(w,h.length),a=0,t=0,wt=1,i;for(i=h.length-1;i>=h.length-m;i--){if(h[i]==='A')a+=wt;t+=wt;wt*=0.9}return t?a/t:0.5}
+function lvPb(ended,k){return (ended+1)/(k+2)}
+/* ১) ঝোঁক: শেষ ১০/২০/৩০ হাতে (নতুন হাতের ওজন বেশি) এক পক্ষ বেশি আসছে কিনা */
+function lvTrend(h){
+  var n=h.length;if(n<10)return null;
+  var s=[lvShare(h,10),lvShare(h,20),lvShare(h,30)],side=null;
+  if(s[0]>=0.6&&s[1]>=0.55&&s[2]>=0.52)side='A';
+  else if(s[0]<=0.4&&s[1]<=0.45&&s[2]<=0.48)side='B';
+  if(!side)return null;
+  if(h[n-1]!==side&&h[n-2]!==side)return null; /* ঝোঁকের বিপরীতে টানা ২টা = ট্রেন্ড ভাঙছে */
+  var x=side==='A'?(s[0]+s[1])/2:1-(s[0]+s[1])/2;
+  return {side:side,p:Math.min(0.8,0.5+(x-0.5)*0.9),name:'ঝোঁক',txt:'ঝোঁক: শেষ ১০ হাতে ঝোঁকের পক্ষ ~'+pct(side==='A'?s[0]:1-s[0])+'%, শেষ ২০ হাতে ~'+pct(side==='A'?s[1]:1-s[1])+'%'};
+}
+/* ২) ভাঙার হিসাব: এই টেবিলে এই দৈর্ঘ্যের ধারা এসে কতবার চলেছে আর কতবার ভেঙেছে */
+function lvBreak(h){
+  var R=lvRuns(h);if(R.length<4)return null;
+  var cur=R[R.length-1],L=cur.l,c=cur.s,e1=0,k1=0,e2=0,k2=0,i,q;
+  for(i=0;i<R.length-1;i++){q=R[i];if(q.l>=L){k2++;if(q.l===L)e2++;if(q.s===c){k1++;if(q.l===L)e1++}}}
+  var e,k,sc;
+  if(k1>=3){e=e1;k=k1;sc='নিজের পক্ষে'}else if(k2>=4){e=e2;k=k2;sc='দুই পক্ষ মিলিয়ে'}else return null;
+  var pb=lvPb(e,k),opp=c==='A'?'B':'A';
+  if(pb>=0.6)return {side:opp,p:Math.min(0.85,pb),name:'ভাঙার হিসাব',txt:'ভাঙার হিসাব: টানা '+L+' বারের ধারা '+sc+' '+k+' বার এসে '+e+' বার ভেঙেছে, এখন ভাঙার কথা'};
+  if(pb<=0.4)return {side:c,p:Math.min(0.85,1-pb),name:'ভাঙার হিসাব',txt:'ভাঙার হিসাব: টানা '+L+' বারের ধারা '+sc+' '+k+' বার এসে মাত্র '+e+' বার ভেঙেছে, এখন চলার কথা'};
+  return null;
+}
+/* ৩) ওঠানামা: শেষ ১২-১৬ হাতে কতবার পক্ষ বদলেছে */
+function lvZig(h){
+  var n=h.length;if(n<10)return null;
+  var m=Math.min(16,n),f=0,f6=0,i;
+  for(i=n-m+1;i<n;i++)if(h[i]!==h[i-1])f++;
+  for(i=n-5;i<n;i++)if(h[i]!==h[i-1])f6++;
+  var fr=f/(m-1),r6=f6/5,last=h[n-1];
+  if(fr>=0.7&&r6>=0.6)return {side:last==='A'?'B':'A',p:0.5+(fr-0.5)*0.7,name:'ওঠানামা',txt:'ওঠানামা: শেষ '+m+' হাতে '+pct(fr)+'% বার পক্ষ বদলেছে (ঘন ঘন উল্টো), তাই উল্টো ধরা'};
+  if(fr<=0.3&&r6<=0.4)return {side:last,p:0.5+(0.5-fr)*0.7,name:'ওঠানামা',txt:'ওঠানামা: শেষ '+m+' হাতে মাত্র '+pct(fr)+'% বার পক্ষ বদলেছে (ধারা চলছে), তাই একই ধরা'};
+  return null;
+}
+/* ৪) ছন্দ: আগের দুই ধারার দৈর্ঘ্য (১, ২, ৩+) আর এখনকার ধারার দৈর্ঘ্য মিলিয়ে, এই টেবিলে আগে কী হয়েছিল */
+function lvRhythm(h){
+  var R=lvRuns(h);if(R.length<6)return null;
+  var cur=R[R.length-1],comp=R.slice(0,-1),cl=cur.l,b=function(x){return Math.min(x,3)};
+  var c0=b(comp[comp.length-2].l),c1=b(comp[comp.length-1].l),k=0,e=0,j;
+  for(j=2;j<comp.length;j++){
+    if(b(comp[j-2].l)===c0&&b(comp[j-1].l)===c1&&comp[j].l>=cl){k++;if(comp[j].l===cl)e++}
+  }
+  if(k<3)return null;
+  var pb=lvPb(e,k),cs=cur.s,opp=cs==='A'?'B':'A',tag='ছন্দ ('+c0+'-'+c1+' এর পর '+cl+')';
+  if(pb>=0.6)return {side:opp,p:Math.min(0.85,pb),name:'ছন্দ',txt:tag+': এমন '+k+' বারের মধ্যে '+e+' বার এখানেই ধারা ভেঙেছে'};
+  if(pb<=0.4)return {side:cs,p:Math.min(0.85,1-pb),name:'ছন্দ',txt:tag+': এমন '+k+' বারের মধ্যে মাত্র '+e+' বার এখানে ভেঙেছে, ধারা চলার কথা'};
+  return null;
+}
+var LV_P=[['T',lvTrend,'ঝোঁক'],['B',lvBreak,'ভাঙার হিসাব'],['Z',lvZig,'ওঠানামা'],['R',lvRhythm,'ছন্দ']];
+function liveSig(seq){
+  var h=seq.slice(-60),n=h.length,s0=Math.max(10,n-40),votes=[],fired=0,i;
+  LV_P.forEach(function(q){
+    var r=q[1](h);if(!r)return;fired++;
+    var hit=0,tot=0,wh=0,wt=0,tail=[];
+    for(i=s0;i<n;i++){
+      var x=q[1](h.slice(Math.max(0,i-60),i));if(!x)continue;
+      var ok=x.side===h[i]?1:0,wg=Math.pow(0.95,n-1-i);
+      tot++;hit+=ok;wt+=wg;wh+=wg*ok;tail.push(ok);
+    }
+    var acc=(wh+2)/(wt+4);
+    if(tail.length>=2&&!tail[tail.length-1]&&!tail[tail.length-2])acc*=0.85; /* সম্প্রতি টানা ২ ভুল = ওজন কমে */
+    if(acc<0.52||tot<4)return;
+    var pa=Math.min(0.9,0.5*r.p+0.5*acc);
+    votes.push({id:q[0],nm:q[2],side:r.side,v:Math.log(pa/(1-pa)),acc:acc,hit:hit,tot:tot,txt:r.txt});
+  });
+  if(!fired)return {why:'এই টেবিলের শেষ হাতগুলোতে কোনো স্পষ্ট ঝোঁক, ভাঙার হিসাব বা ছন্দ পাওয়া যায়নি।'};
+  var SA=0,SB=0,NA=[],NB=[];
+  votes.forEach(function(v){if(v.side==='A'){SA+=v.v;NA.push(v)}else{SB+=v.v;NB.push(v)}});
+  var side=SA>=SB?'A':'B',W=side==='A'?NA:NB,net=Math.abs(SA-SB);
+  if(W.length<2)return {why:'কিছু লক্ষণ আছে, কিন্তু অন্তত ২টি বিশ্লেষক একমত নয় বা এই টেবিলে সেগুলোর সাম্প্রতিক রেকর্ড দুর্বল, তাই অপেক্ষা।'};
+  if(net<0.45)return {why:'বিশ্লেষকদের মত দুই দিকে ভাগ হয়ে আছে (পার্থক্য খুব কম), তাই অপেক্ষা।'};
+  var ps=Math.min(0.88,1/(1+Math.exp(-net*0.6))),k=0,hit=0;
+  W.forEach(function(v){k+=v.tot;hit+=v.hit});
+  var cls=(W.length>=3&&ps>=0.7)||(W.length>=2&&ps>=0.72)?'good':'med';
+  return {side:side,ps:ps,cls:cls,k:k,hit:hit,w:n,rk:'live'+W.map(function(v){return v.id}).sort().join(''),
+    rule:'লাইভ ট্রেন্ড: '+W.map(function(v){return v.nm}).join(' + '),
+    txt:W.map(function(v){return v.txt+' (এই টেবিলে সাম্প্রতিক রেকর্ড '+v.hit+'/'+v.tot+')'}).join(' · ')};
+}
 function signal(rs,W,mem,X){X=X||{skip:4,wp:3,lim:0,warn:120,rounds:rs.length,rec:false};
   var seq=[];
   rs.forEach(function(r){if(r.r!=='N')seq.push(r.r)});
@@ -1595,42 +1682,18 @@ function signal(rs,W,mem,X){X=X||{skip:4,wp:3,lim:0,warn:120,rounds:rs.length,re
   /* কঠোরতা শুধু Settings-এ নির্ধারিত টানা লসের পর শুরু হয়; ডিফল্টে বন্ধ */
   var sgc=cf2().sg,sl=(sgc>0&&f>=sgc)?(f-sgc+1):0;
   var out=null,why='কোনো ধারা বা প্যাটার্ন চলছে না।',cap=W>0?Math.min(W,n):n;
-  if(mem&&mem.length>=100){var mr=memSig(mem);if(mr.cls!=='no')out=mr;else why=mr.why}
-  var tw=[];TIERS.forEach(function(t){if(t<cap)tw.push(t)});tw.push(cap);
-  if(!out){
-    for(var ti=0;ti<tw.length&&!out;ti++){
-      var w=tw[ti],rp=runPat(seq.slice(-w));
-      if(!rp)continue;
-      var bt=backtestW(seq,w),hit=bt[0],tot=bt[1],pr=tot>=6?(hit+1)/(tot+2):0.5;
-      if(tot>=8&&pr<0.5){why='ধারা ('+rp.name+') আছে, কিন্তু শেষ কিছু হাতে এই নিয়ম বারবার ভেঙেছে ('+hit+'/'+tot+' সঠিক), তাই সিগন্যাল নেই।';continue}
-      out={cls:rp.cls,rk:(rp.p===1?'run1':'cyc'+rp.p),side:rp.side,ps:pr,k:tot,hit:hit,w:w,rule:rp.name,txt:'ধারা: '+rp.name+' · শেষ '+w+' হাতে · '+(rp.c<rp.tgt?'ধারা চলার কথা':'ধারা ভাঙার কথা')+' · এই নিয়মের শেষ রেকর্ড: '+(tot?hit+'/'+tot+' সঠিক':'যথেষ্ট নেই')};
-    }
-  }
-  if(!out){
-    var h=seq.slice(-cap),m=h.length,L=1;
-    for(var i=m-2;i>=0&&h[i]===last;i--)L++;
-    var cands=[];
-    if(L>=3){
-      var c=0,r=0;
-      for(var t=L;t<m;t++){
-        var ok=true;for(var q=1;q<=L;q++){if(h[t-q]!==h[t-1]){ok=false;break}}
-        if(ok&&(t-L-1<0||h[t-L-1]!==h[t-1])){if(h[t]===h[t-1])c++;else r++}
+  /* বর্তমান টেবিলের লাইভ ট্রেন্ড সবার আগে; পুরোনো স্মৃতি শুধু ছোট সমর্থন/আপত্তি */
+  var lv=liveSig(seq.slice(-cap));
+  if(lv.side){
+    out=lv;
+    if(mem&&mem.length>=100){
+      var mr=memSig(mem);
+      if(mr.cls!=='no'){
+        if(mr.side===out.side){out.ps=Math.min(0.9,out.ps+0.02);out.txt+=' · পুরোনো স্মৃতিও একই দিকে'}
+        else if(mr.cls==='good'){out.ps=Math.max(0.5,out.ps-0.04);out.txt+=' · পুরোনো স্মৃতি ভিন্ন মত দিচ্ছে'}
       }
-      cands.push({name:'টানা '+L+' বার '+last,c:c,r:r,cont:last,rev:opp,L:L});
     }
-    var best=null;
-    cands.forEach(function(x){
-      var k=x.c+x.r;if(k<3)return;
-      var p=(x.c+1)/(k+2),st=Math.max(p,1-p),side=p>=0.5?x.cont:x.rev;
-      var y={L:x.L,name:x.name,side:side,st:st,k:k,hit:side===x.cont?x.c:x.r,same:side===x.cont};
-      if(!best||y.st>best.st)best=y;
-    });
-    if(best){
-      var cls='no';
-      if(best.st>=0.65&&best.k>=5)cls='good';else if(best.st>=cf2().mc/100)cls='med';
-      if(cls!=='no')out={cls:cls,rk:'str'+Math.min(best.L,9),side:best.side,ps:best.st,k:best.k,hit:best.hit,w:m,rule:best.name,txt:best.name+': শেষ '+m+' হাতে এমন '+best.k+' বারের মধ্যে '+best.hit+' বার '+(best.same?'ধারা চলেছে':'উল্টো এসেছে')};
-    }
-  }
+  }else why=lv.why;
   if(out){out=refine(out,mem?mem.length:0,sl,n);if(out.cls==='no')return out}
   if(!out)return {cls:'no',n:n,why:why};
   var sides=[];
@@ -2838,6 +2901,7 @@ $('sigset').addEventListener('change',function(e){
 /* ---- Settings: স্থায়ী সিগন্যাল পরিসংখ্যান ---- */
 function rkName(k){
   if(k.indexOf('mem')===0)return 'স্মৃতি: শেষ '+k.slice(3)+' ফল';
+  if(k.indexOf('live')===0){var nm={T:'ঝোঁক',B:'ভাঙার হিসাব',Z:'ওঠানামা',R:'ছন্দ'};return 'লাইভ: '+k.slice(4).split('').map(function(c){return nm[c]||c}).join('+')}
   if(k==='run1')return 'একই সংখ্যার ধারা';
   if(k.indexOf('cyc')===0)return 'চক্র প্যাটার্ন ('+k.slice(3)+')';
   if(k.indexOf('str')===0)return 'টানা '+k.slice(3)+' বার';
