@@ -1179,6 +1179,18 @@ body.pr-open{overflow:hidden}
 .cell.ring s.tn{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-decoration:none;color:#fff;font-size:14px;font-weight:900;line-height:1;z-index:3;text-shadow:0 0 3px #000,0 0 5px #000}
 .cell.ring .bd{z-index:4}
 #game.fan .cell.f.ring{font-size:11px}
+
+/* ===== Roulette: ৩ সিগন্যাল + নম্বর ইনপুট ===== */
+#game.fan .fb.lo{background:linear-gradient(#a45cff,#5b2bb0)}
+#game.fan .fb.hi{background:linear-gradient(#ffb02e,#b8670a)}
+#game.fan .fp.lo{background:linear-gradient(#a45cff,#6b2fc4)}
+#game.fan .fp.hi{background:linear-gradient(#ffb02e,#c06a08)}
+#game.fan #btns.rlb{gap:5px}
+#game.fan #btns.rlb button{height:42px;font-size:17px;border-radius:10px;padding:0}
+#game.fan #btns.rlb .rz{grid-column:1/-1;height:40px}
+.mm #game.fan #btns.rlb{gap:4px}
+.mm #game.fan #btns.rlb button{height:34px;font-size:14px;border-radius:8px}
+.mm #game.fan #btns.rlb .rz{height:32px}
 </style>
 </head>
 <body class="mm">
@@ -1424,7 +1436,7 @@ var T={bac:{A:['PLAYER','#2f6bff'],B:['BANKER','#e5343d'],N:'TIE',pay:[100,95,0]
  dice:{A:['PLAYER','#2f6bff'],B:['BANKER','#e5343d'],N:'TIE',pay:[100,100,10],cat:'Sic Bo & Dice'},
  fan:{A:['BIG','#d49a22'],B:['SMALL','#3f9a3a'],N:null,pay:[100,100,0],dig:1,cat:'Fan Tan'},
  ab:{A:['ANDAR','#e0872b'],B:['BAHAR','#2f9fb8'],N:null,pay:[100,100,0],cat:'Andar Bahar'},
- rou:{A:['RED','#e5343d'],B:['BLACK','#15151c'],N:'ZERO',pay:[100,100,100],cat:'Roulette'},
+ rou:{A:['RED','#e5343d'],B:['BLACK','#15151c'],N:'ZERO',pay:[100,100,100],cat:'Roulette',rl:1},
  thl:{A:['LO','#e5343d'],B:['HI','#6b6b7a'],N:'11',pay:[100,100,100],cat:'Dice'},
  sed:{A:['EVEN','#e5343d'],B:['ODD','#2f6bff'],N:null,pay:[100,100,0],cat:'Sedie'}};
 function addG(pv,id,type,name){var o={n:name,pv:pv},t=T[type];for(var k in t)o[k]=t[k];G[id]=o}
@@ -1623,14 +1635,14 @@ function add(id,k,lab){
   var rs=R(id),p=sigFor(id),has=(p.cls==='good'||p.cls==='med');
   var e={r:k,ts:Date.now(),pred:has?{cls:p.cls,side:p.side,ps:p.ps,rk:p.rk||'',k:p.k||0}:{cls:p.cls}};
   if(lab)e.l=lab;
-  if(G[id].dig&&lab){
-    var q2=sigOE(id),q3=sig3For(id);
+  if((G[id].dig||G[id].rl)&&lab){
+    var q2=sigOE(id),q3=sigP3(id);
     e.p2=(q2.cls==='good'||q2.cls==='med')?{cls:q2.cls,side:q2.side,ps:q2.ps,rk:q2.rk||'',k:q2.k||0}:{cls:q2.cls};
-    e.p3=(q3.cls==='good'||q3.cls==='med')?{cls:q3.cls,ex:q3.ex,ps:q3.ps,k:q3.k||0}:{cls:q3.cls};
+    e.p3=(q3.cls==='good'||q3.cls==='med')?(G[id].rl?{cls:q3.cls,side:q3.side,ps:q3.ps,rk:q3.rk||'',k:q3.k||0}:{cls:q3.cls,ex:q3.ex,ps:q3.ps,k:q3.k||0}):{cls:q3.cls};
     S.pd2=S.pd2||{};S.pd3=S.pd3||{};
     var AK_=cf2().ask;
     if(e.p2.side){e.p2.en=(!AK_||S.pd2[id]===1)?1:0;e.p2.dec=(!AK_||S.pd2[id]===0||S.pd2[id]===1)?1:0}
-    if(e.p3.ex){e.p3.en=(!AK_||S.pd3[id]===1)?1:0;e.p3.dec=(!AK_||S.pd3[id]===0||S.pd3[id]===1)?1:0}
+    if(e.p3.ex||e.p3.side){e.p3.en=(!AK_||S.pd3[id]===1)?1:0;e.p3.dec=(!AK_||S.pd3[id]===0||S.pd3[id]===1)?1:0}
     delete S.pd2[id];delete S.pd3[id];
   }
   if(has){
@@ -1646,7 +1658,7 @@ function add(id,k,lab){
 function roadHtml(id,rs,vw){
   vw=vw||'bs';
   var g=G[id],occ={},cells=[],L=-1,c=0,r=0,last=null,tail=false,lc=null;
-  function ky(h){if(vw==='oe')return h.l?((+h.l%2)?'O':'E'):null;if(vw==='num')return h.l?String(h.l):null;return h.r}
+  function ky(h){if(vw==='oe')return h.l?((+h.l%2)?'O':'E'):null;if(vw==='num')return h.l?(g.rl?(+h.l<=18?'L':'H'):String(h.l)):null;return h.r}
   rs.forEach(function(h,i){
     if(h.r==='N'){if(lc)lc.t++;return}
     var kk=ky(h);if(kk===null)return;
@@ -1663,8 +1675,8 @@ function roadHtml(id,rs,vw){
       if(rd.pred&&rd.pred.side){var ok=rd.pred.side===rd.r,gd=rd.pred.cls==='good';b='<i class="bd '+(gd?'g':'m')+(ok?'ok':'bad')+'">'+(ok?'✓':'✗')+'</i>'}
     }else{
       var pr=vw==='oe'?rd.p2:rd.p3;
-      if(pr&&(vw==='oe'?pr.side:pr.ex)){
-        var ok2=vw==='oe'?(pr.side===((+rd.l%2)?'A':'B')):(String(rd.l)!==String(pr.ex));
+      if(pr&&((vw==='oe'||g.rl)?pr.side:pr.ex)){
+        var ok2=g.rl?(pr.side===rlSide(vw,rd.l)):(vw==='oe'?(pr.side===((+rd.l%2)?'A':'B')):(String(rd.l)!==String(pr.ex)));
         b='<i class="bd x'+vw+(ok2?'ok':'bad')+'">'+(ok2?'✓':'✗')+'</i>';
       }
     }
@@ -1755,15 +1767,26 @@ function sg(n){return (n>=0?'+':'')+fmt(n)}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 
 var LGO=null,TRK=null,NC={'1':'#3f9a3a','2':'#2a8cff','3':'#d49a22','4':'#e5622d'},OEC={O:'#ff3d8f',E:'#14a7c9'};
-function fvw(id){var g=G[id];if(!g||!g.dig||mode()==='train')return 'bs';return (S.cfg.fv==='oe'||S.cfg.fv==='num')?S.cfg.fv:'bs'}
-function vcol(g,vw,s){return vw==='oe'?OEC[s]:(vw==='num'?NC[s]:colr(g,s))}
+var LHC={L:'#a45cff',H:'#ff9a1f'};
+/* রুলেট: নম্বর থেকে পক্ষ। oe: ODD=A, EVEN=B · num: 1-18=A, 19-36=B · ০ = সমতা (null) */
+function rlSide(vw,n){n=+n;if(!(n>0))return null;return vw==='oe'?(n%2?'A':'B'):(n<=18?'A':'B')}
+function fvw(id){var g=G[id];if(!g||!(g.dig||g.rl)||mode()==='train')return 'bs';return (S.cfg.fv==='oe'||S.cfg.fv==='num')?S.cfg.fv:'bs'}
+function vcol(g,vw,s){return vw==='oe'?OEC[s]:(vw==='num'?(g.rl?LHC[s]:NC[s]):colr(g,s))}
+function fLgR(vw){
+  var o=function(k){return vw===k?'':' style="opacity:.4"'};
+  return '<span'+o('bs')+'><i style="background:#e5262d"></i>RED/BLACK</span><span'+o('oe')+'><i style="background:#ff3d8f"></i>ODD/EVEN</span><span'+o('num')+'><i style="background:#a45cff"></i>1-18 / 19-36</span><span class="w"><i class="lo"></i>রিংয়ের কোণে ✓ = সিগন্যাল সঠিক</span><span class="w"><i class="lx"></i>রিংয়ের কোণে ✗ = সিগন্যাল ভুল</span>';
+}
 function fLg(vw){
   var o=function(k){return vw===k?'':' style="opacity:.4"'};
   return '<span'+o('bs')+'><i style="background:#2a8cff"></i>BIG/SMALL</span><span'+o('oe')+'><i style="background:#ff3d8f"></i>ODD/EVEN</span><span'+o('num')+'><i style="background:#a45cff"></i>৩ সংখ্যা</span><span class="w"><i class="lo"></i>রিংয়ের কোণে ✓ = সিগন্যাল সঠিক</span><span class="w"><i class="lx"></i>রিংয়ের কোণে ✗ = সিগন্যাল ভুল</span>';
 }
 /* ---- ODD/EVEN সিগন্যাল: একই ইঞ্জিন, শুধু ফল ODD(A)/EVEN(B) ধরে ---- */
-function oeRs(rs){var a=[];rs.forEach(function(r){if(!r.l)return;a.push({r:(+r.l%2)?'A':'B',pred:r.p2})});return a}
-function sigOE(id){TRK='oe';try{return signal(oeRs(R(id)),cfg().win,'',sigX(id))}finally{TRK=null}}
+function oeRs(rs,rl){var a=[];rs.forEach(function(r){if(!r.l)return;if(rl){var s=rlSide('oe',r.l);a.push({r:s===null?'N':s,pred:r.p2});return}a.push({r:(+r.l%2)?'A':'B',pred:r.p2})});return a}
+function sigOE(id){TRK='oe';try{return signal(oeRs(R(id),G[id].rl),cfg().win,'',sigX(id))}finally{TRK=null}}
+/* ---- রুলেট: 1-18 / 19-36 সিগন্যাল (একই ইঞ্জিন) ---- */
+function lhRs(rs){var a=[];rs.forEach(function(r){if(!r.l)return;var s=rlSide('num',r.l);a.push({r:s===null?'N':s,pred:r.p3})});return a}
+function sigLH(id){TRK='lh';try{return signal(lhRs(R(id)),cfg().win,'',sigX(id))}finally{TRK=null}}
+function sigP3(id){return G[id].rl?sigLH(id):sig3For(id)}
 /* ---- ৩ সংখ্যা সিগন্যাল: ৪টার মধ্যে যে সংখ্যাটা আসার সম্ভাবনা সবচেয়ে কম সেটা বাদ, বাকি ৩টা ধরা ---- */
 function sig3For(id){return sig3(R(id),cfg().win,sigX(id))}
 function sig3(rs,W,X){
@@ -1795,22 +1818,23 @@ function sig3(rs,W,X){
   return {cls:best.cls,ex:best.e,ps:best.ps,k:best.t,hit:best.hit,w:m,n:n,rule:rule,
     txt:rule+' '+best.t+' বার এসেছিল, এর পরে '+best.e+' সংখ্যাটা এসেছে মাত্র '+best.c+' বার, বাকি ৩টা সংখ্যা '+best.hit+' বার (সাধারণ হারের চেয়ে z='+(Math.round(best.z*10)/10)+')'};
 }
-function fanBar(rs,vw){
-  var keys=vw==='oe'?['O','E']:['1','2','3','4'],cnt={},tot=0,i;
+function fanBar(rs,vw,rl){
+  var keys=vw==='oe'?['O','E']:(rl?['L','H']:['1','2','3','4']),cnt={},tot=0,i;
   keys.forEach(function(k){cnt[k]=0});
-  rs.slice(-500).forEach(function(r){if(!r.l)return;var k=vw==='oe'?((+r.l%2)?'O':'E'):String(r.l);cnt[k]++;tot++});
+  rs.slice(-500).forEach(function(r){if(!r.l)return;if(rl&&!(+r.l>0))return;var k=vw==='oe'?((+r.l%2)?'O':'E'):(rl?(+r.l<=18?'L':'H'):String(r.l));cnt[k]++;tot++});
   if(!tot)return '';
   var o='<div class="bar">',used=0;
   keys.forEach(function(k,ix){
     var w=ix===keys.length-1?100-used:pct(cnt[k]/tot);used+=w;
-    o+='<div style="width:'+w+'%;background:'+(vw==='oe'?OEC[k]:NC[k])+'">'+(vw==='oe'?(k==='O'?'ODD':'EVEN'):k)+' '+w+'%</div>';
+    o+='<div style="width:'+w+'%;background:'+(vw==='oe'?OEC[k]:(rl?LHC[k]:NC[k]))+'">'+(vw==='oe'?(k==='O'?'ODD':'EVEN'):(rl?(k==='L'?'1-18':'19-36'):k))+' '+w+'%</div>';
   });
   return o+'</div>';
 }
 function fanPills(id,rs,tm,T,ca,cb){
   var g=G[id],vw=fvw(id),n=tm?T.length:rs.length;
-  if(vw==='oe'){var od=0,ev=0;rs.forEach(function(r){if(r.l){if(+r.l%2)od++;else ev++}});
+  if(vw==='oe'){var od=0,ev=0;rs.forEach(function(r){if(r.l&&!(g.rl&&!(+r.l>0))){if(+r.l%2)od++;else ev++}});
     return '<span class="ft">ODD / EVEN হিস্ট্রি · #'+n+'</span><span class="fp o"><i>ODD</i><b>'+od+'</b></span><span class="fp e"><i>EVEN</i><b>'+ev+'</b></span>'}
+  if(vw==='num'&&g.rl){var lo=0,hi=0;rs.forEach(function(r){if(r.l&&+r.l>0){if(+r.l<=18)lo++;else hi++}});return '<span class="ft">1-18 / 19-36 হিস্ট্রি · #'+n+'</span><span class="fp lo"><i>1-18</i><b>'+lo+'</b></span><span class="fp hi"><i>19-36</i><b>'+hi+'</b></span>'}
   if(vw==='num'){var c={'1':0,'2':0,'3':0,'4':0};rs.forEach(function(r){if(r.l&&c[r.l]!==undefined)c[r.l]++});
     return '<span class="ft">সংখ্যা হিস্ট্রি · #'+n+'</span>'+[1,2,3,4].map(function(k){return '<span class="fp s n'+k+'"><i>'+k+'</i><b>'+c[k]+'</b></span>'}).join('')}
   if(!g.dig){
@@ -1825,10 +1849,12 @@ function lastFan(id,vw){
   var rs=R(id);
   for(var i=rs.length-1;i>=0;i--){
     var r=rs[i],pr=vw==='oe'?r.p2:r.p3;
-    if(!pr||!(vw==='oe'?pr.side:pr.ex))continue;
-    var okk=vw==='oe'?pr.side===((+r.l%2)?'A':'B'):String(r.l)!==String(pr.ex),
-        nmx=vw==='oe'?(pr.side==='A'?'ODD':'EVEN'):('বাদ '+pr.ex);
-    return '<div class="muted" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">শেষ সিগন্যাল ('+nmx+'): প্রকৃত ফল <b>'+esc(r.l)+'</b> · '+(okk?'<b style="color:var(--good)">✓ WIN</b>':'<b style="color:#ff6b6b">✗ LOSS</b>')+' · এন্ট্রি: '+(pr.en?'হ্যাঁ':'না')+'</div>';
+    var gr=G[id].rl;
+    if(!pr||!((vw==='oe'||gr)?pr.side:pr.ex))continue;
+    var rls=gr?rlSide(vw,r.l):0,
+        okk=gr?(rls===null?null:pr.side===rls):(vw==='oe'?pr.side===((+r.l%2)?'A':'B'):String(r.l)!==String(pr.ex)),
+        nmx=vw==='oe'?(pr.side==='A'?'ODD':'EVEN'):(gr?(pr.side==='A'?'1-18':'19-36'):('বাদ '+pr.ex));
+    return '<div class="muted" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">শেষ সিগন্যাল ('+nmx+'): প্রকৃত ফল <b>'+esc(r.l)+'</b> · '+(okk===null?'<b>➖ TIE (ZERO)</b>':(okk?'<b style="color:var(--good)">✓ WIN</b>':'<b style="color:#ff6b6b">✗ LOSS</b>'))+' · এন্ট্রি: '+(pr.en?'হ্যাঁ':'না')+'</div>';
   }
   return '';
 }
@@ -1842,7 +1868,7 @@ function enBtns(t,pd){if(!cf2().ask)return '';return '<div class="fen"><span>ধ
 function fanSig(id,p,el){
   var pd2=S.pd2&&S.pd2[id],pd3=S.pd3&&S.pd3[id];
   var g=G[id],Rr=replay(id),pd=S.pd&&S.pd[id],blk=Rr.bust||Rr.halt,nm=g.A[0]+' / '+g.B[0],vw=fvw(id);
-  var p2=g.dig?sigOE(id):{cls:'no'},p3=g.dig?sig3For(id):{cls:'no'},isS=function(q){return q.cls==='good'||q.cls==='med'};
+  var p2=(g.dig||g.rl)?sigOE(id):{cls:'no'},p3=(g.dig||g.rl)?sigP3(id):{cls:'no'},isS=function(q){return q.cls==='good'||q.cls==='med'};
   function card(k,cc,ttl,q,body){
     var sel=vw===k?' sel':'',h0='<div class="fc '+cc+sel+'" data-v="'+k+'"><div class="ftl">'+ttl+'</div>';
     if(isS(q)){var gd=q.cls==='good';return h0+'<div class="fcl '+(gd?'good':'med')+'">'+(gd?'GOOD':'MEDIUM')+' · '+pct(q.ps)+'%</div>'+body+'</div>'}
@@ -1862,29 +1888,33 @@ function fanSig(id,p,el){
     var od=p2.side==='A';
     b2='<div class="fbb"><div class="fb od'+(od?' rec':' dim')+'">ODD</div><div class="fb ev'+(od?' dim':' rec')+'">EVEN</div></div><div class="fbar pk"><i style="width:'+pct(p2.ps)+'%"></i></div>'+enBtns('oe',pd2);
   }
-  if(isS(p3)){
+  if(isS(p3)&&g.rl){
+    var lo=p3.side==='A';
+    b3='<div class="fbb"><div class="fb lo'+(lo?' rec':' dim')+'">1-18</div><div class="fb hi'+(lo?' dim':' rec')+'">19-36</div></div><div class="fbar pu"><i style="width:'+pct(p3.ps)+'%"></i></div>'+enBtns('num',pd3);
+  }else if(isS(p3)){
     var ch='';['1','2','3','4'].forEach(function(d){if(d!==String(p3.ex))ch+='<b style="background:'+NC[d]+'">'+d+'</b>'});
     b3='<div class="fnum">'+ch+'</div><div class="fbar pu"><i style="width:'+pct(p3.ps)+'%"></i></div><div class="fstk">বাদ: '+p3.ex+'</div>'+enBtns('num',pd3);
   }
-  var c1=card('bs','c1',nm,p,b1),c2=card('oe','c2','ODD / EVEN',p2,b2),c3=card('num','c3','৩ সংখ্যা',p3,b3);
-  var q=vw==='oe'?p2:(vw==='num'?p3:p),ttl=vw==='oe'?'ODD / EVEN':(vw==='num'?'৩ সংখ্যা':nm),why;
+  var c1=card('bs','c1',nm,p,b1),c2=card('oe','c2','ODD / EVEN',p2,b2),c3=card('num','c3',g.rl?'1-18 / 19-36':'৩ সংখ্যা',p3,b3);
+  var q=vw==='oe'?p2:(vw==='num'?p3:p),ttl=vw==='oe'?'ODD / EVEN':(vw==='num'?(g.rl?'1-18 / 19-36':'৩ সংখ্যা'):nm),why;
   if(isS(q)){
-    var gd2=q.cls==='good',pick=vw==='oe'?(q.side==='A'?'ODD':'EVEN'):(vw==='num'?'বাদ '+q.ex+' (ধরুন: '+['1','2','3','4'].filter(function(d){return d!==String(q.ex)}).join(', ')+')':g[q.side][0]);
+    var gd2=q.cls==='good',pick=vw==='oe'?(q.side==='A'?'ODD':'EVEN'):(vw==='num'?(g.rl?(q.side==='A'?'1-18':'19-36'):'বাদ '+q.ex+' (ধরুন: '+['1','2','3','4'].filter(function(d){return d!==String(q.ex)}).join(', ')+')'):g[q.side][0]);
     why='<b>'+ttl+'</b> ('+(gd2?'GOOD':'MEDIUM')+' · '+pct(q.ps)+'%) → <b>'+pick+'</b>: '+q.txt+(q.cls==='med'?' · আত্মবিশ্বাস সীমিত':'')+
       '<div class="muted">বিশ্লেষিত শেষ '+(q.W||q.w||'—')+' হাত · প্যাটার্ন: '+esc(q.rule||'—')+'</div>'+
       (q.cal?'<div class="muted">বাস্তব ফলাফল ('+q.cal+'টি) মিলিয়ে কনফিডেন্স সংশোধিত।</div>':'')+
       (vw==='bs'&&p.N<100?'<div class="muted">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'')+lastFan(id,vw);
   }else why='<b>'+ttl+':</b> '+whyNo(q)+lastFan(id,vw);
   el.className='fsig';
-  el.innerHTML='<div class="fgrid'+(g.dig?'':' one')+'">'+c1+(g.dig?c2+c3:'')+'</div><div class="frs"><h2>সিগন্যালের কারণ</h2><div class="frt">'+why+'</div></div>';
+  el.innerHTML='<div class="fgrid'+((g.dig||g.rl)?'':' one')+'">'+c1+((g.dig||g.rl)?c2+c3:'')+'</div>'+(g.rl?'':'<div class="frs"><h2>সিগন্যালের কারণ</h2><div class="frt">'+why+'</div></div>');
 }
 /* ---- সিগন্যাল নদী: প্রতিটা সিগন্যাল ✓/✗ + শতাংশ ---- */
-function riverItems(rs,vw){
+function riverItems(rs,vw,rl){
   var a=[];
   rs.forEach(function(r,i){
     var pr=vw==='oe'?r.p2:(vw==='num'?r.p3:r.pred),k;
     if(!pr)return;
-    if(vw==='num'){if(!pr.ex)return;k=String(r.l)!==String(pr.ex)?'w':'l'}
+    if(rl&&(vw==='num'||vw==='oe')){if(!pr.side)return;var sd=rlSide(vw,r.l);k=sd===null?'t':(pr.side===sd?'w':'l')}
+    else if(vw==='num'){if(!pr.ex)return;k=String(r.l)!==String(pr.ex)?'w':'l'}
     else if(vw==='oe'){if(!pr.side)return;k=pr.side===((+r.l%2)?'A':'B')?'w':'l'}
     else{if(!pr.side)return;k=r.r==='N'?'t':(r.r===pr.side?'w':'l')}
     a.push({k:k,m:pr.cls==='med',n:i+1});
@@ -1904,9 +1934,9 @@ function riverGrid(a){
   return o+'</div></div>';
 }
 function fanRiver(id,rs){
-  var g=G[id],tr=g.dig?[['bs',g.A[0]+' / '+g.B[0],'#2a8cff'],['oe','ODD / EVEN','#ff3d8f'],['num','৩ সংখ্যা','#a45cff']]:[['bs',g.A[0]+' / '+g.B[0],'#f5c542']],o='',any=false;
+  var g=G[id],tr=(g.dig||g.rl)?[['bs',g.A[0]+' / '+g.B[0],'#2a8cff'],['oe','ODD / EVEN','#ff3d8f'],['num',g.rl?'1-18 / 19-36':'৩ সংখ্যা','#a45cff']]:[['bs',g.A[0]+' / '+g.B[0],'#f5c542']],o='',any=false;
   tr.forEach(function(t){
-    var a=riverItems(rs,t[0]),w=0,l=0,tt=0;
+    var a=riverItems(rs,t[0],g.rl),w=0,l=0,tt=0;
     a.forEach(function(x){if(x.k==='w')w++;else if(x.k==='l')l++;else tt++});
     var d=w+l,p=d?Math.round(w*100/d):null,pc=p===null?'var(--mu)':(p>=60?'#2fd47a':(p>=50?'#f2b134':'#ff6b6b'));
     o+='<div class="rvr"><div class="rvh"><b style="color:'+t[2]+'">'+t[1]+'</b><span class="rvp" style="color:'+pc+'">'+(p===null?'—':'সঠিক '+p+'%')+' <small>('+w+' ✓ · '+l+' ✗'+(tt?' · '+tt+' টাই':'')+')</small></span></div>'+(a.length?riverGrid(a):'<div class="rve">এখনো কোনো সিগন্যাল ধরা হয়নি।</div>')+'</div>';
@@ -1942,21 +1972,25 @@ function render(){
   var id=cur,g=G[id],rs=R(id),W=cfg().win,p=sigFor(id),ca=0,cb=0,cn=0,tm=mode()==='train',T=(S.man[id]||'')+(S.t[id]||'');
   if(tm){ca=cntCh(T,'A');cb=cntCh(T,'B')}else rs.forEach(function(r){if(r.r==='A')ca++;else if(r.r==='B')cb++;else cn++});
   document.getElementById('gname').textContent=P[g.pv]+' · '+g.n;
-  document.getElementById('game').classList.add('fan');document.getElementById('game').classList.toggle('nd',!g.dig);
-  var lgE=document.getElementById('lg');if(LGO===null)LGO=lgE.innerHTML;lgE.innerHTML=g.dig?fLg(fvw(id)):'<span class="w"><i class="lo"></i>রিংয়ের কোণে ✓ = সিগন্যাল সঠিক</span><span class="w"><i class="lx"></i>রিংয়ের কোণে ✗ = সিগন্যাল ভুল</span>';
+  document.getElementById('game').classList.add('fan');document.getElementById('game').classList.toggle('nd',!g.dig);document.getElementById('game').classList.toggle('rl',!!g.rl);
+  var lgE=document.getElementById('lg');if(LGO===null)LGO=lgE.innerHTML;lgE.innerHTML=g.dig?fLg(fvw(id)):g.rl?fLgR(fvw(id)):'<span class="w"><i class="lo"></i>রিংয়ের কোণে ✓ = সিগন্যাল সঠিক</span><span class="w"><i class="lx"></i>রিংয়ের কোণে ✗ = সিগন্যাল ভুল</span>';
   $('gband').style.background='linear-gradient(90deg,'+g.A[1]+','+g.B[1]+')';var tb=$('tbl');if(document.activeElement!==tb)tb.value=S.tn[id]||'';
   var pl=function(c,t,n){return '<span class="pill"><b style="background:'+c+'">'+t+'</b>'+n+'</span>'};
   document.getElementById('pills').innerHTML=fanPills(id,rs,tm,T,ca,cb)||('<span class="muted">#'+(tm?T.length:rs.length)+'</span>'+pl(g.A[1],g.A[0],ca)+pl(g.B[1],g.B[0],cb)+(g.N?pl('#16a34a',g.N,cn):''));
   var ls=tm?T.slice(-500).split('').map(function(c){return {r:c}}):rs.filter(function(r){return r.r!=='N'}).slice(-500),la=ls.filter(function(r){return r.r==='A'}).length,tot=ls.length;
   document.getElementById('stbar').innerHTML=tot?'<div class="bar"><div style="width:'+pct(la/tot)+'%;background:'+g.A[1]+'">'+g.A[0]+' '+pct(la/tot)+'%</div><div style="width:'+(100-pct(la/tot))+'%;background:'+g.B[1]+'">'+g.B[0]+' '+(100-pct(la/tot))+'%</div></div>':'';
-  var rv=tm?T.slice(-150).split('').map(function(c){return {r:c}}):rs;$('pills').classList.toggle('wr',fvw(id)==='num'||(!g.dig&&!!g.N));if(g.dig&&fvw(id)!=='bs')$('stbar').innerHTML=fanBar(rs,fvw(id));document.getElementById('road').innerHTML=rv.length?roadHtml(id,rv,fvw(id)):'<div class="muted">এখনো কিছু নেই। নিচের বোতাম চাপুন।</div>';
+  var rv=tm?T.slice(-150).split('').map(function(c){return {r:c}}):rs;$('pills').classList.toggle('wr',fvw(id)==='num'||(!g.dig&&!!g.N));if((g.dig||g.rl)&&fvw(id)!=='bs')$('stbar').innerHTML=fanBar(rs,fvw(id),g.rl);document.getElementById('road').innerHTML=rv.length?roadHtml(id,rv,fvw(id)):'<div class="muted">এখনো কিছু নেই। নিচের বোতাম চাপুন।</div>';
   var bd=document.getElementById('board');if(bd)bd.scrollLeft=bd.scrollWidth;
 
   var bt='',dk='linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),';
-  var b=document.getElementById('btns');
+  var b=document.getElementById('btns');b.className='btns'+(g.rl?' rlb':'');
   if(g.dig){
     b.style.gridTemplateColumns='repeat(4,1fr)';
     [['B','1'],['B','2'],['A','3'],['A','4']].forEach(function(x){var gr=x[0]==='A'?'linear-gradient(#f0b930,#c98a12);border-color:#ffe08a':'linear-gradient(#4cc04a,#2f8a2c);border-color:#a6ec9f';bt+='<button data-k="'+x[0]+'" data-l="'+x[1]+'" style="background:'+gr+'">'+x[1]+'<small>'+g[x[0]][0]+' · '+(x[1]%2?'ODD':'EVEN')+'</small></button>'});
+  }else if(g.rl){
+    b.style.gridTemplateColumns='repeat(6,1fr)';
+    bt='<button class="rz" data-k="N" data-l="0" style="background:linear-gradient(#1fa04a,#0b6a33);border-color:#8ef0ae">0 · ZERO</button>';
+    for(var rn=1;rn<=36;rn++){var rr=REDS.indexOf(rn)>=0;bt+='<button data-k="'+(rr?'A':'B')+'" data-l="'+rn+'" style="background:'+(rr?'linear-gradient(#e5343d,#a3121c);border-color:#ff9aa0':'linear-gradient(#2a2a35,#0f0f14);border-color:#8d8d9c')+'">'+rn+'</button>'}
   }else{
     b.style.gridTemplateColumns='1fr .8fr 1fr';
     bt='<button data-k="A" style="background:'+dk+g.A[1]+'">'+g.A[0]+'</button><button data-k="N" style="background:'+dk+'#16a34a">'+g.N+'</button><button data-k="B" style="background:'+dk+(g.B[1]==='#15151c'?'#2a2a35':g.B[1])+'">'+g.B[0]+'</button>';
@@ -2063,7 +2097,7 @@ document.getElementById('trClr').onclick=function(){ask('এই গেমের 
 document.getElementById('trChg').onclick=function(){ask('CHANGE HISTORY: সব গেমের জন্য নতুন করে ৪,০০,০০০ সিন্থেটিক (কৃত্রিম) History তৈরি হবে, আগেরটি বদলে যাবে। আপনার ম্যানুয়াল ও বাস্তব টেবিল History মুছবে না। এগিয়ে যাবেন?',function(){S.synSeed=newSeed();S.synOff={};SYN={};save();render()})};
 document.getElementById('trAll').onclick=function(){ask('Clear All History: এই গেমের সিন্থেটিক ও ম্যানুয়াল History সব মুছে যাবে। বাস্তব টেবিল History থাকবে। এরপর নিজের হাতে নতুন History বসাতে পারবেন। নিশ্চিত?',function(){S.synOff=S.synOff||{};S.synOff[cur]=1;S.man[cur]='';delete SYN[cur];save();render()})};
 document.getElementById('sig').addEventListener('click',function(e){
-  if(!e.target.closest('button')){var fc=e.target.closest('.fc[data-v]');if(fc&&cur&&G[cur].dig&&mode()!=='train'){S.cfg.fv=fc.dataset.v;save();render();return}}
+  if(!e.target.closest('button')){var fc=e.target.closest('.fc[data-v]');if(fc&&cur&&(G[cur].dig||G[cur].rl)&&mode()!=='train'){S.cfg.fv=fc.dataset.v;save();render();return}}
   var b=e.target.closest('button[data-en]');if(!b||!cur||mode()==='train')return;var ky=b.dataset.t==='oe'?'pd2':(b.dataset.t==='num'?'pd3':'pd');S[ky]=S[ky]||{};S[ky][cur]=+b.dataset.en;save();render()});
 document.getElementById('clr').onclick=function(){
   if(this.dataset.arm==='1'){S.r[cur]=[];if(S.pd)delete S.pd[cur];if(S.pd2)delete S.pd2[cur];if(S.pd3)delete S.pd3[cur];save();render();this.textContent='এই গেমের সব মুছুন';this.dataset.arm='0'}
@@ -2292,14 +2326,15 @@ snIcon();
 function sigSnd(id,p,k,e){
   try{
     var gg=G[id],vw=fvw(id);
-    if(gg&&gg.dig&&vw!=='bs'&&e){
+    if(gg&&(gg.dig||gg.rl)&&vw!=='bs'&&e){
       var q=vw==='oe'?e.p2:e.p3,had2=!!(q&&(q.cls==='good'||q.cls==='med')),dl2=0;
       if(had2){
-        var ok2=vw==='oe'?q.side===((+e.l%2)?'A':'B'):String(e.l)!==String(q.ex);
-        if(ok2){SND.play('cheer');winFx()}else{SND.play('lose');toast('✗ সিগন্যাল ভুল','l')}
+        var ok2=gg.rl?(rlSide(vw,e.l)===null?null:q.side===rlSide(vw,e.l)):(vw==='oe'?q.side===((+e.l%2)?'A':'B'):String(e.l)!==String(q.ex));
+        if(ok2===null){SND.play('draw');toast('সমতা (ZERO)','t')}
+        else if(ok2){SND.play('cheer');winFx()}else{SND.play('lose');toast('✗ সিগন্যাল ভুল','l')}
         dl2=1100;
       }
-      var n2=vw==='oe'?sigOE(id):sig3For(id),pc=q?q.cls:'';
+      var n2=vw==='oe'?sigOE(id):sigP3(id),pc=q?q.cls:'';
       setTimeout(function(){
         if(n2.cls==='good'||n2.cls==='med')SND.play('notif');
         else if((n2.cls==='cool'||n2.cls==='stop')&&pc!==n2.cls)SND.play('warn');
@@ -3445,20 +3480,21 @@ function sec(title,a){
   return o+'\n';
 }
 function build(h){
-  var g=(window.G&&G[h.g])||{A:['A'],B:['B']},main=[],oe=[],n3=[];
+  var g=(window.G&&G[h.g])||{A:['A'],B:['B']},main=[],oe=[],n3=[],lh=[];
   (h.rs||[]).forEach(function(r){
     var p=r.pred;
     if(p&&p.side&&g[p.side])main.push([g[p.side][0],r.r==='N'?0:(r.r===p.side?1:-1)]);
-    if(r.p2&&r.p2.side&&r.l){var od=(+r.l)%2===1;oe.push([r.p2.side==='A'?'ODD':'EVEN',((r.p2.side==='A')===od)?1:-1])}
-    if(r.p3&&r.p3.ex&&r.l)n3.push(['বাদ '+r.p3.ex,String(r.l)!==String(r.p3.ex)?1:-1]);
+    if(r.p2&&r.p2.side&&r.l){var od=(+r.l)%2===1,z0=g.rl&&!(+r.l>0);oe.push([r.p2.side==='A'?'ODD':'EVEN',z0?0:(((r.p2.side==='A')===od)?1:-1)])}
+    if(g.rl){if(r.p3&&r.p3.side&&r.l){var s3=rlSide('num',r.l);lh.push([r.p3.side==='A'?'1-18':'19-36',s3===null?0:(r.p3.side===s3?1:-1)])}}
+    else if(r.p3&&r.p3.ex&&r.l)n3.push(['বাদ '+r.p3.ex,String(r.l)!==String(r.p3.ex)?1:-1]);
   });
-  return {gn:h.gn,tbl:h.tbl||'',en:h.en,pf:+h.pf||0,ls:+h.ls||0,net:+h.net||0,b0:h.b0,b1:h.b1,rounds:h.rounds,main:main,oe:oe,n3:n3};
+  return {gn:h.gn,tbl:h.tbl||'',en:h.en,pf:+h.pf||0,ls:+h.ls||0,net:+h.net||0,b0:h.b0,b1:h.b1,rounds:h.rounds,main:main,oe:oe,n3:n3,lh:lh};
 }
 function text(r,no){
   var d=new Date(r.en||Date.now()),when;try{when=d.toLocaleString('bn-BD',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){when=d.toLocaleString()}
   var o='📱 ডিভাইস নম্বর: '+no+'\n🎲 গেম: '+r.gn+'\n🪑 টেবিল নম্বর: '+(r.tbl||'—')+'\n🕒 '+when+'\n🃏 মোট রাউন্ড: '+r.rounds+'\n━━━━━━━━━━━━';
-  o+=sec('📡 সিগন্যাল হিস্ট্রি',r.main)+sec('🔢 ODD / EVEN সিগন্যাল',r.oe)+sec('🎯 ৩ সংখ্যা সিগন্যাল',r.n3);
-  if(!r.main.length&&!r.oe.length&&!r.n3.length)o+='\nএই টেবিলে কোনো সিগন্যাল আসেনি।\n';
+  o+=sec('📡 সিগন্যাল হিস্ট্রি',r.main)+sec('🔢 ODD / EVEN সিগন্যাল',r.oe)+sec('🎯 ৩ সংখ্যা সিগন্যাল',r.n3)+sec('🎯 1-18 / 19-36 সিগন্যাল',r.lh||[]);
+  if(!r.main.length&&!r.oe.length&&!r.n3.length&&!(r.lh&&r.lh.length))o+='\nএই টেবিলে কোনো সিগন্যাল আসেনি।\n';
   o+='━━━━━━━━━━━━\n💰 লাভ: '+rd(r.pf)+' কয়েন\n📉 লস: '+rd(r.ls)+' কয়েন\n📊 নিট: '+(r.net>=0?'+':'')+rd(r.net)+' কয়েন';
   if(r.b0!=null&&r.b1!=null)o+='\n🏦 ব্যালেন্স: '+rd(r.b0)+' → '+rd(r.b1);
   return o;
@@ -3631,6 +3667,7 @@ var c=colors[(idx-1)%colors.length];scene.style.setProperty('--ca',c[0]);scene.s
 new MutationObserver(refresh).observe(sig,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(refresh).observe(name,{childList:true,subtree:true,characterData:true});window.addEventListener('hashchange',refresh);refresh();
 })();</script>
 
+<style id="rl-hide">#game.rl #waitScene{display:none!important}</style>
 <style id="road-readability-update">
 /* Six-row history: retain the grid and show outlined results. */
 #board .cell.f{background:transparent!important;border-width:3px;color:#20202a!important;font-weight:800;box-sizing:content-box;}
