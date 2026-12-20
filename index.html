@@ -1592,8 +1592,8 @@ function lvPb(ended,k){return (ended+1)/(k+2)}
 function lvTrend(h){
   var n=h.length;if(n<10)return null;
   var s=[lvShare(h,10),lvShare(h,20),lvShare(h,30)],side=null;
-  if(s[0]>=0.6&&s[1]>=0.55&&s[2]>=0.52)side='A';
-  else if(s[0]<=0.4&&s[1]<=0.45&&s[2]<=0.48)side='B';
+  if(s[0]>=0.58&&s[1]>=0.52)side='A';
+  else if(s[0]<=0.42&&s[1]<=0.48)side='B';
   if(!side)return null;
   if(h[n-1]!==side&&h[n-2]!==side)return null; /* ঝোঁকের বিপরীতে টানা ২টা = ট্রেন্ড ভাঙছে */
   var x=side==='A'?(s[0]+s[1])/2:1-(s[0]+s[1])/2;
@@ -1605,10 +1605,10 @@ function lvBreak(h){
   var cur=R[R.length-1],L=cur.l,c=cur.s,e1=0,k1=0,e2=0,k2=0,i,q;
   for(i=0;i<R.length-1;i++){q=R[i];if(q.l>=L){k2++;if(q.l===L)e2++;if(q.s===c){k1++;if(q.l===L)e1++}}}
   var e,k,sc;
-  if(k1>=3){e=e1;k=k1;sc='নিজের পক্ষে'}else if(k2>=4){e=e2;k=k2;sc='দুই পক্ষ মিলিয়ে'}else return null;
+  if(k1>=2){e=e1;k=k1;sc='নিজের পক্ষে'}else if(k2>=3){e=e2;k=k2;sc='দুই পক্ষ মিলিয়ে'}else return null;
   var pb=lvPb(e,k),opp=c==='A'?'B':'A';
-  if(pb>=0.6)return {side:opp,p:Math.min(0.85,pb),name:'ভাঙার হিসাব',txt:'ভাঙার হিসাব: টানা '+L+' বারের ধারা '+sc+' '+k+' বার এসে '+e+' বার ভেঙেছে, এখন ভাঙার কথা'};
-  if(pb<=0.4)return {side:c,p:Math.min(0.85,1-pb),name:'ভাঙার হিসাব',txt:'ভাঙার হিসাব: টানা '+L+' বারের ধারা '+sc+' '+k+' বার এসে মাত্র '+e+' বার ভেঙেছে, এখন চলার কথা'};
+  if(pb>=0.58)return {side:opp,p:Math.min(0.85,pb),name:'ভাঙার হিসাব',txt:'ভাঙার হিসাব: টানা '+L+' বারের ধারা '+sc+' '+k+' বার এসে '+e+' বার ভেঙেছে, এখন ভাঙার কথা'};
+  if(pb<=0.42)return {side:c,p:Math.min(0.85,1-pb),name:'ভাঙার হিসাব',txt:'ভাঙার হিসাব: টানা '+L+' বারের ধারা '+sc+' '+k+' বার এসে মাত্র '+e+' বার ভেঙেছে, এখন চলার কথা'};
   return null;
 }
 /* ৩) ওঠানামা: শেষ ১২-১৬ হাতে কতবার পক্ষ বদলেছে */
@@ -1618,25 +1618,84 @@ function lvZig(h){
   for(i=n-m+1;i<n;i++)if(h[i]!==h[i-1])f++;
   for(i=n-5;i<n;i++)if(h[i]!==h[i-1])f6++;
   var fr=f/(m-1),r6=f6/5,last=h[n-1];
-  if(fr>=0.7&&r6>=0.6)return {side:last==='A'?'B':'A',p:0.5+(fr-0.5)*0.7,name:'ওঠানামা',txt:'ওঠানামা: শেষ '+m+' হাতে '+pct(fr)+'% বার পক্ষ বদলেছে (ঘন ঘন উল্টো), তাই উল্টো ধরা'};
-  if(fr<=0.3&&r6<=0.4)return {side:last,p:0.5+(0.5-fr)*0.7,name:'ওঠানামা',txt:'ওঠানামা: শেষ '+m+' হাতে মাত্র '+pct(fr)+'% বার পক্ষ বদলেছে (ধারা চলছে), তাই একই ধরা'};
+  if(fr>=0.65&&r6>=0.6)return {side:last==='A'?'B':'A',p:0.5+(fr-0.5)*0.7,name:'ওঠানামা',txt:'ওঠানামা: শেষ '+m+' হাতে '+pct(fr)+'% বার পক্ষ বদলেছে (ঘন ঘন উল্টো), তাই উল্টো ধরা'};
+  if(fr<=0.35&&r6<=0.4)return {side:last,p:0.5+(0.5-fr)*0.7,name:'ওঠানামা',txt:'ওঠানামা: শেষ '+m+' হাতে মাত্র '+pct(fr)+'% বার পক্ষ বদলেছে (ধারা চলছে), তাই একই ধরা'};
   return null;
 }
 /* ৪) ছন্দ: আগের দুই ধারার দৈর্ঘ্য (১, ২, ৩+) আর এখনকার ধারার দৈর্ঘ্য মিলিয়ে, এই টেবিলে আগে কী হয়েছিল */
 function lvRhythm(h){
-  var R=lvRuns(h);if(R.length<6)return null;
+  var R=lvRuns(h);if(R.length<5)return null;
   var cur=R[R.length-1],comp=R.slice(0,-1),cl=cur.l,b=function(x){return Math.min(x,3)};
   var c0=b(comp[comp.length-2].l),c1=b(comp[comp.length-1].l),k=0,e=0,j;
   for(j=2;j<comp.length;j++){
     if(b(comp[j-2].l)===c0&&b(comp[j-1].l)===c1&&comp[j].l>=cl){k++;if(comp[j].l===cl)e++}
   }
-  if(k<3)return null;
+  if(k<2)return null;
   var pb=lvPb(e,k),cs=cur.s,opp=cs==='A'?'B':'A',tag='ছন্দ ('+c0+'-'+c1+' এর পর '+cl+')';
-  if(pb>=0.6)return {side:opp,p:Math.min(0.85,pb),name:'ছন্দ',txt:tag+': এমন '+k+' বারের মধ্যে '+e+' বার এখানেই ধারা ভেঙেছে'};
-  if(pb<=0.4)return {side:cs,p:Math.min(0.85,1-pb),name:'ছন্দ',txt:tag+': এমন '+k+' বারের মধ্যে মাত্র '+e+' বার এখানে ভেঙেছে, ধারা চলার কথা'};
+  if(pb>=0.58)return {side:opp,p:Math.min(0.85,pb),name:'ছন্দ',txt:tag+': এমন '+k+' বারের মধ্যে '+e+' বার এখানেই ধারা ভেঙেছে'};
+  if(pb<=0.42)return {side:cs,p:Math.min(0.85,1-pb),name:'ছন্দ',txt:tag+': এমন '+k+' বারের মধ্যে মাত্র '+e+' বার এখানে ভেঙেছে, ধারা চলার কথা'};
   return null;
 }
-var LV_P=[['T',lvTrend,'ঝোঁক'],['B',lvBreak,'ভাঙার হিসাব'],['Z',lvZig,'ওঠানামা'],['R',lvRhythm,'ছন্দ']];
+/* ৫) গুড রোড লাইব্রেরি: ক্যাসিনোর Good Roads প্যাটার্ন + আপনার My Pattern 2/3/4।
+   প্রতিটি প্যাটার্ন ধারার দৈর্ঘ্যের তালিকা (বড় রাস্তার কলামের উচ্চতা)। প্যাটার্ন সবে পূর্ণ হলে, প্রশিক্ষণ স্মৃতি ও এই টেবিলের ইতিহাসে
+   দেখা হয় এরপর কতবার পক্ষ বদলেছে আর কতবার ধারা চলেছে। নতুন প্যাটার্ন যোগ করতে LV_TPL-এ একটা লাইন বাড়ালেই হয়। */
+var LV_MEM='',LV_RLC={k:'',rl:[],cnt:null};
+var LV_TPL=[
+ ['Streak',[4]],
+ ['Ping Pong',[1,1,1,1,1]],
+ ['One Two',[1,2,1,2,1]],
+ ['Sandwich',[2,3,2]],
+ ['Separated',[1,1,2,1,1,1,2]],
+ ['Switch (৪-১-৩-১)',[4,1,3,1]],
+ ['Switch (২-১-৪-১)',[2,1,4,1]],
+ ['My Pattern 4',[1,2,2,1]],
+ ['My Pattern 3',[1,2,2,1,1]],
+ ['My Pattern 2',[1,2,2,2]]
+];
+function lvStrRL(m){var rl=[],c=1,i;for(i=1;i<=m.length;i++){if(i<m.length&&m.charCodeAt(i)===m.charCodeAt(i-1))c++;else{rl.push(c);c=1}}return rl}
+function lvTplCount(RL,T){
+  var m=T.length,k=0,e=0,i,j,ok;
+  for(i=m-1;i<RL.length-1;i++){
+    if(RL[i]<T[m-1])continue;
+    ok=true;for(j=0;j<m-1;j++){if(RL[i-m+1+j]!==T[j]){ok=false;break}}
+    if(ok){k++;if(RL[i]===T[m-1])e++}
+  }
+  return [k,e];
+}
+function lvMemCnt(){
+  var m=LV_MEM,key=m.length+':'+m.slice(0,8)+m.slice(-8);
+  if(LV_RLC.k!==key||!LV_RLC.cnt){var rl=lvStrRL(m);LV_RLC={k:key,rl:rl,cnt:LV_TPL.map(function(q){return lvTplCount(rl,q[1])})}}
+  return LV_RLC.cnt;
+}
+function lvLib(h){
+  var R=lvRuns(h);if(R.length<2)return null;
+  var L=R.map(function(x){return x.l}),n=L.length,cur=L[n-1],g=lvMemCnt(),best=null;
+  LV_TPL.forEach(function(q,ti){
+    var T=q[1],m=T.length,j;
+    if(n<m||cur!==T[m-1])return;
+    for(j=0;j<m-1;j++)if(L[n-m+j]!==T[j])return;
+    var lc=lvTplCount(L,T),k=g[ti][0]+lc[0],e=g[ti][1]+lc[1];
+    if(k<6)return;
+    var pb=(e+1)/(k+2),z=Math.abs(pb-0.5)*Math.sqrt(k);
+    if((pb>=0.58||pb<=0.42)&&(!best||z>best.z))best={z:z,pb:pb,k:k,e:e,nm:q[0],sq:T.join('-')};
+  });
+  if(!best)return null;
+  var flip=best.pb>=0.5,c=h[h.length-1];
+  return {side:flip?(c==='A'?'B':'A'):c,p:Math.min(0.85,flip?best.pb:1-best.pb),name:'গুড রোড',
+    txt:'গুড রোড "'+best.nm+'" ('+best.sq+') পূর্ণ হয়েছে: ইতিহাসে এমন '+best.k+' বারের মধ্যে '+best.e+' বার এরপর পক্ষ বদলেছে, '+(flip?'তাই বদলানোর কথা':'তাই ধারা চলার কথা')};
+}
+function lvLibHtml(){
+  var tot=LV_TPL.map(function(){return [0,0]});
+  Object.keys(G).forEach(function(id){
+    var m=(S.man[id]||'')+(S.t[id]||'');if(m.length<30)return;
+    var rl=lvStrRL(m);
+    LV_TPL.forEach(function(q,ti){var r=lvTplCount(rl,q[1]);tot[ti][0]+=r[0];tot[ti][1]+=r[1]})
+  });
+  var o='<h2 style="margin-top:12px">গুড রোড প্যাটার্ন (আপনার প্রশিক্ষণ ডেটা অনুযায়ী)</h2><table class="ht"><tr><th>প্যাটার্ন</th><th>ধারা</th><th>বার</th><th style="text-align:right">এরপর পক্ষ বদলেছে</th></tr>';
+  LV_TPL.forEach(function(q,ti){var k=tot[ti][0],e=tot[ti][1];o+='<tr><td>'+q[0]+'</td><td>'+q[1].join('-')+'</td><td>'+k+'</td><td>'+(k?pct(e/k)+'%':'—')+'</td></tr>'});
+  return o+'</table><div class="muted" style="margin-top:6px">৫০%-এর কাছাকাছি মানে প্যাটার্নটা এই ডেটায় কিছু বলছে না। যতবেশি টেবিল SAVE করবেন, এই সংখ্যা তত নির্ভরযোগ্য হবে। ৬+ বারের কম হলে সিগন্যালে গণ্য হয় না।</div>';
+}
+var LV_P=[['T',lvTrend,'ঝোঁক'],['B',lvBreak,'ভাঙার হিসাব'],['Z',lvZig,'ওঠানামা'],['R',lvRhythm,'ছন্দ'],['P',lvLib,'গুড রোড']];
 function liveSig(seq){
   var h=seq.slice(-60),n=h.length,s0=Math.max(10,n-40),votes=[],fired=0,i;
   LV_P.forEach(function(q){
@@ -1649,7 +1708,7 @@ function liveSig(seq){
     }
     var acc=(wh+2)/(wt+4);
     if(tail.length>=2&&!tail[tail.length-1]&&!tail[tail.length-2])acc*=0.85; /* সম্প্রতি টানা ২ ভুল = ওজন কমে */
-    if(acc<0.52||tot<4)return;
+    if(acc<0.5||tot<3)return;
     var pa=Math.min(0.9,0.5*r.p+0.5*acc);
     votes.push({id:q[0],nm:q[2],side:r.side,v:Math.log(pa/(1-pa)),acc:acc,hit:hit,tot:tot,txt:r.txt});
   });
@@ -1657,14 +1716,16 @@ function liveSig(seq){
   var SA=0,SB=0,NA=[],NB=[];
   votes.forEach(function(v){if(v.side==='A'){SA+=v.v;NA.push(v)}else{SB+=v.v;NB.push(v)}});
   var side=SA>=SB?'A':'B',W=side==='A'?NA:NB,net=Math.abs(SA-SB);
-  if(W.length<2)return {why:'কিছু লক্ষণ আছে, কিন্তু অন্তত ২টি বিশ্লেষক একমত নয় বা এই টেবিলে সেগুলোর সাম্প্রতিক রেকর্ড দুর্বল, তাই অপেক্ষা।'};
-  if(net<0.45)return {why:'বিশ্লেষকদের মত দুই দিকে ভাগ হয়ে আছে (পার্থক্য খুব কম), তাই অপেক্ষা।'};
-  var ps=Math.min(0.88,1/(1+Math.exp(-net*0.6))),k=0,hit=0;
+  var solo=(W.length===1&&W[0].acc>=0.6&&W[0].tot>=5&&(!(side==='A'?NB:NA).length));
+  if(W.length<2&&!solo)return {why:'কিছু লক্ষণ আছে, কিন্তু এই টেবিলে সেগুলোর সাম্প্রতিক রেকর্ড যথেষ্ট ভালো নয়, তাই অপেক্ষা।'};
+  if(net<0.3)return {why:'বিশ্লেষকদের মত দুই দিকে ভাগ হয়ে আছে (পার্থক্য খুব কম), তাই অপেক্ষা।'};
+  var txt0='',ps=Math.min(0.88,1/(1+Math.exp(-net*0.6))),k=0,hit=0;
   W.forEach(function(v){k+=v.tot;hit+=v.hit});
   var cls=(W.length>=3&&ps>=0.7)||(W.length>=2&&ps>=0.72)?'good':'med';
+  if(solo)txt0=' · একক বিশ্লেষক (সীমিত আত্মবিশ্বাস)';
   return {side:side,ps:ps,cls:cls,k:k,hit:hit,w:n,rk:'live'+W.map(function(v){return v.id}).sort().join(''),
     rule:'লাইভ ট্রেন্ড: '+W.map(function(v){return v.nm}).join(' + '),
-    txt:W.map(function(v){return v.txt+' (এই টেবিলে সাম্প্রতিক রেকর্ড '+v.hit+'/'+v.tot+')'}).join(' · ')};
+    txt:W.map(function(v){return v.txt+' (এই টেবিলে সাম্প্রতিক রেকর্ড '+v.hit+'/'+v.tot+')'}).join(' · ')+txt0};
 }
 function signal(rs,W,mem,X){X=X||{skip:4,wp:3,lim:0,warn:120,rounds:rs.length,rec:false};
   var seq=[];
@@ -1977,7 +2038,8 @@ function fanSig(id,p,el){
       (vw==='bs'&&p.N<100?'<div class="muted">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'')+lastFan(id,vw);
   }else why='<b>'+ttl+':</b> '+whyNo(q)+lastFan(id,vw);
   el.className='fsig';
-  el.innerHTML='<div class="fgrid'+((g.dig||g.rl)?'':' one')+'">'+c1+((g.dig||g.rl)?c2+c3:'')+'</div>'+(g.rl?'':'<div class="frs"><h2>সিগন্যালের কারণ</h2><div class="frt">'+why+'</div></div>');
+  var sgnote=(isS(p)||isS(p2)||isS(p3))?'<div class="sgn">সিগন্যাল দেখেই ১০০% সিউর হবেন না আগে দেখুন এই সিগন্যাল আপনার উপযুক্ত কি না ,</div>':'';
+  el.innerHTML='<div class="fgrid'+((g.dig||g.rl)?'':' one')+'">'+c1+((g.dig||g.rl)?c2+c3:'')+'</div>'+(g.rl?'':'<div class="frs"><h2>সিগন্যালের কারণ</h2><div class="frt">'+why+'</div></div>')+sgnote;
 }
 /* ---- সিগন্যাল নদী: প্রতিটা সিগন্যাল ✓/✗ + শতাংশ ---- */
 function riverItems(rs,vw,rl){
@@ -2759,13 +2821,13 @@ function route(){
 var LASTDUP=false,AGGC=null;
 function hs_(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function fpOf(id,rs){var s='';rs.forEach(function(r){s+=r.r});return id+':'+((rs[0]&&rs[0].ts)||0)+':'+rs.length+':'+hs_(s)}
-function cf2(){var o=S.cfg;return {skip:(o.skip==null?4:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0,ask:+o.ask===1,mc:(+o.mc>=50&&+o.mc<=90)?Math.floor(+o.mc):50,sg:(o.sg==null?0:Math.max(0,Math.min(9,Math.floor(+o.sg)||0)))}}
+function cf2(){var o=S.cfg;return {skip:(o.skip==null?2:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0,ask:+o.ask===1,mc:(+o.mc>=50&&+o.mc<=90)?Math.floor(+o.mc):55,sg:(o.sg==null?3:Math.max(0,Math.min(9,Math.floor(+o.sg)||0)))}}
 function sigX(id){
   var o=cf2(),X={skip:o.skip,wp:o.wp,lim:o.lim,warn:o.warn,rounds:R(id).length,rec:false};
   if(X.lim>0&&X.rounds>=X.warn){try{X.rec=replay(id).lossAcc>0}catch(e){}}
   return X;
 }
-function sigFor(id){return signal(R(id),cfg().win,memStr(id),sigX(id))}
+function sigFor(id){LV_MEM=(S.man[id]||'')+(S.t[id]||'');try{return signal(R(id),cfg().win,memStr(id),sigX(id))}finally{LV_MEM=''}}
 
 /* ---- স্থায়ী পরিসংখ্যান (সেভ করা সেশন + চলমান হাত থেকে) ---- */
 function allSig(){
@@ -2870,7 +2932,7 @@ function sigSetUI(){
   h+='<div class="swr" style="display:block;cursor:default"><b>ন্যূনতম কনফিডেন্স (সিগন্যাল শুরুর সীমা)</b><small>কনফিডেন্স এই শতাংশ বা তার বেশি হলেই সিগন্যাল দেওয়া হবে। ডিফল্ট ৫৫%। কম রাখলে সিগন্যাল বেশি আসবে, বেশি রাখলে কম আসবে।</small><div class="tools" style="margin-top:8px">'+
     [50,55,60,65,70].map(function(v){return '<button data-mc="'+v+'" class="'+(o.mc===v?'on':'')+'">'+v+'%</button>'}).join('')+
     '<label>নিজের সংখ্যা <input type="number" id="mcc" min="50" max="90" value="'+o.mc+'"></label></div></div>';
-  h+='<div class="swr" style="display:block;cursor:default"><b>টানা লসের পর কঠোরতা</b><small>পরপর এতবার সিগন্যাল ভুল হলে নতুন সিগন্যালের জন্য কনফিডেন্সের শর্ত ধাপে ধাপে বাড়বে। “বন্ধ” থাকলে কঠোরতা বাড়বে না, শুধু ন্যূনতম কনফিডেন্স মানলেই সিগন্যাল আসবে। ডিফল্ট: বন্ধ।</small><div class="tools" style="margin-top:8px">'+
+  h+='<div class="swr" style="display:block;cursor:default"><b>টানা লসের পর কঠোরতা</b><small>পরপর এতবার সিগন্যাল ভুল হলে নতুন সিগন্যালের জন্য কনফিডেন্সের শর্ত ধাপে ধাপে বাড়বে। “বন্ধ” থাকলে কঠোরতা বাড়বে না, শুধু ন্যূনতম কনফিডেন্স মানলেই সিগন্যাল আসবে। ডিফল্ট: ৩ লসের পর।</small><div class="tools" style="margin-top:8px">'+
     [[0,'বন্ধ'],[2,'২ লসের পর'],[3,'৩ লসের পর'],[4,'৪ লসের পর'],[5,'৫ লসের পর']].map(function(v){return '<button data-sg="'+v[0]+'" class="'+(o.sg===v[0]?'on':'')+'">'+v[1]+'</button>'}).join('')+
     '<label>নিজের সংখ্যা <input type="number" id="sgc" min="0" max="9" value="'+o.sg+'"></label></div></div>';
   h+='<label class="swr"><span><b>জয়ের Animation (Confetti)</b><small>সঠিক সিগন্যালে আতশবাজি ও Confetti</small></span><input type="checkbox" id="animck"'+(o.anim?' checked':'')+'></label>';
@@ -2901,7 +2963,7 @@ $('sigset').addEventListener('change',function(e){
 /* ---- Settings: স্থায়ী সিগন্যাল পরিসংখ্যান ---- */
 function rkName(k){
   if(k.indexOf('mem')===0)return 'স্মৃতি: শেষ '+k.slice(3)+' ফল';
-  if(k.indexOf('live')===0){var nm={T:'ঝোঁক',B:'ভাঙার হিসাব',Z:'ওঠানামা',R:'ছন্দ'};return 'লাইভ: '+k.slice(4).split('').map(function(c){return nm[c]||c}).join('+')}
+  if(k.indexOf('live')===0){var nm={T:'ঝোঁক',B:'ভাঙার হিসাব',Z:'ওঠানামা',R:'ছন্দ',P:'গুড রোড'};return 'লাইভ: '+k.slice(4).split('').map(function(c){return nm[c]||c}).join('+')}
   if(k==='run1')return 'একই সংখ্যার ধারা';
   if(k.indexOf('cyc')===0)return 'চক্র প্যাটার্ন ('+k.slice(3)+')';
   if(k.indexOf('str')===0)return 'টানা '+k.slice(3)+' বার';
@@ -2911,7 +2973,7 @@ function sigStatUI(){
   var A=perfAgg(),dec=A.w+A.l,h='',tl=0,gn=0;
   Object.keys(G).forEach(function(k){var l=(S.t[k]||'').length+(S.man[k]||'').length;if(l){tl+=l;gn++}});
   h+='<div class="muted" style="margin-bottom:8px">বাস্তব + ম্যানুয়াল প্রশিক্ষণ ডেটা (সিন্থেটিক আলাদা, এখানে গণনায় নেই): মোট '+tl+' হাত ('+gn+'টা গেমে, প্রতি গেমে সর্বোচ্চ ৪,০০,০০০; পুরোনো হাত আগে বাদ যায়)</div>';
-  if(!A.n){$('sigstat').innerHTML=h+'<div class="muted">এখনো কোনো সিগন্যালের ফলাফল সংরক্ষিত নেই।</div>';return}
+  if(!A.n){$('sigstat').innerHTML=h+'<div class="muted">এখনো কোনো সিগন্যালের ফলাফল সংরক্ষিত নেই।</div>'+lvLibHtml();return}
   h+='<div class="grid">'+st_('মোট সিগন্যাল',A.n)+st_('সঠিক',A.w+' ('+(dec?pct(A.w/dec):0)+'%)','var(--good)')+st_('ভুল',A.l+' ('+(dec?pct(A.l/dec):0)+'%)','#ff6b6b')+st_('টাই',A.t)+st_('এন্ট্রি নেওয়া',A.ey)+st_('এন্ট্রি নেওয়া হয়নি',A.sk)+'</div>';
   h+='<div class="muted" style="margin:8px 0">ঘোষিত গড় কনফিডেন্স '+(A.cn?pct(A.cs/A.cn)+'%':'—')+' · প্রকৃত সঠিক হার '+(dec?pct(A.w/dec)+'%':'—')+'</div>';
   function row(nm,x){var d=x.w+x.l;return '<tr><td>'+nm+'</td><td>'+(x.w+x.l+x.t)+'</td><td>'+x.w+'</td><td>'+x.l+'</td><td>'+x.t+'</td><td class="'+(d&&x.w/d>=.5?'up2':'dn')+'">'+(d?pct(x.w/d)+'%':'—')+'</td></tr>'}
@@ -2924,7 +2986,7 @@ function sigStatUI(){
   ks.forEach(function(k){var q=A.rk[k];rt+=row(rkName(k),{w:q.h,l:q.n-q.h,t:q.t})});
   h+='<h2 style="margin-top:12px">প্যাটার্ন অনুযায়ী</h2><table class="ht">'+hd+rt+'</table>';
   h+='<div class="muted" style="margin-top:8px">কোনো নিয়মের কমপক্ষে ২০টি বাস্তব ফল জমলে সিস্টেম সেই ফল দিয়ে কনফিডেন্স সংশোধন করে। ফল খারাপ হলে (৩০+ নমুনায় ৫০%-এর নিচে) ওই নিয়মে আর সিগন্যাল দেয় না।</div>';
-  $('sigstat').innerHTML=h;
+  $('sigstat').innerHTML=h+lvLibHtml();
 }
 
 if(S.synSeed===undefined){S.synSeed=newSeed();save()}
@@ -3101,7 +3163,7 @@ function live_(){return !$('app').classList.contains('hide')}
 ['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){if(live_())touch()},true)});
 setInterval(function(){if(live_()&&!idleOk())outNow()},60000);
 document.addEventListener('visibilitychange',function(){if(live_()&&!idleOk())outNow();else if(live_()){tick();syncLic()}});
-function open_(){$('login').className='hide';$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
+function open_(){S.cfg.mc=55;S.cfg.skip=2;S.cfg.sg=3;save();$('login').className='hide';$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
 $('logout').onclick=outNow;
 if(A&&!A.on){A=null;try{localStorage.removeItem(AK)}catch(e){}}
 if(A&&A.sec){delete A.sec;sA()}
@@ -3769,6 +3831,7 @@ new MutationObserver(refresh).observe(sig,{childList:true,subtree:true,attribute
 #verBan .vx{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid #ffc928;background:#0a0620;color:#ffc928;font-size:16px;line-height:1;cursor:pointer;padding:0}
 .mm #verBan{padding:9px 32px 8px 10px;margin-bottom:7px}.mm #verBan .vt{font-size:13px}.mm #verBan .vb{font-size:11.5px}
 @keyframes verIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#sig .sgn{font-size:9px;line-height:1.4;color:#b9a9ef;text-align:center;margin-top:6px;opacity:.85}
 </style>
 <script>(function(){
 var g=document.getElementById('game');if(!g)return;
