@@ -1119,6 +1119,57 @@ td{border-bottom:1px solid #3b2a78!important}
 @keyframes awShk{0%,60%,100%{transform:translate(0,0)}65%{transform:translate(-1.5px,1px)}72%{transform:translate(1.5px,-1px)}80%{transform:translate(-1px,-1px)}90%{transform:translate(1px,1px)}}
 .mm .brand .bw{font-size:21px}
 @media (prefers-reduced-motion:reduce){.bw::before{animation:none}.bw .l{animation:none!important}}
+/* ===== Pro Subscription ===== */
+.proBtn{position:absolute;top:8px;right:8px;z-index:9;display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:5px 11px 5px 8px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:.2px;color:#2a1c00;background:linear-gradient(#ffe27a,#f2a81d 60%,#c27a08);box-shadow:0 0 0 1.5px #fff3b0 inset,0 2px 8px rgba(0,0,0,.5),0 0 14px rgba(255,200,60,.65);cursor:pointer;overflow:hidden;animation:prGlow 2.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.proBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:prShine 3.2s ease-in-out infinite}
+.proBtn:active{transform:scale(.96)}
+.proBtn .pcr{font-size:14px;line-height:1}
+@keyframes prGlow{0%,100%{box-shadow:0 0 0 1.5px #fff3b0 inset,0 2px 8px rgba(0,0,0,.5),0 0 8px rgba(255,200,60,.4)}50%{box-shadow:0 0 0 1.5px #fff3b0 inset,0 2px 8px rgba(0,0,0,.5),0 0 18px rgba(255,200,60,.95)}}
+@keyframes prShine{0%,55%{left:-60%}100%{left:130%}}
+.pr{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-end;justify-content:center}
+.pr.on{display:flex}
+.pr-bg{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pr-sh{position:relative;width:100%;max-width:520px;max-height:94vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));color:#fff4d6;background:radial-gradient(circle at 50% -10%,rgba(255,200,60,.25),transparent 55%),linear-gradient(#1a1204,#0a0704);border:1.5px solid #d9a21b;border-bottom:0;box-shadow:0 -10px 40px rgba(255,190,50,.25);animation:prUp .32s cubic-bezier(.2,.9,.3,1) both;text-align:center}
+@keyframes prUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.pr-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid #5b4515;background:#0a0805;color:#fff4d6;font-size:16px;cursor:pointer}
+.pr-crown{font-size:38px;line-height:1;filter:drop-shadow(0 0 12px rgba(255,200,60,.8));animation:prFl 2.4s ease-in-out infinite}
+@keyframes prFl{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+.pr h2{margin:4px 0 2px;font-size:22px;font-weight:900;letter-spacing:1.5px;background:linear-gradient(#fff6c8,#ffd23c 55%,#b8740a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;display:block}
+.pr-sub{margin:0 0 12px;font-size:15px;font-weight:700;color:#ffe9a8}
+.pr-price{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,#3a2705,#241702);border:1.5px solid #f5c542;text-align:left}
+.pr-price small{display:block;font-size:12px;color:#b5a578}
+.pr-price b{font-size:26px;font-weight:900;color:#ffd23c;line-height:1.1}
+.pr-price span{padding:4px 12px;border-radius:999px;background:#f5c542;color:#2a1c00;font-weight:900;font-size:13px}
+.pr-steps{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:5px;text-align:left;font-size:13px;color:#e8dcb8}
+.pr-steps li{display:flex;gap:8px;align-items:flex-start}
+.pr-steps i{flex:0 0 20px;height:20px;border-radius:50%;background:#f5c542;color:#2a1c00;font-style:normal;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pr-pay{margin:0 0 10px;padding:11px 12px;border-radius:14px;background:#0f0c07;border:1.5px solid #e2136e;box-shadow:0 0 14px rgba(226,19,110,.25);text-align:left}
+.pr-bk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#fff}
+.pr-logo{padding:2px 9px;border-radius:7px;background:#e2136e;color:#fff;font-weight:900;font-size:13px;font-style:italic}
+.pr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.pr-row b{font-size:25px;font-weight:900;letter-spacing:2px;color:#fff;font-variant-numeric:tabular-nums;font-family:Arial,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.pr-row b.show{color:#7af0a8;user-select:text;-webkit-user-select:text}
+.pr-cp{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:11px;padding:10px 14px;font:inherit;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(#f0348c,#b00d5a);cursor:pointer;box-shadow:0 2px 8px rgba(226,19,110,.5)}
+.pr-cp.ok{background:linear-gradient(#2fd47a,#0f8a46)}
+.pr-cp:active{transform:scale(.96)}
+.pr-pay small{display:block;margin-top:6px;font-size:11.5px;color:#b5a578}
+.pr label{display:block;margin:0 0 9px;text-align:left;font-size:12.5px;font-weight:800;color:#ffe9a8}
+.pr label em{font-style:normal;font-weight:600;color:#b5a578}
+.pr input{display:block;width:100%;margin-top:4px;padding:12px;border-radius:12px;border:1.5px solid #5b4515;background:#0a0805;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:1px;outline:0}
+.pr input:focus{border-color:#f5c542;box-shadow:0 0 0 3px rgba(245,197,66,.25)}
+.pr input.bad{border-color:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.25)}
+.pr-st{display:none;margin:0 0 9px;padding:9px 11px;border-radius:12px;font-size:12.5px;text-align:left;line-height:1.5}
+.pr-st.on{display:block}
+.pr-st.ok{background:rgba(47,212,122,.12);border:1px solid #2fd47a;color:#bdf5d3}
+.pr-st.er{background:rgba(255,107,107,.12);border:1px solid #ff6b6b;color:#ffc9c9}
+.pr-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pr-act button{border:0;border-radius:13px;padding:13px 8px;font:inherit;font-size:14.5px;font-weight:900;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-act button:active{transform:scale(.97)}
+.pr-act #prWa{background:linear-gradient(#25d366,#0e8a3f)}
+.pr-act #prSms{background:linear-gradient(#3b82f6,#1d4ed8)}
+.pr-note{margin:11px 2px 0;font-size:11.5px;line-height:1.55;color:#b5a578}
+body.pr-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.proBtn,.proBtn::after,.pr-crown,.pr-sh{animation:none!important}}
 </style>
 </head>
 <body class="mm">
@@ -1568,12 +1619,13 @@ function add(id,k,lab){
     e.p2=(q2.cls==='good'||q2.cls==='med')?{cls:q2.cls,side:q2.side,ps:q2.ps,rk:q2.rk||'',k:q2.k||0}:{cls:q2.cls};
     e.p3=(q3.cls==='good'||q3.cls==='med')?{cls:q3.cls,ex:q3.ex,ps:q3.ps,k:q3.k||0}:{cls:q3.cls};
     S.pd2=S.pd2||{};S.pd3=S.pd3||{};
-    if(e.p2.side){e.p2.en=S.pd2[id]===1?1:0;e.p2.dec=(S.pd2[id]===0||S.pd2[id]===1)?1:0}
-    if(e.p3.ex){e.p3.en=S.pd3[id]===1?1:0;e.p3.dec=(S.pd3[id]===0||S.pd3[id]===1)?1:0}
+    var AK_=cf2().ask;
+    if(e.p2.side){e.p2.en=(!AK_||S.pd2[id]===1)?1:0;e.p2.dec=(!AK_||S.pd2[id]===0||S.pd2[id]===1)?1:0}
+    if(e.p3.ex){e.p3.en=(!AK_||S.pd3[id]===1)?1:0;e.p3.dec=(!AK_||S.pd3[id]===0||S.pd3[id]===1)?1:0}
     delete S.pd2[id];delete S.pd3[id];
   }
   if(has){
-    var Rr=replay(id),dec=S.pd&&S.pd[id];
+    var Rr=replay(id),dec=cf2().ask?(S.pd&&S.pd[id]):1;
     var en=(dec===1&&!(Rr.bust||Rr.halt))?1:0;
     e.en=en;e.dec=(dec===0||dec===1)?1:0;
     if(en)e.stk=Math.round(Rr.st*100)/100;
@@ -1662,6 +1714,7 @@ function bank(id,p,el){
   if(p.cls==='good'||p.cls==='med'){
     var pd=S.pd&&S.pd[id],blk=Rr.bust||Rr.halt,eh='<div class="stk">বর্তমান স্টেক: <b>'+(blk?'—':fmt(Rr.st))+'</b> কয়েন'+(!blk&&Rr.lossAcc>0?'<div class="muted">মোট ক্ষতি '+fmt(Rr.lossAcc)+' + বেস স্টেক '+fmt(Rr.c.base)+'</div>':'')+(!blk&&Rr.capped?'<div class="muted">সর্বোচ্চ স্টেক সীমা ('+fmt(c.maxst)+') প্রযোজ্য</div>':'')+'</div>';
     if(blk)eh+='<div class="warn">'+(Rr.halt?'Stop-Loss সীমা ছুঁয়েছে।':'ব্যালেন্স শেষ।')+' এই সিগন্যালে এন্ট্রি নেওয়া যাবে না; সিগন্যাল শুধু রেকর্ডে থাকবে।</div>';
+    else if(!cf2().ask)eh+='<div class="muted" style="margin-top:8px;text-align:center">এই সিগন্যালে স্বয়ংক্রিয়ভাবে এন্ট্রি ধরা হচ্ছে। হ্যাঁ/না বাটন Settings থেকে চালু করা যায়।</div>';
     else eh+='<div class="ent"><div style="font-weight:700;margin:12px 0 8px;text-align:center">এই সিগন্যালে কয়েন ধরবেন?</div><div class="eb"><button data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-en="0" class="'+(pd===0?'on':'')+'">না</button></div><div class="muted" style="margin-top:6px">Entry Status: <b>'+(pd===1?'হ্যাঁ, এন্ট্রি নেওয়া হবে':pd===0?'না, শুধু সিগন্যাল গণনা হবে':'Pending (বেছে নিন)')+'</b></div></div>';
     el.insertAdjacentHTML('beforeend',eh+lastSig(id));
   }
@@ -1775,7 +1828,7 @@ function whyNo(p){
   if(p.cls==='stop')return '<b style="color:#ff6b6b">⚠ এই টেবিলে আর নয়, অপেক্ষা করুন অথবা নতুন টেবিলে যান।</b> টেবিলের কার্ড শেষ পর্যায়ে ('+p.rounds+' রাউন্ড হয়েছে, সীমা '+p.lim+')।';
   return p.why||'এখন কোনো সিগন্যাল নেই।';
 }
-function enBtns(t,pd){return '<div class="fen"><span>ধরবেন?</span><button data-t="'+t+'" data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-t="'+t+'" data-en="0" class="'+(pd===0?'on':'')+'">না</button></div>'}
+function enBtns(t,pd){if(!cf2().ask)return '';return '<div class="fen"><span>ধরবেন?</span><button data-t="'+t+'" data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-t="'+t+'" data-en="0" class="'+(pd===0?'on':'')+'">না</button></div>'}
 function fanSig(id,p,el){
   var pd2=S.pd2&&S.pd2[id],pd3=S.pd3&&S.pd3[id];
   var g=G[id],Rr=replay(id),pd=S.pd&&S.pd[id],blk=Rr.bust||Rr.halt,nm=g.A[0]+' / '+g.B[0],vw=fvw(id);
@@ -1793,7 +1846,7 @@ function fanSig(id,p,el){
     var sA=g.dig?'':' style="background:'+g.A[1]+'"',sB=g.dig?'':' style="background:'+(g.B[1]==='#15151c'?'#2a2a35':g.B[1])+'"';
     b1='<div class="fbb"><div class="fb big'+(big?' rec':' dim')+'"'+sA+'>'+g.A[0]+'</div><div class="fb sm'+(big?' dim':' rec')+'"'+sB+'>'+g.B[0]+'</div></div>'+
       '<div class="fbar"><i style="width:'+fill+'%"></i></div><div class="fstk">স্টেক '+(blk?'—':fmt(Rr.st))+'</div>'+
-      (blk?'<div class="fen"><span>'+(Rr.halt?'Stop-Loss ছুঁয়েছে':'ব্যালেন্স শেষ')+'</span></div>':'<div class="fen"><span>ধরবেন?</span><button data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-en="0" class="'+(pd===0?'on':'')+'">না</button></div>');
+      (blk?'<div class="fen"><span>'+(Rr.halt?'Stop-Loss ছুঁয়েছে':'ব্যালেন্স শেষ')+'</span></div>':(cf2().ask?'<div class="fen"><span>ধরবেন?</span><button data-en="1" class="'+(pd===1?'on':'')+'">হ্যাঁ</button><button data-en="0" class="'+(pd===0?'on':'')+'">না</button></div>':''));
   }
   if(isS(p2)){
     var od=p2.side==='A';
@@ -2575,7 +2628,7 @@ function route(){
 var LASTDUP=false,AGGC=null;
 function hs_(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function fpOf(id,rs){var s='';rs.forEach(function(r){s+=r.r});return id+':'+((rs[0]&&rs[0].ts)||0)+':'+rs.length+':'+hs_(s)}
-function cf2(){var o=S.cfg;return {skip:(o.skip==null?4:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0}}
+function cf2(){var o=S.cfg;return {skip:(o.skip==null?4:Math.max(0,Math.floor(+o.skip)||0)),wp:(o.wp==null?3:Math.max(0,Math.floor(+o.wp)||0)),lim:(+o.lim===160||+o.lim===170)?+o.lim:0,warn:(+o.warn>0?Math.floor(+o.warn):120),anim:o.anim!==0,ask:+o.ask===1}}
 function sigX(id){
   var o=cf2(),X={skip:o.skip,wp:o.wp,lim:o.lim,warn:o.warn,rounds:R(id).length,rec:false};
   if(X.lim>0&&X.rounds>=X.warn){try{X.rec=replay(id).lossAcc>0}catch(e){}}
@@ -2683,6 +2736,7 @@ function sigSetUI(){
   h+='<div class="swr" style="display:block;cursor:default"><b>সর্বোচ্চ কত হাত পর্যন্ত বিশ্লেষণ</b><small>AI আগে শেষ ১০টি হাত দেখে; দরকার হলে ১৫, ২০, ৩০, ৫০… ধাপে বাড়ায়। এখানে সর্বোচ্চ সীমা দিন (০ = সীমা নেই)।</small><div class="tools" style="margin-top:8px"><label>সর্বোচ্চ হাত <input type="number" id="mxh" min="0" max="500" value="'+cfg().win+'"></label></div></div>';
   h+='<div class="swr" style="display:block;cursor:default"><b>Stake Management</b><small>সর্বোচ্চ স্টেক সীমা ও Stop-Loss (০ = বন্ধ)। Stop-Loss ছুঁলে ওই টেবিলে আর এন্ট্রি নেওয়া যাবে না।</small><div class="tools" style="margin-top:8px"><label>সর্বোচ্চ স্টেক <input type="number" id="mxs" min="0" value="'+cfg().maxst+'"></label><label>Stop-Loss <input type="number" id="stp" min="0" value="'+cfg().stop+'"></label></div></div>';
   h+='<label class="swr"><span><b>জয়ের Animation (Confetti)</b><small>সঠিক সিগন্যালে আতশবাজি ও Confetti</small></span><input type="checkbox" id="animck"'+(o.anim?' checked':'')+'></label>';
+  h+='<label class="swr"><span><b>এন্ট্রি জিজ্ঞাসা (হ্যাঁ / না বাটন)</b><small>বন্ধ থাকলে কোথাও “ধরবেন? হ্যাঁ/না” আসবে না, প্রতিটি সিগন্যাল নিজে থেকেই ধরা হিসেবে গণ্য হবে। চালু করলে সব সিগন্যালে হ্যাঁ/না বাটন দেখাবে।</small></span><input type="checkbox" id="askck"'+(o.ask?' checked':'')+'></label>';
   $('sigset').innerHTML=h;
 }
 function numSet(k,v,min,max){v=Math.floor(+v);if(isNaN(v))return;S.cfg[k]=Math.max(min,Math.min(max,v));save();sigSetUI()}
@@ -2700,6 +2754,7 @@ $('sigset').addEventListener('change',function(e){
   else if(t.id==='mxs')numSet('maxst',t.value,0,100000000);
   else if(t.id==='stp')numSet('stop',t.value,0,100000000);
   else if(t.id==='animck'){S.cfg.anim=t.checked?1:0;save();SND.play('tog')}
+  else if(t.id==='askck'){S.cfg.ask=t.checked?1:0;save();SND.play('tog');try{render()}catch(x){}}
 });
 /* ---- Settings: স্থায়ী সিগন্যাল পরিসংখ্যান ---- */
 function rkName(k){
@@ -2806,16 +2861,17 @@ function activate(code){
 }
 function applyLock(){
   if(okBusy)return;
-  var st=lstate(),L=live_()&&st==='locked',ap=$('app');
+  var st=lstate(),L=false,ap=$('app');document.body.classList.toggle('pro-locked',live_()&&st==='locked');
   $('lock').className=L?'':'hide';
   $('trial').className=(st==='trial')?'trial':'trial hide';
   if(L){ap.setAttribute('inert','');ap.setAttribute('aria-hidden','true');if(location.hash)location.hash=''}
   else{ap.removeAttribute('inert');ap.removeAttribute('aria-hidden')}
 }
+window.proLocked=function(){return live_()&&lstate()==='locked'};
 function tick(){
   if(!live_())return;
   var st=lstate();
-  if(st!==lastSt){lastSt=st;applyLock()}
+  if(st!==lastSt){lastSt=st;applyLock();try{window.__prRender&&window.__prRender()}catch(e){}}
   if(st==='trial'){
     var left=Math.min(TRIAL,Math.max(0,LIC.t0+TRIAL-tnow())),s=Math.max(0,Math.ceil(left/1000)-1);
     $('tH').textContent=p2(Math.floor(s/3600));$('tM').textContent=p2(Math.floor(s%3600/60));$('tS').textContent=p2(s%60);
@@ -3124,17 +3180,19 @@ function tm(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return esc(t);try{r
 function cc(v){return v>=58?'':(v>=46?' med':' low')}
 function lab(v){return v>=58?'শক্তিশালী ধারণা':(v>=46?'মাঝারি ধারণা':'কম নিশ্চিত')}
 function bar(p,cols,txt){var o='<div class="pb">';p.forEach(function(v,i){o+='<div style="width:'+Math.max(v,0)+'%;background:'+cols[i]+'">'+(v>=9?v+'%':'')+'</div>'});o+='</div><div class="pl">';txt.forEach(function(t){o+='<span>'+esc(t)+'</span>'});return o+'</div>'}
+function LK(){return !!(window.proLocked&&window.proLocked())}
+function N(s){return LK()?'<span class="tlock">🔒 ••••••</span>':esc(s)}
 function fbCard(m){
-  var o='<div class="pm fb"><div class="pt"><span>⚽ '+esc(m.comp)+'</span><span>'+tm(m.time)+'</span></div><div class="pn">'+esc(m.home)+'<i>বনাম</i>'+esc(m.away)+'</div>';
+  var o='<div class="pm fb"><div class="pt"><span>⚽ '+esc(m.comp)+'</span><span>'+tm(m.time)+'</span></div><div class="pn">'+N(m.home)+'<i>বনাম</i>'+N(m.away)+'</div>';
   if(!m.p)return o+'<div class="px">এই ম্যাচের জন্য যথেষ্ট পরিসংখ্যান নেই (কাপ বা নতুন লিগ), তাই প্রেডিকশন দেওয়া হয়নি।</div></div>';
-  var pk=m.pick==='H'?esc(m.home)+' জিতবে':(m.pick==='A'?esc(m.away)+' জিতবে':'ড্র হবে');
+  var pk=m.pick==='H'?N(m.home)+' জিতবে':(m.pick==='A'?N(m.away)+' জিতবে':'ড্র হবে');
   return o+bar(m.p,['#20d46b','#ffc928','#19c6ff'],['হোম','ড্র','অ্যাওয়ে'])+'<span class="pk'+cc(m.conf)+'">'+pk+' · '+m.conf+'%</span> <span class="muted">'+lab(m.conf)+'</span><div class="px">Over 2.5 গোল: <b>'+m.o25+'%</b> · দুই দলই গোল: <b>'+m.btts+'%</b> · সম্ভাব্য স্কোর: <b>'+esc(m.score)+'</b></div></div>';
 }
 function crCard(m){
-  var o='<div class="pm cr"><div class="pt"><span>🏏 '+esc((m.type||'').toUpperCase())+(m.live?'<b class="lv">চলছে</b>':'')+'</span><span>'+tm(m.time)+'</span></div><div class="pn">'+esc(m.a)+'<i>বনাম</i>'+esc(m.b)+'</div>';
+  var o='<div class="pm cr"><div class="pt"><span>🏏 '+esc((m.type||'').toUpperCase())+(m.live?'<b class="lv">চলছে</b>':'')+'</span><span>'+tm(m.time)+'</span></div><div class="pn">'+N(m.a)+'<i>বনাম</i>'+N(m.b)+'</div>';
   if(!m.p)return o+'<div class="px">এই ম্যাচের টিমের রেটিং নেই (মহিলা, ক্লাব বা লিগ দল), তাই প্রেডিকশন দেওয়া হয়নি।</div></div>';
   var w=m.pick==='A'?m.a:m.b;
-  return o+bar(m.p,['#ff8a1f','#ff4fa3'],[m.a,m.b])+'<span class="pk'+cc(m.conf)+'">'+esc(w)+' জিতবে · '+m.conf+'%</span> <span class="muted">'+lab(m.conf)+'</span></div>';
+  return o+bar(m.p,['#ff8a1f','#ff4fa3'],LK()?['দল ১','দল ২']:[m.a,m.b])+'<span class="pk'+cc(m.conf)+'">'+N(w)+' জিতবে · '+m.conf+'%</span> <span class="muted">'+lab(m.conf)+'</span></div>';
 }
 function setup(){
   var u=api();
@@ -3162,12 +3220,13 @@ function load(force){
     if(!j||!j.ok)throw 0;PR.d=j;PR.at=j.at||Date.now();try{localStorage.setItem(PK,JSON.stringify({d:j,at:PR.at}))}catch(e){}render();
   }).catch(function(){PR.err=PR.d?'সার্ভারে যোগাযোগ হয়নি। আগের সেভ করা ডাটা দেখানো হচ্ছে।':'সার্ভারে যোগাযোগ হয়নি। লিংক ঠিক আছে কিনা ও ইন্টারনেট চালু আছে কিনা দেখুন।';render()});
 }
-function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false)}
+function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false);if(LK())setTimeout(function(){if(window.openPro)window.openPro()},350)}
 function hide(){if($('pred').className==='')$('pred').className='hide'}
 $('predTab').addEventListener('click',function(e){e.stopImmediatePropagation();show()},true);
 $('prback').onclick=function(){hide();location.hash='';$('home').className='';scrollTo(0,0)};
 window.addEventListener('hashchange',hide);
 $('prseg').onclick=function(e){var b=e.target.closest('button');if(b){PR.t=b.dataset.pt;render()}};
+window.__prRender=render;
 $('pred').addEventListener('click',function(e){
   if(e.target.id==='prref')load(true);
   if(e.target.id==='prsave'){var v=($('prurl').value||'').trim();if(!/^https:\/\//.test(v)){$('prurl').value='';$('prurl').placeholder='https:// দিয়ে শুরু হওয়া সঠিক লিংক দিন';return}S.cfg.predApi=v;save();load(true)}
@@ -3265,6 +3324,120 @@ function run(){
   tms.push(setTimeout(run,T));
 }
 run();
+})();</script>
+<div id="pro" class="pr" role="dialog" aria-modal="true" aria-labelledby="prT">
+<div class="pr-bg" data-x="1"></div>
+<div class="pr-sh">
+<button class="pr-x" data-x="1" aria-label="বন্ধ করুন">✕</button>
+<div class="pr-crown">👑</div>
+<h2 id="prT">PRO SUBSCRIPTION</h2>
+<p class="pr-sub">৩০ দিনের জন্য প্রিমিয়াম আনলক করুন</p>
+<div class="pr-price"><div><small>রিচার্জ</small><b>২৫০০ টাকা</b></div><span>৩০ দিন</span></div>
+<ul class="pr-steps"><li><i>১</i><span>নিচের নম্বরে বিকাশে ২৫০০ টাকা পাঠান।</span></li><li><i>২</i><span>আপনার বিকাশ নম্বর ও Transaction ID নিচের ঘরে লিখুন।</span></li><li><i>৩</i><span>“পেমেন্ট কনফার্ম” চাপুন। Google Authenticator কোডের ঘর আসবে।</span></li><li><i>৪</i><span>নিচের Telegram লিংকে অ্যাডমিনকে জানান, কোড নিয়ে ঘরে বসান। ৩০ দিনের জন্য আনলক হবে।</span></li></ul>
+<div class="pr-pay"><div class="pr-bk"><span class="pr-logo">bKash</span>বিকাশ পেমেন্ট</div>
+<div class="pr-row"><b id="prNum" aria-label="বিকাশ নম্বর, কপি করলে পুরো নম্বর দেখা যাবে">0199 •••• 250</b><button type="button" class="pr-cp" id="prCopy"><span id="prCpT">📋 কপি</span></button></div>
+<small id="prHint">নিরাপত্তার জন্য কিছু সংখ্যা লুকানো আছে। কপি করলে পুরো নম্বর কপি হবে ও দেখা যাবে।</small></div>
+<label>Transaction ID<input id="prTrx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="যেমন: 8N7A6D5E4C"></label>
+<label>আপনার বিকাশ নম্বর<input id="prFrom" type="tel" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="01XXXXXXXXX"></label>
+<div id="prSt" class="pr-st" role="status"></div>
+<div class="pr-act"><button type="button" id="prCf">✅ পেমেন্ট কনফার্ম</button></div>
+<div id="prCodeBox" class="pr-code hide"><label>Google Authenticator-এর ৬ সংখ্যার কোড<input id="prCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------"></label><button type="button" id="prVerify">✅ Verify &amp; Activate</button></div>
+<a id="prTgL" class="pr-tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener">✈ কোড পেতে Telegram-এ অ্যাডমিনকে জানান · @qsmarufa</a>
+<p class="pr-note">অ্যাডমিনের কোড সঠিক হলে এই ডিভাইসে ৩০ দিনের জন্য প্রিমিয়াম চালু হবে। সিগন্যাল শুধু বিশ্লেষণ ও শেখার জন্য, জেতার নিশ্চয়তা নয়।</p>
+</div></div>
+<script>(function(){
+var NUM='01993259250',WA='8801993259250',KEY='pro-req-v1',$=function(i){return document.getElementById(i)};
+var pro=$('pro'),num=$('prNum'),cp=$('prCopy'),cpt=$('prCpT'),trx=$('prTrx'),from=$('prFrom'),st=$('prSt'),hideT=null;
+if(!pro)return;
+var MASK='0199 •••• 250',FULL=NUM.slice(0,4)+' '+NUM.slice(4,8)+' '+NUM.slice(8);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function msg(t,c){st.className='pr-st on '+(c||'ok');st.textContent=t}
+function clr(){st.className='pr-st';st.textContent=''}
+function remask(){clearTimeout(hideT);num.textContent=MASK;num.classList.remove('show');cp.classList.remove('ok');cpt.textContent='📋 কপি'}
+function open(){
+  var r=load();clr();remask();
+  if(r&&r.trx){trx.value=r.trx;from.value=r.from||'';
+    msg('✅ আপনার Transaction ID ('+r.trx+') সেভ আছে'+(r.sent?' — কনফার্ম করা হয়েছে। Authenticator কোড নিচের ঘরে দিন।':'। এবার “পেমেন্ট কনফার্ম” চাপুন।')+(r.ts?' ['+new Date(r.ts).toLocaleDateString('bn-BD')+']':''),'ok')}
+  showCode(!!(r&&r.sent));setTg(r&&r.trx?r:null);
+  pro.classList.add('on');document.body.classList.add('pr-open');
+}
+window.openPro=open;
+function close(){pro.classList.remove('on');document.body.classList.remove('pr-open');remask()}
+function copyText(t){return new Promise(function(res,rej){
+  function fb(){try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);var ok=document.execCommand('copy');document.body.removeChild(ta);ok?res():rej()}catch(e){rej(e)}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(res,fb)}else fb()})}
+cp.onclick=function(){
+  clearTimeout(hideT);num.textContent=FULL;num.classList.add('show');
+  copyText(NUM).then(function(){cp.classList.add('ok');cpt.textContent='✓ কপি হয়েছে'},function(){cpt.textContent='নম্বর সিলেক্ট করুন'});
+  hideT=setTimeout(remask,8000)};
+pro.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pro.classList.contains('on'))close()});
+trx.oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');this.classList.remove('bad')};
+from.oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,11);this.classList.remove('bad')};
+function valid(){
+  var t=trx.value.trim(),f=from.value.trim();
+  if(!/^[A-Z0-9]{6,20}$/.test(t)){trx.classList.add('bad');trx.focus();msg('সঠিক Transaction ID লিখুন (কমপক্ষে ৬টি অক্ষর/সংখ্যা)।','er');return null}
+  if(!/^0?1[3-9][0-9]{8}$/.test(f)){from.classList.add('bad');from.focus();msg('আপনার বিকাশ নম্বর সঠিকভাবে লিখুন (যেমন 01XXXXXXXXX)।','er');return null}
+  return {trx:t,from:f}}
+function text(v){return 'প্রো সাবস্ক্রিপশন (৩০ দিন)\nরিচার্জ: ২৫০০ টাকা\nবিকাশ Transaction ID: '+v.trx+'\nআমার বিকাশ নম্বর: '+v.from+'\nঅ্যাপ: AI WINNER'}
+function showCode(on){$('prCodeBox').classList.toggle('hide',!on)}
+function setTg(v){var a=$('prTgL');if(a)a.href='https://t.me/qsmarufa'+(v&&v.trx?'?text='+encodeURIComponent(text(v)):'')}
+function done(v){v.ts=Date.now();v.sent=true;save(v);showCode(true);setTg(v);msg('✅ পেমেন্টের তথ্য সেভ হয়েছে। নিচে Authenticator কোডের ঘর এসেছে। কোড পেতে নিচের Telegram লিংকে অ্যাডমিনকে জানান। Transaction ID: '+v.trx,'ok');setTimeout(function(){try{$('prCode').focus()}catch(e){}},400)}
+$('prCf').onclick=function(){var v=valid();if(!v)return;done(v)};
+var vf=0,vl=0;
+$('prCode').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6);this.classList.remove('bad')};
+$('prVerify').onclick=function(){
+  var c=$('prCode').value.trim(),b=this;
+  if(Date.now()<vl){msg('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।','er');return}
+  if(!/^[0-9]{6}$/.test(c)){$('prCode').classList.add('bad');msg('৬ সংখ্যার সঠিক কোড দিন।','er');return}
+  b.disabled=true;
+  var go;try{go=activate(c)}catch(e){go=Promise.resolve('bad')}
+  go.then(function(r){
+    b.disabled=false;
+    if(r==='ok'){vf=0;try{localStorage.removeItem(KEY)}catch(e){}
+      msg('🎉 অভিনন্দন! ৩০ দিনের জন্য এই ডিভাইসে অ্যাপ আনলক হয়েছে।','ok');
+      try{confetti();SND.play('win')}catch(e){}
+      lastSt='';applyLock();tick();try{window.__prRender&&window.__prRender()}catch(e){}
+      setTimeout(function(){close();$('prCode').value='';showCode(false)},2400)}
+    else if(r==='net')msg('সার্ভারের সঙ্গে যোগাযোগ হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।','er');
+    else if(r==='rate'){vl=Date.now()+60000;msg('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।','er')}
+    else{if(++vf>=5){vf=0;vl=Date.now()+60000}$('prCode').classList.add('bad');msg('কোডটি সঠিক নয়। আবার চেষ্টা করুন।','er')}
+  }).catch(function(){b.disabled=false;msg('কোডটি সঠিক নয়। আবার চেষ্টা করুন।','er')});
+};
+/* ব্যানারে ছোট কিন্তু নজরকাড়া বাটন */
+function addBtn(){var b=document.querySelector('.bnr');if(!b||b.querySelector('.proBtn'))return;
+  var x=document.createElement('button');x.type='button';x.className='proBtn';x.id='proBtn';x.innerHTML='<span class="pcr">👑</span>Pro Subscription';x.setAttribute('aria-label','Pro Subscription');x.onclick=function(e){e.stopPropagation();open()};b.appendChild(x)}
+})();</script>
+<style>
+.pr-act{grid-template-columns:1fr!important}
+.pr-act #prCf{background:linear-gradient(#20d46b,#0b6a33)}
+.pr-tgl{display:block;margin:10px 0 4px;padding:12px 8px;border-radius:13px;text-align:center;font-size:14.5px;font-weight:900;color:#fff;text-decoration:none;background:linear-gradient(#2aabee,#1c6fb5)}
+.pr-code{margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid #f5c542;background:rgba(245,197,66,.08)}
+.pr-code label{display:block;text-align:left;font-size:13px;margin-bottom:8px}
+#prCode{display:block;width:100%;margin-top:6px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.45em;padding:10px 6px}
+#prCode.bad{border-color:#ff6b6b!important}
+#prVerify{width:100%;border:0;border-radius:13px;padding:13px 8px;font:inherit;font-size:15px;font-weight:900;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);cursor:pointer}
+#prVerify:disabled{opacity:.6}
+.tlock{display:inline-block;filter:blur(3.5px);user-select:none;cursor:pointer;color:#f5c542}
+#plk{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:130;max-width:90vw;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:800;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#plk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+</style>
+<script>(function(){
+var pl=null,pt=0;
+function hidePlk(){if(pl)pl.classList.remove('on')}
+function showPlk(){try{SND.play('warn')}catch(e){}if(window.openPro)window.openPro()}
+/* ট্রায়াল শেষ ও Pro না থাকলে: সিগন্যাল, ফল ইনপুট/ইমপোর্ট, Restore আর টিমের নামে চাপলে শুধু ছোট বার্তা */
+var BLOCK='#sig,#finCard,#btns,.fc,[data-en],label.fbtn,#rfile,.tlock,#pred .pn';
+document.addEventListener('click',function(e){
+  if(!window.proLocked||!window.proLocked())return;
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#pro,#plk,#proBtn,[data-pro]'))return;
+  if(t.closest(BLOCK)){e.preventDefault();e.stopImmediatePropagation();showPlk()}
+},true);
+document.addEventListener('change',function(e){
+  if(window.proLocked&&window.proLocked()&&e.target&&e.target.id==='rfile'){e.stopImmediatePropagation();e.target.value='';showPlk()}
+},true);
 })();</script>
 </body>
 </html>
