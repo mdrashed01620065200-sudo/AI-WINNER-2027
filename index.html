@@ -1,8 +1,17 @@
 <!DOCTYPE html>
+<!--
+  © AI WINNER — সর্বস্বত্ব সংরক্ষিত / All rights reserved.
+  This app, its design and its source code are the private property of the owner.
+  Copying, cloning, redistributing or recreating this app (in whole or in part) is not permitted
+  without the owner's written permission.
+  এই অ্যাপ, এর ডিজাইন ও কোড মালিকের নিজস্ব সম্পত্তি। মালিকের লিখিত অনুমতি ছাড়া এটি কপি, নকল বা পুনরায় তৈরি করা নিষিদ্ধ।
+-->
+
 <html lang="bn">
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet"><title>AI WINNER</title>
+<meta name="copyright" content="© AI WINNER. All rights reserved. Copying or recreating this app is not permitted without the owner's written permission.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;--bg:#050403;--card:#0f0c07;--line:#5b4515;--tx:#fff4d6;--mu:#b5a578;--good:#2fd47a;--med:#f2b134;--no:#7d7794;
@@ -1681,8 +1690,8 @@ function roadHtml(id,rs,vw){
       }
     }
     var rc=(col==='#15151c'||col==='#2a2a35')?'#8d8d9c':col;
-    var st='background:transparent;border-color:'+rc+';color:'+rc;
-    o+='<div class="cell f ring" style="left:'+(x.c*28)+'px;top:'+(x.r*28)+'px;'+st+'">'+(g.dig?(rd.l||''):'')+(x.t?'<u></u>'+(x.t>1?'<s class="tn">'+x.t+'</s>':''):'')+b+'</div>';
+    var st='background:transparent;border-color:'+rc+';color:'+rc+'!important;-webkit-text-fill-color:'+rc;
+    o+='<div class="cell f ring" style="left:'+(x.c*28)+'px;top:'+(x.r*28)+'px;'+st+'">'+((g.dig||g.rl)?(rd.l||''):(g[x.s]?String(g[x.s][0]).charAt(0):''))+(x.t?'<u></u>'+((g.dig||g.rl)?(x.t>1?'<s class="tn">'+x.t+'</s>':''):'<s class="tl">'+(/^\d/.test(g.N||'')?g.N:String(g.N||'T').charAt(0))+(x.t>1?x.t:'')+'</s>'):'')+b+'</div>';
   });
   return o+'</div></div>';
 }
@@ -3678,5 +3687,48 @@ new MutationObserver(refresh).observe(sig,{childList:true,subtree:true,attribute
 #pills .pill b{font-size:14px;min-width:28px;height:28px;}
 .mm #pills .pill{font-size:15px;}
 </style>
+<style id="rl-num">#game.rl .cell.ring{display:flex;align-items:center;justify-content:center;line-height:1;font-size:11px;font-weight:800;letter-spacing:-.3px}</style>
+<style id="tie-letter">#game.nd .cell.ring{display:flex;align-items:center;justify-content:center;line-height:1;font-size:12px;font-weight:900}
+.cell.ring s,.cell.ring .bd{-webkit-text-fill-color:currentColor}
+.cell.ring s.tl{position:absolute;right:-8px;bottom:-8px;min-width:15px;height:15px;padding:0 2px;border-radius:8px;background:#16a34a;color:#fff;border:1.5px solid #fff;font-size:9px;font-weight:900;line-height:12px;text-align:center;text-decoration:none;z-index:4;box-sizing:border-box}</style>
+<style id="ver-update">
+/* Computer Mode: ৬টি সারি পুরো দেখা যাবে */
+.mm #game.fan .board{height:186px!important}
+.mm #game.fan #road{min-height:136px!important}
+#verHint{margin:0 0 6px;padding:3px 8px;font-size:11px;line-height:1.4;color:#c9b8ff;background:rgba(166,92,255,.12);border:1px solid rgba(166,92,255,.35);border-radius:8px;text-align:center}
+#verHint b{color:#ffc928}
+#verBan{position:relative;margin:0 0 10px;padding:14px 38px 12px 14px;border-radius:14px;border:2px solid #ffc928;background:linear-gradient(135deg,#3a1590,#0d1a5a 60%,#06303f);box-shadow:0 0 18px rgba(255,201,40,.35);color:#fff;animation:verIn .35s ease-out}
+#verBan.hide{display:none}
+#verBan .vt{font-size:16px;font-weight:900;color:#ffe14d;margin-bottom:4px}
+#verBan .vb{font-size:13px;line-height:1.55;color:#f1ebff}
+#verBan .vg{margin-top:8px;display:inline-block;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:800;color:#2a1200;background:linear-gradient(#ffe27a,#ff9a1f);cursor:pointer}
+#verBan .vx{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid #ffc928;background:#0a0620;color:#ffc928;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.mm #verBan{padding:9px 32px 8px 10px;margin-bottom:7px}.mm #verBan .vt{font-size:13px}.mm #verBan .vb{font-size:11.5px}
+@keyframes verIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+</style>
+<script>(function(){
+var g=document.getElementById('game');if(!g)return;
+var hint=document.createElement('div');hint.id='verHint';
+var ban=document.createElement('div');ban.id='verBan';ban.className='hide';
+g.insertBefore(ban,g.firstChild);g.insertBefore(hint,g.firstChild);
+function pc(){return document.body.classList.contains('mm')}
+function paint(){
+  var p=pc();
+  hint.innerHTML=p?'এখন <b>Computer Mode</b> চালু আছে। বড় ও আরামদায়ক দেখতে সেটিংস থেকে <b>Mobile Mode</b> করুন।':'এখন <b>Mobile Mode</b> চালু আছে। ছোট ও ঘন করে সব দেখতে সেটিংস থেকে <b>Computer Mode</b> করুন।';
+  ban.innerHTML='<button type="button" class="vx" aria-label="বন্ধ করুন">✕</button>'+(p?
+   '<div class="vt">💻 এখন Computer Mode চালু আছে</div><div class="vb">সবকিছু ছোট ও ঘন করে দেখানো হচ্ছে। লেখা ছোট লাগলে Mobile Mode করুন, তাহলে সব বড় ও আরামদায়ক দেখাবে।</div>':
+   '<div class="vt">📱 এখন Mobile Mode চালু আছে</div><div class="vb">Computer Mode করলে সবকিছু ছোট ও ঘন হয়ে যাবে এবং রেজাল্ট হিস্ট্রি, সিগন্যাল ও বাটন সব এক স্ক্রিনে ভালো করে দেখা যাবে।</div>')+
+   '<button type="button" class="vg">⚙ সেটিংসে গিয়ে ভার্সন বদলান</button>';
+}
+paint();
+new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['class']});
+ban.addEventListener('click',function(e){
+  if(e.target.closest('.vx'))ban.classList.add('hide');
+  else if(e.target.closest('.vg')){ban.classList.add('hide');location.hash='settings'}
+});
+function chk(){var x=location.hash.slice(1);if(window.G&&Object.prototype.hasOwnProperty.call(G,x)){paint();ban.classList.remove('hide')}else ban.classList.add('hide')}
+window.addEventListener('hashchange',chk);
+if(!document.getElementById('app').classList.contains('hide'))chk();
+})();</script>
 </body>
 </html>
