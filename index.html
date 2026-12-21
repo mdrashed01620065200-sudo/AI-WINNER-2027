@@ -4048,5 +4048,45 @@ document.addEventListener('visibilitychange',later);
 #game #undo b{font-size:22px;line-height:1}
 #game #undo:active{transform:scale(.97)}
 </style>
+<style>
+/* ৩০ ঘরের ব্যাটারি বার (আগের সাদা বারের জায়গায়, একই সাইজ) */
+.sec.sc{padding:0 10px!important;gap:8px!important;overflow:hidden}
+.sec.sc .bt30{flex:1;display:flex;gap:2px;align-items:stretch;height:20px;padding:2px;border:1.5px solid #8a8f9a;border-radius:6px;min-width:0}
+.sec.sc .bt30 i{flex:1;border-radius:2px;background:#e3e6ec;min-width:0}
+.sec.sc .bt30 i.on{background:var(--c,#20c05c)}
+.sec.sc .bt30.lo i.on{--c:#f5a524}
+.sec.sc .bt30.cr i.on{--c:#ee3b3b}
+.sec.sc .bt30cap{width:4px;height:8px;background:#8a8f9a;border-radius:0 3px 3px 0;margin-left:-8px;flex:0 0 auto}
+.sec.sc .bt30n{flex:0 0 auto;font-size:13px;font-weight:900;color:#222;font-variant-numeric:tabular-nums;white-space:nowrap}
+#procd{display:none!important}
+body.procd-on{padding-bottom:0!important}
+</style>
+<script>(function(){
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
+function ensure(){
+  var el=document.querySelector('.sec.sc');if(!el)return null;
+  if(!el.querySelector('.bt30')){
+    var h='<div class="bt30" role="img">';for(var i=0;i<30;i++)h+='<i></i>';
+    el.innerHTML=h+'</div><span class="bt30cap"></span><span class="bt30n"></span>';
+  }
+  return el;
+}
+function upd(){
+  var el=ensure();if(!el)return;
+  var left=0;
+  try{
+    if(typeof lstate==='function'&&typeof live_==='function'&&live_()&&lstate()==='ok'&&LIC&&LIC.until){
+      var ms=LIC.until-tnow();
+      if(ms>0)left=Math.min(30,Math.ceil(ms/86400000));
+    }
+  }catch(e){}
+  var b=el.querySelector('.bt30'),c=b.children;
+  for(var i=0;i<30;i++)c[i].classList.toggle('on',i<left);
+  b.className='bt30'+(left<=5?' cr':left<=10?' lo':'');
+  b.setAttribute('aria-label','Pro বাকি '+left+' দিন');
+  el.querySelector('.bt30n').textContent=bn(left)+'/'+bn(30);
+}
+upd();setInterval(upd,1000);
+})();</script>
 </body>
 </html>
