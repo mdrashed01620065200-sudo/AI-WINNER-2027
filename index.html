@@ -1389,6 +1389,7 @@ body.pr-open{overflow:hidden}
     <div id="stbar"></div>
     <div id="road" style="margin-top:10px"></div>
     <div class="lg" id="lg"><span><i style="background:var(--good)"></i>GOOD সঠিক ✓</span><span><i style="background:#ff4d52"></i>GOOD ভুল ✗</span><span><i style="background:var(--med)"></i>MEDIUM সঠিক ✓</span><span><i style="background:#b46bff"></i>MEDIUM ভুল ✗</span></div>
+    <button type="button" id="undo"><b aria-hidden="true">↩</b> ব্যাক (শেষটা মুছুন)</button>
   </div>
   <div id="sig" class="card sig wait"></div>
   <div class="card" id="finCard"><div class="fh"><h2>ফল ইনপুট (১ - ৪)</h2><div class="muted">টেবিলে যে সংখ্যা এসেছে সেটা চাপুন। ১,২ = SMALL · ৩,৪ = BIG</div></div><div class="btns" id="btns"></div></div>
@@ -1415,7 +1416,7 @@ body.pr-open{overflow:hidden}
   <div class="card" id="cPerf"><h2>পারফরম্যান্স</h2><div class="grid" id="perf"></div><div id="perfNote"></div></div>
   <div class="card" id="cSigLog"><h2>সিগন্যাল ফলাফল (কনফিডেন্স সহ)</h2><div id="sigSum"></div><table class="ht" id="sigLog"></table></div>
   <div class="card" id="cDet"><h2>বিশ্লেষণের বিস্তারিত</h2><table id="det"></table></div>
-  <div class="card"><div class="tools"><button id="undo">শেষটা মুছুন</button><button id="exp">ব্যাকআপ (ডাউনলোড)</button><button id="clr">এই গেমের সব মুছুন</button></div></div>
+  <div class="card"><div class="tools"><button id="exp">ব্যাকআপ (ডাউনলোড)</button><button id="clr">এই গেমের সব মুছুন</button></div></div>
   <p class="muted">প্রতিটা হাত স্বাধীন, আগের ফল পরের ফল ঠিক করে না। সিগন্যাল শুধু ইতিহাসের হিসাব, লাভের নিশ্চয়তা নয়। পারফরম্যান্স অংশ দেখে নিজে যাচাই করুন।</p>
   <div class="card" id="cSave"><div class="tools"><label>টেবিল নম্বর/নাম <input id="tbl" style="width:140px" maxlength="30"></label></div>
   <button class="pri" id="snew" style="margin-top:10px">SAVE &amp; FINISH TABLE</button><div class="muted" id="snm" style="margin-top:6px"></div></div>
@@ -3407,28 +3408,6 @@ function rec(){var d=PR.d;if(!d)return;var ch=0,now=Date.now();
     PH[k]={t:z[0],time:m.time,comp:fb?(m.comp||''):(m.type||''),h:h,a:a,pick:pick,conf:m.conf,r:old?old.r:null};ch=1})});
   var cut=now-70*864e5;Object.keys(PH).forEach(function(k){if(new Date(PH[k].time).getTime()<cut){delete PH[k];ch=1}});
   if(ch)hsave()}
-/* ---- auto results (from the aiwinner-results Worker) ---- */
-var RES_URL='https://aiwinner-results.mdrashedmastargmail.workers.dev/results?days=8',RS={at:0,msg:'',busy:0};
-function nk(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
-function sameT(x,y){x=nk(x);y=nk(y);return !!x&&!!y&&(x===y||(x.length>4&&y.length>4&&(x.indexOf(y)>-1||y.indexOf(x)>-1)))}
-function autoRes(force){
-  if(!force&&RS.at&&Date.now()-RS.at<1200000)return Promise.resolve();
-  return fetch(RES_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-    if(!j||!j.ok)throw 0;var n=0,now=Date.now(),fl=(j.football&&j.football.list)||[],cl=(j.cricket&&j.cricket.list)||[];
-    Object.keys(PH).forEach(function(k){var r=PH[k],t0=new Date(r.time).getTime();if(r.r!=null||now<t0+9e5)return;
-      if(r.t==='fb'){fl.some(function(x){
-        if(Math.abs(new Date(x.time)-t0)>1.5*864e5)return false;
-        if((sameT(x.home,r.h)||sameT(x.homeShort,r.h))&&(sameT(x.away,r.a)||sameT(x.awayShort,r.a))){r.r=x.winner;r.auto=1;n++;return true}return false})}
-      else{cl.some(function(x){
-        if(Math.abs(new Date(x.time)-t0)>1.5*864e5)return false;
-        if(sameT(x.a,r.h)&&sameT(x.b,r.a)){r.r=x.winner;r.auto=1;n++;return true}
-        if(sameT(x.a,r.a)&&sameT(x.b,r.h)){r.r=x.winner==='A'?'B':(x.winner==='B'?'A':'N');r.auto=1;n++;return true}return false})}});
-    RS.at=now;RS.msg='Results checked '+tm(now)+(n?' · '+n+' match(es) marked automatically':' · nothing new to mark');
-    var er=[(j.football&&j.football.err),(j.cricket&&j.cricket.err)].filter(Boolean);if(er.length)RS.msg+=' · '+er.join(', ');
-    if(n)hsave();
-  }).catch(function(){RS.msg='Could not load results from the results server. You can still mark results by hand.'});
-}
-function runAuto(force){if(RS.busy)return;RS.busy=1;RS.msg='Checking results…';render();autoRes(force).then(function(){RS.busy=0;render()},function(){RS.busy=0;render()})}
 function ydCard(k,i){
   var r=PH[k],fb=r.t==='fb',st,cls,bd;
   if(r.r==null){st='p';cls='pend';bd='⏳ Result pending'}
@@ -3439,7 +3418,7 @@ function ydCard(k,i){
   var opts=fb?[['H',N(r.h)+' won'],['D','Draw'],['A',N(r.a)+' won']]:[['A',N(r.h)+' won'],['B',N(r.a)+' won'],['N','No result']];
   var rt='';
   if(st==='w'||st==='l'){var an=fb?(r.r==='D'?'Draw':(r.r==='H'?N(r.h):N(r.a))+' won'):(r.r==='A'?N(r.h):N(r.a))+' won';
-    rt='<div class="yv">Actual result: '+an+' → prediction '+(st==='w'?'correct ✅':'wrong ❌')+(r.auto?' <small>(auto)</small>':'')+'</div>'}
+    rt='<div class="yv">Actual result: '+an+' → prediction '+(st==='w'?'correct ✅':'wrong ❌')+'</div>'}
   else if(st==='p')rt='<div class="px">After the match ends, choose the actual result below to mark WIN / LOSS.</div>';
   return '<div class="sc yr '+cls+'">'+sh(fb?'⚽':'🏏',r.time,' <span class="yb">'+bd+'</span>',String(r.comp))+'<div class="st">'+tr(r.h)+tr(r.a)+'</div><div class="px">AI Pick: <b>'+pk+' · '+r.conf+'%</b></div>'+rt+
     '<div class="yc">'+opts.map(function(o){return '<button data-ri="'+i+'" data-rv="'+o[0]+'"'+(r.r===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div></div>'}
@@ -3460,7 +3439,7 @@ function ydHtml(){
   var tot=tw+tl,pc=tot?Math.round(tw*100/tot)+'%':'–';
   var h='<div class="card ys"><div class="ch"><button data-cn="-1" aria-label="Previous month">‹</button><b>📊 '+esc(mn)+'</b><button data-cn="1" aria-label="Next month">›</button></div>'+
     '<div class="yg"><div class="yw"><b>'+tw+'</b>✅ WIN</div><div class="yl"><b>'+tl+'</b>❌ LOSS</div><div class="yp"><b>'+pc+'</b>Accuracy</div></div>'+
-    '<div class="cal">'+g+'</div><div class="tools" style="margin-top:6px"><button data-ar="1">🔄 Update results</button><span class="muted">'+esc(RS.msg||'')+'</span></div><div class="muted" style="margin-top:6px">Tap any date to see that day\'s matches and results.'+(tp?' '+tp+' match(es) this month still need a result.':'')+'</div></div>';
+    '<div class="cal">'+g+'</div><div class="muted" style="margin-top:6px">Tap any date to see that day\'s matches and results.'+(tp?' '+tp+' match(es) this month still need a result.':'')+'</div></div>';
   var sp=PR.sel.split('-'),dl;try{dl=new Date(+sp[0],sp[1]-1,+sp[2]).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}catch(e){dl=PR.sel}
   YK=Object.keys(PH).filter(function(k){return dk(PH[k].time)===PR.sel}).sort(function(a,b){return new Date(PH[a].time)-new Date(PH[b].time)});
   var sw=0,sl=0,sd=0;YK.forEach(function(k){var r=PH[k];if(r.r==null)sd++;else if(r.r!=='N'){if(r.r===r.pick)sw++;else sl++}});
@@ -3509,19 +3488,18 @@ function load(force){
     if(!j||!j.ok)throw 0;PR.d=j;PR.at=j.at||Date.now();try{localStorage.setItem(PK,JSON.stringify({d:j,at:PR.at}))}catch(e){}render();
   }).catch(function(){PR.err=PR.d?'Could not reach the server. Showing previously saved data.':'Could not reach the server. Check the link and your internet connection.';render()});
 }
-function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false);setTimeout(function(){runAuto(false)},1500);if(LK())setTimeout(function(){if(window.openPro)window.openPro()},350)}
+function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false);if(LK())setTimeout(function(){if(window.openPro)window.openPro()},350)}
 function hide(){if($('pred').className==='')$('pred').className='hide'}
 $('predTab').addEventListener('click',function(e){e.stopImmediatePropagation();show()},true);
 $('prback').onclick=function(){hide();location.hash='';$('home').className='';scrollTo(0,0)};
 window.addEventListener('hashchange',hide);
-$('prseg').onclick=function(e){var b=e.target.closest('button');if(b){PR.t=b.dataset.pt;render();if(PR.t==='yd')runAuto(false)}};
+$('prseg').onclick=function(e){var b=e.target.closest('button');if(b){PR.t=b.dataset.pt;render()}};
 window.__prRender=render;
 $('pred').addEventListener('click',function(e){
   if(e.target.id==='prref')load(true);
   var cn=e.target.closest('[data-cn]');if(cn){PR.m+=+cn.dataset.cn;if(PR.m<0){PR.m=11;PR.y--}if(PR.m>11){PR.m=0;PR.y++}render();return}
   var dd=e.target.closest('[data-dk]');if(dd){PR.sel=dd.dataset.dk;render();return}
-  if(e.target.closest('[data-ar]')){runAuto(true);return}
-  var yb=e.target.closest('[data-ri]');if(yb){var rr=PH[YK[+yb.dataset.ri]];if(rr){rr.r=(rr.r===yb.dataset.rv)?null:yb.dataset.rv;rr.auto=0;hsave();render()}return}
+  var yb=e.target.closest('[data-ri]');if(yb){var rr=PH[YK[+yb.dataset.ri]];if(rr){rr.r=(rr.r===yb.dataset.rv)?null:yb.dataset.rv;hsave();render()}return}
   if(e.target.id==='prsave'){var v=($('prurl').value||'').trim();if(!/^https:\/\//.test(v)){$('prurl').value='';$('prurl').placeholder='Enter a valid link starting with https://';return}S.cfg.predApi=v;save();load(true)}
 });
 })();</script>
@@ -3813,82 +3791,7 @@ document.addEventListener('change',function(e){
 <!-- Animated table-specific waiting cards; display only. -->
 <style>
 .board{height:182px}.road{height:176px}
-#waitScene{position:relative;overflow:hidden;isolation:isolate;margin:8px 0 12px;padding:12px;border:1px solid #ffffff38;border-radius:15px;color:white;background:linear-gradient(125deg,var(--ca),var(--cb));box-shadow:0 5px 16px #0004}
-#waitScene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffff25 50%,transparent 70%);animation:tableShine 3s linear infinite}
-#waitScene .adrow{display:flex;align-items:center;gap:12px}#waitScene .adart{width:66px;height:66px;flex:none;display:grid;place-items:center;border-radius:14px;background:#0003;border:1px solid #fff4;overflow:hidden}#waitScene .adart svg{width:58px;height:58px;animation:tableFloat 2s ease-in-out infinite}#waitScene .adcopy{min-width:0;flex:1}#waitScene .adtag{font-size:10px;letter-spacing:1px;color:#ffe5a1;font-weight:800}#waitScene .adtitle{font-size:19px;font-weight:900;line-height:1.15;margin:3px 0}#waitScene .admsg{font-size:13px;line-height:1.35;color:#fff}#waitScene .adfoot{font-size:10px;opacity:.75;margin-top:8px;border-top:1px solid #fff3;padding-top:5px}#waitScene .wheel{transform-origin:32px 32px;animation:tableSpin 5s linear infinite}
-@keyframes tableSpin{to{transform:rotate(360deg)}}@keyframes tableFloat{50%{transform:translateY(-4px) rotate(3deg)}}@keyframes tableShine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.mm #waitScene{padding:7px;margin:5px 0 7px}.mm #waitScene .adart{width:45px;height:45px}.mm #waitScene .adart svg{width:41px;height:41px}.mm #waitScene .adtitle{font-size:14px}.mm #waitScene .admsg{font-size:11px}.mm #waitScene .adfoot{margin-top:4px}
-@media(prefers-reduced-motion:reduce){#waitScene *,#waitScene:before{animation:none!important}}
 </style>
-<script>(function(){
-var sig=document.getElementById('sig'),name=document.getElementById('gname');if(!sig||!name)return;
-var scene=document.createElement('div');scene.id='waitScene';scene.setAttribute('role','status');sig.insertAdjacentElement('afterend',scene);
-scene.innerHTML='<div class="adrow"><div class="adart" id="adArt"></div><div class="adcopy"><div class="adtag">✦ TABLE • LIVE CARD</div><div class="adtitle" id="adTitle"></div><div class="admsg" id="adMsg"></div></div></div><div class="adfoot" id="adFoot"></div>';
-var $=function(id){return document.getElementById(id)};
-var messages=[
-'আসল টেবিলের রেজাল্ট সঠিকভাবে ইনপুট দিন।',
-'নতুন ফলটি মিলিয়ে তারপর সংখ্যা দিন।',
-'ভুল সংখ্যা দিলে বিশ্লেষণেও ভুল হতে পারে।',
-'এখনও উপযুক্ত সিগন্যাল পাওয়া যায়নি।',
-'সঠিক রেজাল্ট দিলে হিসাব ঠিক থাকবে।',
-'একটু ধৈর্য ধরুন, ফলাফল পর্যবেক্ষণ চলছে।',
-'টেবিলের আসল ফল দেখে ইনপুট দিন।',
-'পরের হাতের ফল ভালো করে যাচাই করুন।',
-'এখনও কোনো সিগন্যাল নেই।',
-'রেজাল্ট দেওয়ার আগে সংখ্যাটি মিলিয়ে নিন।',
-'আসল ফল ছাড়া হিসাব নির্ভুল হবে না।',
-'নতুন ফলটি সঠিকভাবে লিখুন।',
-'অপেক্ষা করুন, উপযুক্ত প্যাটার্ন নেই।',
-'ভুল ইনপুট এড়িয়ে চলুন।',
-'সঠিক ফলাফল দিয়ে পর্যবেক্ষণ চালিয়ে যান।',
-'টেবিলের সংখ্যার সঙ্গে ইনপুট মিলিয়ে নিন।',
-'সিগন্যাল না থাকলে অপেক্ষা করাই ভালো।',
-'নতুন হাতের আসল ফল দিন।',
-'আগের ফলগুলোও ঠিক আছে কিনা দেখুন।',
-'হতাশ হবেন না, ধীরে এগোন।',
-'প্রতিটি ফল সঠিকভাবে রেকর্ড করুন।',
-'এখনও পর্যাপ্ত তথ্য পাওয়া যায়নি।',
-'ভালো করে দেখে আসল সংখ্যাটি দিন।',
-'সঠিক ইনপুট হিসাবের জন্য গুরুত্বপূর্ণ।',
-'পরবর্তী ফল এলে সেটি রেকর্ড করুন।',
-'এখন কোনো উপযুক্ত প্যাটার্ন নেই।',
-'অপেক্ষার সময় আগের ফল মিলিয়ে নিন।',
-'আসল টেবিলের ফলই এখানে দিন।',
-'ধৈর্য ধরে ফলাফল দেখুন।',
-'ভুল সংখ্যা হলে সংশোধন করে নিন।',
-'নতুন ফলের সঙ্গে হিসাব আপডেট হবে।',
-'সিগন্যাল নিশ্চিত নয়, সতর্ক থাকুন।',
-'প্রতিটি হাতের ফল আলাদা করে মিলিয়ে নিন।',
-'সঠিক তথ্য দিলে পরিসংখ্যান ঠিক থাকবে।',
-'এখনও অপেক্ষার পর্যায় চলছে।',
-'আসল ফল দেখে ইনপুট দিতে ভুলবেন না।',
-'সংখ্যা যাচাই করে পরের ফল যোগ করুন।',
-'প্যাটার্ন পাওয়া না গেলে সিগন্যাল দেখানো হবে না।',
-'অল্প তথ্য থেকে সিদ্ধান্ত নেওয়া ঠিক নয়।',
-'টেবিলের ফল আর ইনপুট এক রাখুন।',
-'পর্যবেক্ষণের জন্য সঠিক ফল দরকার।',
-'একটু সময় নিয়ে ফলটি মিলিয়ে দিন।',
-'সিগন্যাল থাকলেও ফল নিশ্চিত নয়।',
-'নতুন রেজাল্ট সঠিকভাবে যোগ করুন।',
-'এখনও উপযুক্ত শর্ত পূরণ হয়নি।',
-'আসল সংখ্যা দিলে হিসাব পরিষ্কার থাকবে।',
-'অপেক্ষা করুন, ভুল ফল ইনপুট দেবেন না।',
-'ফলাফল মিলিয়ে নিয়ে এগিয়ে যান।',
-'প্যাটার্ন বদলাতে পারে, সতর্ক থাকুন।',
-'সঠিক রেকর্ড রাখুন, অনুমানকে নিশ্চিত ভাববেন না।'];
-
-var colors=[['#49205b','#18142f'],['#123e59','#101a35'],['#64232e','#26101c'],['#19483d','#102822'],['#62411b','#20160d'],['#35275f','#16102c'],['#16445b','#111c2b'],['#542640','#211020'],['#3b4420','#171e0b'],['#43251a','#20100d']];
-var svg=function(inner){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+inner+'</svg>'};
-var wheel=svg('<g class="wheel"><circle cx="32" cy="32" r="29" fill="#d5a64b"/><circle cx="32" cy="32" r="24" fill="#17202a"/><path d="M32 32 L32 8 A24 24 0 0 1 49 15 Z M32 32 L56 32 A24 24 0 0 1 49 49 Z M32 32 L32 56 A24 24 0 0 1 15 49 Z M32 32 L8 32 A24 24 0 0 1 15 15 Z" fill="#d83943"/><circle cx="32" cy="32" r="10" fill="#e7b95d"/><circle cx="32" cy="32" r="4" fill="#75431d"/></g>');
-var cards=svg('<rect x="8" y="13" width="30" height="42" rx="4" fill="#e8b34d" transform="rotate(-12 23 34)"/><rect x="25" y="9" width="30" height="43" rx="4" fill="#fff" transform="rotate(10 40 30)"/><text x="31" y="37" font-size="23" fill="#d52b41">♥</text>');
-var dice=svg('<rect x="5" y="23" width="30" height="30" rx="6" fill="#f4d47b" transform="rotate(-12 20 38)"/><rect x="29" y="8" width="29" height="29" rx="6" fill="#fff" transform="rotate(12 43 22)"/><g fill="#a52d39"><circle cx="15" cy="32" r="3"/><circle cx="25" cy="44" r="3"/><circle cx="38" cy="16" r="3"/><circle cx="49" cy="28" r="3"/><circle cx="43" cy="22" r="3"/></g>');
-var fan=svg('<circle cx="23" cy="22" r="11" fill="#efb94c"/><circle cx="42" cy="22" r="11" fill="#d44b59"/><circle cx="23" cy="43" r="11" fill="#39a6cf"/><circle cx="42" cy="43" r="11" fill="#66bc76"/><g font-size="14" text-anchor="middle" fill="#fff" font-weight="bold"><text x="23" y="27">1</text><text x="42" y="27">2</text><text x="23" y="48">3</text><text x="42" y="48">4</text></g>');
-var last='',idx=0;
-function refresh(){var title=(name.textContent||'').trim();if(!title)return;var board=document.getElementById('board'),count=board?board.querySelectorAll('.cell').length:0;var selected=sig.querySelector('.fc.sel'),status=selected?selected.querySelector('.fcl'):null;var has=selected&&!!selected.querySelector('.fbb,.fnum');var state=has?'signal':'wait';if(status&&status.classList.contains('stop'))state='stop';if(!has&&sig.querySelector('.frt')&&/টানা.*ভুল/.test(sig.querySelector('.frt').textContent))state='loss';var key=title+'|'+state+'|'+count+'|'+(status?status.textContent:'');if(key===last)return;last=key;idx++;
-var t=title.toLowerCase(),art=cards;if(/roulette|রুলেট/.test(t))art=wheel;else if(/fan.?tan|ফ্যান/.test(t))art=fan;else if(/dice|sic.?bo|বাউ/.test(t))art=dice;
-var c=colors[(idx-1)%colors.length];scene.style.setProperty('--ca',c[0]);scene.style.setProperty('--cb',c[1]);$('adArt').innerHTML=art;$('adTitle').textContent=title;$('adMsg').textContent=state==='signal'?'সিগন্যাল দেখানো হচ্ছে। ফল নিশ্চিত নয়।':state==='loss'?'মন খারাপ করবেন না, একটু বিরতি নিন।':state==='stop'?'এই টেবিলে সতর্ক থাকুন।':messages[(idx-1)%messages.length];$('adFoot').textContent='✦ '+(state==='wait'?'রেজাল্ট পর্যবেক্ষণ চলছে':state==='loss'?'বিরতি নিন':state==='stop'?'সতর্কতা':'সিগন্যাল স্ট্যাটাস');}
-new MutationObserver(refresh).observe(sig,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(refresh).observe(name,{childList:true,subtree:true,characterData:true});window.addEventListener('hashchange',refresh);refresh();
-})();</script>
 
 <style id="rl-hide">#game.rl #waitScene{display:none!important}</style>
 <style id="road-readability-update">
@@ -3944,5 +3847,80 @@ function chk(){var x=location.hash.slice(1);if(window.G&&Object.prototype.hasOwn
 window.addEventListener('hashchange',chk);
 if(!document.getElementById('app').classList.contains('hide'))chk();
 })();</script>
+<style id="multi-window">
+/* Split Screen / Multi-Window: html.ws-h (height<=600), ws-x (<=420), ws-n (width<=340). Full screen is unchanged. */
+#mdl,#lock,#tgpop{overflow:auto}
+.ws-h #mdl,.ws-h #lock,.ws-h #tgpop{padding:8px;align-items:flex-start}
+.ws-h #mdl>*,.ws-h #lock>*,.ws-h #tgpop>*{margin:auto;max-width:100%}
+.ws-h .pr-sh{max-height:100%;padding-top:12px}
+.ws-h .card{padding:9px;margin-bottom:7px}
+.ws-h .hd{padding-top:6px!important;padding-bottom:6px!important;margin-bottom:7px}
+.ws-h .bnr{height:88px;margin-bottom:6px}
+.ws-h .bnr strong{font-size:20px}
+.ws-h .mq{height:30px!important;padding-top:3px!important;padding-bottom:3px!important}
+.ws-h .cats button{padding:5px 6px 4px;min-width:72px;font-size:12px}
+.ws-h .cats button svg{width:22px;height:22px}
+.ws-h .bnav button{flex-direction:row;justify-content:center;padding:6px 2px;font-size:12px}
+.ws-h .bnav svg{width:18px;height:18px}
+.ws-h .drw .dgh{padding-top:7px;padding-bottom:5px}
+.ws-h .board{zoom:.8}
+.ws-h #game.fan .board{zoom:.75}
+.ws-h #game.fan #road{min-height:132px}
+.ws-h #waitScene{padding:6px;margin:4px 0 6px}
+.ws-h #waitScene .adart{width:40px;height:40px}
+.ws-h #waitScene .adart svg{width:36px;height:36px}
+.ws-h .lbrand{margin:8px 0}
+.ws-h .lbrand svg{width:130px}
+.ws-h .lhd{height:38px;font-size:17px}
+.ws-h #login label{margin:8px 0 4px;font-size:14px}
+.ws-h #login #lform{padding-bottom:12px}
+.ws-h #login #lform input{height:40px}
+.ws-h #login #lform button.gold{height:42px;margin-top:12px;font-size:17px}
+.ws-h .fxt{padding:6px 14px;white-space:normal;width:max-content;max-width:92vw}
+.ws-x .bnr,.ws-x .mq{display:none!important}
+.ws-x .hd{position:static}
+.ws-x .board{zoom:.7}
+.ws-x #game.fan .board{zoom:.66}
+.ws-n .cats button{min-width:62px}
+.ws-n .card{padding:7px}
+.ws-n #login #lform{padding-left:12px;padding-right:12px}
+.ws-n #login .capb input{padding-right:150px}
+.ws-n #login .capb canvas{width:66px;right:44px}
+</style>
+<script>(function(){
+var r=document.documentElement,t;
+function size(){
+  var w=window.innerWidth,h=window.innerHeight,a=document.activeElement;
+  /* keyboard opening shrinks height: keep the layout while typing */
+  if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&w===size.w&&h<size.h)return;
+  size.w=w;size.h=h;
+  r.classList.toggle('ws-h',h<=600);
+  r.classList.toggle('ws-x',h<=420);
+  r.classList.toggle('ws-n',w<=340);
+}
+function later(){clearTimeout(t);t=setTimeout(size,80)}
+size();
+window.addEventListener('resize',later);
+window.addEventListener('orientationchange',later);
+document.addEventListener('visibilitychange',later);
+})();</script>
+<style id="sig-motion">
+#sig .fc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,#ffffff24 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:sgShine 3.2s linear infinite}
+#sig .fc{animation:sgGlow 2.4s ease-in-out infinite}
+#sig .fc>*{animation:sgIn .55s ease-out backwards}
+#sig .fc>:nth-child(2){animation:sgIn .55s .1s ease-out backwards,sgBeat 2s .7s ease-in-out infinite}
+#sig .fc>:nth-child(3){animation-delay:.2s}
+#sig .fc>:nth-child(n+4){animation-delay:.3s}
+@keyframes sgShine{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes sgGlow{50%{box-shadow:0 0 16px #ffc92866}}
+@keyframes sgIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes sgBeat{50%{transform:scale(1.08);filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){#sig .fc,#sig .fc>*,#sig .fc::after{animation:none!important}}
+</style>
+<style id="undo-back">
+#game #undo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0;padding:8px;border:1.5px solid #ffc928;border-radius:12px;background:#2a1d05;color:#ffd75a;font:inherit;font-weight:800;cursor:pointer}
+#game #undo b{font-size:22px;line-height:1}
+#game #undo:active{transform:scale(.97)}
+</style>
 </body>
 </html>
