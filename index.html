@@ -4704,7 +4704,8 @@ firebase.auth().onAuthStateChanged(function(user){
   ref=db.doc('chats/'+user.uid);$('spTicketMeta').textContent=me.u;$('spState').textContent='লাইভ';
   stop=ref.collection('messages').orderBy('at').onSnapshot(function(q){
    var box=$('spMessages');box.textContent='';show(!q.empty);
-   q.forEach(function(x){var m=x.data(),el=document.createElement('div');el.className='sp-msg '+(m.from==='user'?'user':'admin');el.textContent=m.text;
+   q.forEach(function(x){var m=x.data(),el=document.createElement('div');el.className='sp-msg '+(m.from==='user'?'user':'admin');el.textContent=m.img&&m.text==='📷 ছবি'?'':m.text;
+    if(/^data:image\//.test(m.img||'')){var im=document.createElement('img');im.src=m.img;im.onload=function(){box.scrollTop=box.scrollHeight};el.appendChild(im)}
     if(m.from==='admin'){var n=document.createElement('small');n.textContent='Admin';el.appendChild(n)}box.appendChild(el)});
    box.scrollTop=box.scrollHeight;
   },fail);
@@ -4719,8 +4720,23 @@ function send(text,input){
  .then(function(){input.value=''}).catch(function(){alert('মেসেজ যায়নি, আবার চেষ্টা করুন।')});
 }
 $('spForm').onsubmit=function(e){e.preventDefault();send($('spIssue').value,$('spIssue'))};
-$('spReplyForm').onsubmit=function(e){e.preventDefault();send($('spReply').value,$('spReply'))};
-$('spPhotoBtn').classList.add('hide');
+function shrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onerror=no;i.onload=function(){var max=1280,q=.8,c=document.createElement('canvas'),d;do{var k=Math.min(1,max/Math.max(i.width,i.height));c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.8;q=Math.max(.5,q-.07)}while(d.length>700000&&max>200);URL.revokeObjectURL(u);ok(d)};i.src=u})}
+var pic='',busy=false;
+function clearPic(){pic='';$('spPhotoInput').value='';$('spPhotoPreview').classList.add('hide')}
+$('spPhotoBtn').onclick=function(){$('spPhotoInput').click()};
+$('spPhotoRemove').onclick=clearPic;
+$('spPhotoInput').onchange=function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){pic=d;$('spPhotoThumb').src=d;$('spPhotoName').textContent='ছবি প্রস্তুত — ➤ চাপুন';$('spPhotoPreview').classList.remove('hide')}).catch(function(){clearPic();alert('এই ছবিটি খোলা যায়নি।')})};
+firebase.auth().onAuthStateChanged(clearPic);
+$('spReplyForm').onsubmit=function(e){e.preventDefault();
+ if(!pic){send($('spReply').value,$('spReply'));return}
+ if(!ref){alert('লাইভ চ্যাট সংযুক্ত হয়নি।');return}
+ if(busy)return;busy=true;
+ var t=$('spReply').value.trim()||'📷 ছবি',img=pic,r=ref;
+ r.set({u:me.u,ph:me.ph,last:t.slice(0,80),at:ts(),unread:true},{merge:true})
+ .then(function(){return r.collection('messages').add({from:'user',text:t,img:img,at:ts()})})
+ .then(function(){busy=false;$('spReply').value='';clearPic()})
+ .catch(function(e){busy=false;alert('ছবি যায়নি ('+((e&&e.code)||'সমস্যা')+')')});
+};
 })();
 </script>
 
