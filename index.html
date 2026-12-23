@@ -4739,7 +4739,7 @@ function down(){box.scrollTop=box.scrollHeight}
 function render(){
  box.textContent='';if(!ref)return;
  bubble({from:'bot',text:(cfg['greeting_'+lang]||L().greet)+'\n'+L().pick,at:msgs[0]&&msgs[0].at});
- msgs.forEach(bubble);down();
+ msgs.concat(get('aw-local-'+uid)||[]).sort(function(a,b){return (ms(a.at)||Date.now())-(ms(b.at)||Date.now())}).forEach(bubble);down();
 }
 function btn(text,fn){var b=el('button',text);b.type='button';b.onclick=fn;$('spQuick').appendChild(b)}
 function actions(list){
@@ -4769,7 +4769,8 @@ function send(text,img,extra){
  var t=ensureTicket(),head_=Object.assign({u:me.u,ph:me.ph,last:text.slice(0,80),at:stamp(),unread:true,lang:lang},t,extra||{});
  var data={from:'user',text:text,at:stamp(),t:head_.ticket||chat.ticket};if(img)data.img=img;
  Object.assign(chat,t,extra||{});
- return ref.set(head_,{merge:true}).then(function(){return ref.collection('messages').add(data)})
+ var r=ref;
+ return saveHead(r,head_).then(function(){return saveMsg(r,data)})
  .then(function(){note('');push()}).catch(function(e){fail(e);throw e});
 }
 /* push.js শুধু মূল অ্যাকাউন্টের টোকেন পাঠায়, তাই guest হলে guest টোকেন দিয়ে পাঠানো হয় */
@@ -4779,7 +4780,17 @@ function push(){
   if(window.PUSH_WORKER)sapp.auth().currentUser.getIdToken().then(function(t){return fetch(PUSH_WORKER+'/send',{method:'POST',body:JSON.stringify({to:'',idToken:t}),keepalive:true})}).then(function(r){if(!r.ok)console.warn('push',r.status)}).catch(console.warn);
  }catch(e){console.warn(e)}
 }
-function bot(text){return ref.collection('messages').add({from:'bot',text:text,at:stamp(),t:chat.ticket||''}).catch(fail)}
+/* পুরনো rules যদি বাড়তি ঘর বা অটো রিপ্লাই সেভ করতে না দেয়, তবু চ্যাট যেন চলে */
+function denied(e){return e&&e.code==='permission-denied'}
+function bot(text){
+ var r=ref,id=uid;
+ return r.collection('messages').add({from:'bot',text:text,at:stamp(),t:chat.ticket||''}).catch(function(e){
+  if(!denied(e))return fail(e);
+  var a=get('aw-local-'+id)||[];a.push({from:'bot',text:text,at:Date.now()});put('aw-local-'+id,a.slice(-30));note('');render();
+ });
+}
+function saveHead(r,h){return r.set(h,{merge:true}).catch(function(e){if(!denied(e))throw e;return r.set({u:h.u,ph:h.ph,last:h.last||'',at:stamp(),unread:true},{merge:true})})}
+function saveMsg(r,d){return r.collection('messages').add(d).catch(function(e){if(!denied(e))throw e;var x=Object.assign({},d);delete x.t;return r.collection('messages').add(x)})}
 var tapAt=0;
 function tap(){if(Date.now()-tapAt<900)return false;tapAt=Date.now();return true}
 function ask(r){
@@ -4838,7 +4849,7 @@ $('spForm').onsubmit=function(e){
   uid=c.uid;sapp=c.app;db=c.app.firestore();var r=db.doc('chats/'+uid);
   return r.get().then(function(d){
    chat=d.exists?d.data():{};me={u:n,ph:ph};var t=ensureTicket();
-   return r.set(Object.assign({u:n,ph:ph,lang:lang},t,t.ticket?{at:stamp(),last:'টিকেট খোলা হয়েছে',unread:true}:{}),{merge:true}).then(function(){
+   return saveHead(r,Object.assign({u:n,ph:ph,lang:lang},t,t.ticket?{at:stamp(),last:'টিকেট খোলা হয়েছে',unread:true}:{})).then(function(){
     Object.assign(chat,t);ref=r;$('spForm').classList.add('hide');$('spChat').classList.remove('hide');$('scMenuBtn').classList.remove('hide');listen();words();
    });
   });
@@ -4858,7 +4869,7 @@ $('spReplyForm').onsubmit=function(e){
  e.preventDefault();var t=$('spReply').value.trim(),img=pic;if(busy||!ref||(!t&&!img))return;busy=true;var isC=complain&&t;
  send(t||'📷 ছবি',img).then(function(){
   $('spReply').value='';clearPic();
-  if(isC){complain=false;return db.collection('complaints').add({uid:uid,ticket:chat.ticket,u:me.u,ph:me.ph,text:t,status:'open',at:stamp()}).then(function(){return bot(L().gotC)})}
+  if(isC){complain=false;return db.collection('complaints').add({uid:uid,ticket:chat.ticket,u:me.u,ph:me.ph,text:t,status:'open',at:stamp()}).catch(function(e){if(!denied(e))throw e}).then(function(){return bot(L().gotC)})}
  }).catch(fail).then(function(){busy=false});
 };
 function prefill(){var g=get('aw-support')||{},a=get('pattern-ai-acct')||{},logged=!$('app').classList.contains('hide');$('spUser').value=g.n||(logged&&a.u)||'';$('spPhone').value=g.ph||(logged&&a.ph)||''}
