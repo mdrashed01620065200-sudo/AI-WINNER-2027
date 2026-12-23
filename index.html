@@ -1530,7 +1530,7 @@ body.pr-open{overflow:hidden}
     <input type="file" id="spPhotoInput" accept="image/*" hidden>
     <div class="muted" style="text-align:center;margin:8px 0">আপনার সাপোর্ট কথোপকথন</div>
   </div>
-  <div class="warn" style="margin-bottom:14px">এখনো Cloud Database ও Admin App সংযুক্ত হয়নি। Realtime চ্যাট এবং Admin-প্রদত্ত Activation Code যাচাই চালু করতে নিরাপদ Backend/API সংযোগ প্রয়োজন।</div>
+  <div class="warn hide" id="spNotice" style="margin-bottom:14px"></div>
 </section>
 
 <section id="guide" class="hide">
@@ -4686,24 +4686,34 @@ $('openSupport').onclick=go;$('homeSupport').onclick=go;
 $('spBack').onclick=function(){location.hash='settings'};
 if(!window.CLOUD){$('spForm').onsubmit=function(e){e.preventDefault();alert('লাইভ সার্ভার এখনো সংযুক্ত হয়নি।')};return}
 var db=firebase.firestore(),ts=firebase.firestore.FieldValue.serverTimestamp;
-$('spUser').readOnly=$('spPhone').readOnly=true;
+function note(t){var n=$('spNotice');n.textContent=t||'';n.classList.toggle('hide',!t)}
+function lock(on){$('spUser').readOnly=$('spPhone').readOnly=on}
 function show(chat){$('spIntro').classList.toggle('hide',chat);$('spChat').classList.toggle('hide',!chat)}
 firebase.auth().onAuthStateChanged(function(user){
  if(stop)stop();stop=me=ref=null;$('spMessages').textContent='';show(false);
- if(!user)return;
- db.doc('users/'+user.uid).get().then(function(d){
-  me=d.data();if(!me)return;$('spUser').value=me.u;$('spPhone').value=me.ph;
+ lock(false);
+ if(!user){note('লাইভ চ্যাট চালু করতে একবার লগ আউট করে আবার ইউজারনেম ও পাসওয়ার্ড দিয়ে লগ ইন করুন।');return}
+ note('');
+ var doc=db.doc('users/'+user.uid);
+ doc.get().then(function(d){
+  if(d.exists)return d.data();
+  var p={u:user.email.split('@')[0],ph:''};try{p.ph=JSON.parse(localStorage.getItem('pattern-ai-acct')).ph||''}catch(e){};
+  return doc.set(p).then(function(){return p});
+ }).then(function(p){
+  me=p;lock(true);$('spUser').value=me.u;$('spPhone').value=me.ph;
   ref=db.doc('chats/'+user.uid);$('spTicketMeta').textContent=me.u;$('spState').textContent='লাইভ';
   stop=ref.collection('messages').orderBy('at').onSnapshot(function(q){
    var box=$('spMessages');box.textContent='';show(!q.empty);
    q.forEach(function(x){var m=x.data(),el=document.createElement('div');el.className='sp-msg '+(m.from==='user'?'user':'admin');el.textContent=m.text;
     if(m.from==='admin'){var n=document.createElement('small');n.textContent='Admin';el.appendChild(n)}box.appendChild(el)});
    box.scrollTop=box.scrollHeight;
-  });
- });
+  },fail);
+ }).catch(fail);
 });
+function fail(e){note('সার্ভারের সঙ্গে সংযোগ হয়নি ('+((e&&e.code)||'অজানা সমস্যা')+')।')}
 function send(text,input){
- text=text.trim();if(!text||!ref)return;
+ text=text.trim();if(!text)return;
+ if(!ref){alert('লাইভ চ্যাট সংযুক্ত হয়নি। লগ আউট করে আবার লগ ইন করুন।');return}
  ref.set({u:me.u,ph:me.ph,last:text.slice(0,80),at:ts(),unread:true},{merge:true})
  .then(function(){return ref.collection('messages').add({from:'user',text:text,at:ts()})})
  .then(function(){input.value=''}).catch(function(){alert('মেসেজ যায়নি, আবার চেষ্টা করুন।')});
