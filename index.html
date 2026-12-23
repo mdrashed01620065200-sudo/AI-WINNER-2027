@@ -1383,14 +1383,34 @@ body.pr-open{overflow:hidden}
 #menu button.gc.gx.gx[data-id="evo_xxxrou"] b,#menu button.gc.gx.gx[data-id="evo_speedsic"] b,#menu button.gc.gx.gx[data-id="evo_goldbac"] b{font-size:9.5px;right:24%}
 </style>
 <style>
-/* live support overlay (login page ও অ্যাপ দুই জায়গা থেকেই খোলে) */
-#support{position:fixed;inset:0;z-index:9000;overflow:auto;background:#0b0626;color:#fff;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#support .sp-wrap{max-width:560px;margin:0 auto;padding:12px}
-#support .sp-chatbox{height:44vh;min-height:220px;overflow:auto;display:flex;flex-direction:column}
-#support .sp-quick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
-#support .sp-quick button{width:auto;margin:0;padding:8px 12px;border-radius:20px;border:1px solid #d9a21b;background:#1d1050;color:#ffd66b;font:inherit;font-size:13px;cursor:pointer}
-#support .sp-msg{white-space:pre-wrap;overflow-wrap:anywhere}
+#support{position:fixed;inset:0;z-index:9000;background:radial-gradient(120% 50% at 50% 0,#142a63,#070d1f 65%);color:#eef3ff;overflow:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#support .hide{display:none!important}
+#support .awsp{max-width:680px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:8px 10px}
+#support button{font:inherit;cursor:pointer;width:auto;margin:0;transition:transform .12s,filter .12s}#support button:active{transform:scale(.96)}
+#support input{font:inherit;font-size:16px;color:#fff;background:#0d1836;border:1px solid #2b4486;border-radius:12px;padding:12px;min-width:0;margin:0}
+.sc-top{display:flex;gap:9px;align-items:center;padding:6px 0 10px;border-bottom:1px solid #223766}
+.sc-top button{background:#10204a;border:1px solid #c9992e;color:#ffd66b;border-radius:10px;padding:7px 11px}
+.sc-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe28a,#c98f16)}
+.sc-ttl{flex:1;min-width:0}.sc-ttl b{display:block}.sc-ttl small{color:#9fb2df}.sc-ttl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7a849f;margin-right:5px}.sc-ttl small.on i{background:#2fd47a;box-shadow:0 0 8px #2fd47a}
+.sc-note{background:#3a2a10;border:1px solid #c9992e;border-radius:10px;padding:9px;margin-top:8px;font-size:14px}
+.sc-welcome{display:flex;flex-direction:column;gap:8px;background:#0f1b3d;border:1px solid #2b4486;border-radius:18px;padding:18px;margin-top:14px;text-align:center;animation:scIn .3s ease}
+.sc-welcome label{text-align:left;color:#ffd66b;font-size:14px}.sc-logo{font-size:42px}.sc-welcome h2{margin:0;font-size:21px;color:#fff;justify-content:center;text-align:center}.sc-welcome p{margin:0;color:#9fb2df}
+#support .sc-gold{background:linear-gradient(90deg,#ffdc73,#d99a1b);color:#1a1204;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:8px}
+#spChat{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.sc-ticket{display:flex;justify-content:space-between;font-size:12px;color:#9fb2df;padding-top:6px}#scStatus{color:#ffd66b}
+#spMessages{flex:1;min-height:140px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}
+#support .m{max-width:84%;padding:9px 12px;border-radius:16px 16px 16px 4px;background:#142452;border:1px solid #2b4486;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start;animation:scIn .22s ease}
+#support .m.me{align-self:flex-end;background:linear-gradient(135deg,#2355c9,#1a3f9b);border-color:#3f73ea;border-radius:16px 16px 4px 16px}
+.m img{display:block;max-width:100%;max-height:220px;border-radius:9px}.m small{display:block;text-align:right;font-size:10px;opacity:.7;margin-top:3px}
+#scTyping i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#ffd66b;animation:scDot 1s infinite}#scTyping i:nth-child(2){animation-delay:.15s}#scTyping i:nth-child(3){animation-delay:.3s}
+#spQuick{display:flex;flex-wrap:wrap;gap:6px;max-height:27vh;overflow:auto}
+#support #spQuick button{background:#10204a;border:1px solid #c9992e;color:#ffe29a;border-radius:20px;padding:7px 12px;font-size:13px}
+#spReplyForm{display:flex;gap:6px}#spReply{flex:1}#spReplyForm button{background:#10204a;border:1px solid #2b4486;color:#fff;border-radius:12px;padding:0 14px}#spReplyForm button[type=submit]{background:#e0a92c;color:#1a1204;border:0}
+#spPhotoPreview img{height:56px;border-radius:8px;vertical-align:middle}
+#scRate{text-align:center}#support #scRate button{background:none;border:0;font-size:28px;color:#ffd66b;padding:0 4px}
+.sc-safe{color:#7f92bf;text-align:center;font-size:11px}
 #loginSupport{display:block;width:100%;height:48px;margin:16px 0 0;border-radius:8px;border:1.5px solid #ffc928;background:transparent;color:#ffc928;font:inherit;font-size:17px;cursor:pointer}
+@keyframes scIn{from{opacity:0;transform:translateY(8px)}}@keyframes scDot{50%{transform:translateY(-5px)}}
 </style>
 </head>
 <body class="mm">
@@ -1510,33 +1530,26 @@ body.pr-open{overflow:hidden}
 </section>
 
 <section id="support" class="hide">
-  <div class="sp-wrap">
-  <h1><button type="button" class="back" id="spBack" aria-label="ফিরুন">←</button><span>AI WINNER লাইভ সাপোর্ট</span></h1>
-  <div id="spIntro">
-    <div class="card sp-hero"><div class="sp-avatar">✦</div><h2 style="justify-content:center;margin:5px 0">Admin Support Team</h2><div class="muted" style="text-align:center">আপনার সমস্যার সমাধানে আমরা সাহায্য করব</div><div class="sp-status"><i></i> লাইভ চ্যাট শুরু করতে তথ্য দিন</div></div>
-    <form class="card" id="spForm">
-      <label class="sp-label" for="spUser">আপনার নাম</label><input class="sp-input" id="spUser" maxlength="40" autocomplete="name" placeholder="আপনার নাম লিখুন" required>
-      <label class="sp-label" for="spPhone">মোবাইল নম্বর</label><input class="sp-input" id="spPhone" type="tel" inputmode="tel" maxlength="14" placeholder="যেমন: 01XXXXXXXXX" required>
-      <button class="pri" id="spStart" type="submit" style="margin-top:14px">সাবমিট</button>
-    </form>
-  </div>
-  <div id="spChat" class="hide">
-    <div class="card"><div class="sp-chathead"><div><b>Admin Support</b><div class="muted" id="spTicketMeta"></div></div><span class="sp-wait" id="spState">লাইভ</span></div></div>
-    <div class="card sp-chatbox" id="spMessages" aria-live="polite"></div>
-    <div class="sp-quick" id="spQuick">
-      <button type="button" data-q="acc">আমি অ্যাকাউন্ট ব্যবহার করতে পারছি না</button>
-      <button type="button" data-q="pw">পাসওয়ার্ড ভুলে গেছি</button>
-      <button type="button" data-q="user">ইউজারনেম ভুলে গেছি</button>
-      <button type="button" data-q="admin">অ্যাডমিনের সাথে কথা বলতে চাই</button>
-      <button type="button" data-q="agent">লাইভ চ্যাটে এজেন্টের সাথে কথা বলতে চাই</button>
-    </div>
-    <div id="spPhotoPreview" class="sp-photo-preview hide"><img id="spPhotoThumb" alt="ছবির প্রিভিউ"><span id="spPhotoName" class="muted">ছবি প্রস্তুত</span><button type="button" id="spPhotoRemove" aria-label="ছবি সরান">×</button></div>
-    <form class="sp-compose" id="spReplyForm"><button type="button" class="sp-photo-btn" id="spPhotoBtn" aria-label="ছবি নির্বাচন করুন" title="ছবি পাঠান">📷</button><input id="spReply" placeholder="এখানে মেসেজ লিখুন..." maxlength="1000" autocomplete="off"><button type="submit" aria-label="পাঠান">➤</button></form>
-    <input type="file" id="spPhotoInput" accept="image/*" hidden>
-    <div class="sp-photo-note">স্ক্রিনশট পাঠাতে 📷 চাপুন। পাসওয়ার্ড বা কোনো গোপন কোড চ্যাটে লিখবেন না।</div>
-  </div>
-  <div class="warn hide" id="spNotice" role="alert" style="margin-bottom:14px"></div>
-  </div>
+<div class="awsp">
+ <header class="sc-top"><button type="button" id="spBack" aria-label="ফিরুন">←</button><div class="sc-av">🎧</div><div class="sc-ttl"><b id="scAgent">Live Support</b><small id="scOnline"><i></i><span></span></small></div><button type="button" id="scMenuBtn" class="hide" aria-label="মেনু">☰</button><button type="button" id="scLang">EN</button></header>
+ <div id="spNotice" class="sc-note hide" role="alert"></div>
+ <form id="spForm" class="sc-welcome">
+  <div class="sc-logo">💬</div><h2 data-t="welcome"></h2><p data-t="sub"></p>
+  <label for="spUser" data-t="name"></label><input id="spUser" maxlength="40" autocomplete="name">
+  <label for="spPhone" data-t="phone"></label><input id="spPhone" type="tel" inputmode="tel" maxlength="16" placeholder="01XXXXXXXXX">
+  <button class="sc-gold" id="spStart" type="submit" data-t="start"></button>
+ </form>
+ <div id="spChat" class="hide">
+  <div class="sc-ticket"><span id="spTicketMeta"></span><span id="scStatus"></span></div>
+  <div id="spMessages" aria-live="polite"></div>
+  <div id="scTyping" class="hide"><i></i><i></i><i></i></div>
+  <div id="spQuick"></div>
+  <div id="scRate" class="hide"><span data-t="rate"></span><div></div></div>
+  <div id="spPhotoPreview" class="hide"><img id="spPhotoThumb" alt=""><button type="button" id="spPhotoRemove">×</button></div>
+  <form id="spReplyForm"><button type="button" id="spPhotoBtn" aria-label="ছবি">📎</button><input id="spReply" maxlength="1000" autocomplete="off"><button type="submit" aria-label="পাঠান">➤</button></form>
+  <input type="file" id="spPhotoInput" accept="image/*" hidden><small class="sc-safe" data-t="safe"></small>
+ </div>
+</div>
 </section>
 
 <section id="guide" class="hide">
@@ -4686,102 +4699,180 @@ sync();
 <script>
 /* ===== Live chat (Firebase) ===== */
 (function(){
-var $=function(i){return document.getElementById(i)},box=$('spMessages'),db=null,ref=null,stop=null,me=null,bot={},msgs=[],pic='',busy=false,starting=false;
-document.body.appendChild($('support'));
-var REPLY={
- acc:'আপনার অ্যাকাউন্টে সমস্যা হওয়ায় দুঃখিত। প্রথমে দেখুন:\n১) ইন্টারনেট চালু আছে কি না\n২) ইউজারনেম ও পাসওয়ার্ড ঠিকভাবে লিখেছেন কি না\n৩) বারবার ভুল হলে ১ মিনিট অপেক্ষা করে আবার চেষ্টা করুন\n\nতাও না হলে আপনার ইউজারনেম ও কী লেখা দেখাচ্ছে তা এখানে লিখুন বা স্ক্রিনশট পাঠান।',
- pw:'পাসওয়ার্ড ভুলে গেলে আপনার ইউজারনেম এবং রেজিস্ট্রেশনের মোবাইল নম্বর এখানে লিখে পাঠান। Admin যাচাই করে পরের ধাপ জানাবেন।\n\nপুরনো বা নতুন কোনো পাসওয়ার্ড চ্যাটে লিখবেন না।',
- user:'ইউজারনেম ভুলে গেলে রেজিস্ট্রেশনের সময় যে মোবাইল নম্বর দিয়েছিলেন সেটি এখানে লিখে পাঠান। Admin যাচাই করে আপনাকে জানাবেন।',
- admin:'আপনার অনুরোধ Admin-এর কাছে পাঠানো হয়েছে। অনুগ্রহ করে অপেক্ষা করুন।\n\nজরুরি হলে Telegram-এ যোগাযোগ করুন: @qsmarufa',
- agent:'লাইভ এজেন্টের জন্য আপনার অনুরোধ পাঠানো হয়েছে। এজেন্ট অনলাইনে এলে এখানেই উত্তর দেবেন। ততক্ষণে আপনার সমস্যাটি বিস্তারিত লিখে রাখুন।'
-};
-function note(t){var n=$('spNotice');n.textContent=t||'';n.classList.toggle('hide',!t)}
-function view(chat){$('spIntro').classList.toggle('hide',chat);$('spChat').classList.toggle('hide',!chat)}
-function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
-function reset(){if(stop)stop();stop=ref=me=db=null;msgs=[];box.textContent='';clearPic();note('');view(false)}
-function prefill(){
-  var g=store('aw-support')||{},a=store('pattern-ai-acct')||{},logged=!$('app').classList.contains('hide');
-  $('spUser').value=g.n||(logged&&a.u)||'';$('spPhone').value=g.ph||(logged&&a.ph)||'';
+var $=function(i){return document.getElementById(i)},root=$('support'),box=$('spMessages');
+document.body.appendChild(root);
+var DEF=[{"id":"d01","cat":"account","order":1,"on":true,"q_en":"Cannot Login","q_bn":"লগইন করতে পারছি না","a_en":"Check your internet, then type your username and password carefully. After several wrong tries wait 1 minute. If it still fails, send your username and the error text.","a_bn":"ইন্টারনেট পরীক্ষা করে ইউজারনেম ও পাসওয়ার্ড সাবধানে লিখুন। কয়েকবার ভুল হলে ১ মিনিট অপেক্ষা করুন। তাও না হলে ইউজারনেম ও কী লেখা দেখাচ্ছে তা পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d02","cat":"account","order":2,"on":true,"q_en":"Forgot Password","q_bn":"পাসওয়ার্ড ভুলে গেছি","a_en":"Send your username and registered mobile number. An admin will verify you and explain the next step. Never write any password here.","a_bn":"আপনার ইউজারনেম ও রেজিস্ট্রেশনের মোবাইল নম্বর পাঠান। Admin যাচাই করে পরের ধাপ জানাবেন। কোনো পাসওয়ার্ড এখানে লিখবেন না।","next":["agent","admin","complaint","menu"]},{"id":"d03","cat":"account","order":3,"on":true,"q_en":"Forgot Username","q_bn":"ইউজারনেম ভুলে গেছি","a_en":"Send the mobile number you registered with. An admin will verify you and reply.","a_bn":"রেজিস্ট্রেশনের মোবাইল নম্বরটি পাঠান। Admin যাচাই করে জানাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d04","cat":"account","order":4,"on":true,"q_en":"Create New Account","q_bn":"নতুন অ্যাকাউন্ট খুলতে চাই","a_en":"On the login page open Register, choose a username and password, enter your mobile number and the verification code, then press Submit.","a_bn":"লগইন পেজে রেজিস্ট্রেশন খুলুন, ইউজারনেম, পাসওয়ার্ড, মোবাইল নম্বর ও ভেরিফিকেশন কোড দিয়ে সাবমিট করুন।","next":["agent","admin","complaint","menu"]},{"id":"d05","cat":"account","order":5,"on":true,"q_en":"Account Blocked","q_bn":"অ্যাকাউন্ট ব্লক হয়েছে","a_en":"Send your username and what message you see. An admin needs to review it.","a_bn":"ইউজারনেম ও কী মেসেজ দেখাচ্ছে তা পাঠান। Admin যাচাই করবেন।","next":["agent","admin","complaint","menu"]},{"id":"d06","cat":"account","order":6,"on":true,"q_en":"Account Verification","q_bn":"অ্যাকাউন্ট ভেরিফিকেশন","a_en":"Send your username. An admin will tell you what is needed. Do not send any OTP or PIN.","a_bn":"ইউজারনেম পাঠান। কী লাগবে Admin জানাবেন। কোনো OTP বা PIN পাঠাবেন না।","next":["agent","admin","complaint","menu"]},{"id":"d07","cat":"account","order":7,"on":true,"q_en":"Change Mobile Number","q_bn":"মোবাইল নম্বর বদলাতে চাই","a_en":"Send your username, old number and new number. An admin will verify before changing.","a_bn":"ইউজারনেম, পুরনো ও নতুন নম্বর পাঠান। Admin যাচাই করে বদলাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d08","cat":"account","order":8,"on":true,"q_en":"Other Account Issues","q_bn":"অ্যাকাউন্টের অন্য সমস্যা","a_en":"Describe the problem in a message.","a_bn":"সমস্যাটি লিখে পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d09","cat":"deposit","order":9,"on":true,"q_en":"Deposit Failed","q_bn":"ডিপোজিট ব্যর্থ হয়েছে","a_en":"Send the amount, method, time and transaction ID. Never send your PIN or OTP.","a_bn":"টাকার পরিমাণ, মাধ্যম, সময় ও Transaction ID পাঠান। PIN বা OTP পাঠাবেন না।","next":["agent","admin","complaint","menu"]},{"id":"d10","cat":"deposit","order":10,"on":true,"q_en":"Deposit Pending","q_bn":"ডিপোজিট পেন্ডিং","a_en":"Send the amount, time and transaction ID so it can be checked.","a_bn":"যাচাইয়ের জন্য পরিমাণ, সময় ও Transaction ID পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d11","cat":"deposit","order":11,"on":true,"q_en":"Money Not Added","q_bn":"টাকা যোগ হয়নি","a_en":"Send the transaction ID and a screenshot of the payment. Hide private details first.","a_bn":"Transaction ID ও পেমেন্টের স্ক্রিনশট পাঠান। গোপন তথ্য ঢেকে নিন।","next":["agent","admin","complaint","menu"]},{"id":"d12","cat":"deposit","order":12,"on":true,"q_en":"Wrong Transaction","q_bn":"ভুল ট্রানজেকশন","a_en":"Send the transaction ID, amount and the number you sent to. An agent will check.","a_bn":"Transaction ID, পরিমাণ ও যে নম্বরে পাঠিয়েছেন তা দিন। এজেন্ট দেখবেন।","next":["agent","admin","complaint","menu"]},{"id":"d13","cat":"deposit","order":13,"on":true,"q_en":"Deposit History","q_bn":"ডিপোজিট হিস্ট্রি","a_en":"Tell us the dates you need and an agent will check.","a_bn":"কোন তারিখের হিস্ট্রি লাগবে জানান, এজেন্ট দেখে জানাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d14","cat":"deposit","order":14,"on":true,"q_en":"Other Deposit Issues","q_bn":"ডিপোজিটের অন্য সমস্যা","a_en":"Describe the problem in a message.","a_bn":"সমস্যাটি লিখে পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d15","cat":"withdraw","order":15,"on":true,"q_en":"Withdraw Failed","q_bn":"উইথড্র ব্যর্থ হয়েছে","a_en":"Send the amount, method and time of the request. Never send your PIN or OTP.","a_bn":"পরিমাণ, মাধ্যম ও রিকোয়েস্টের সময় পাঠান। PIN বা OTP পাঠাবেন না।","next":["agent","admin","complaint","menu"]},{"id":"d16","cat":"withdraw","order":16,"on":true,"q_en":"Withdraw Pending","q_bn":"উইথড্র পেন্ডিং","a_en":"Send the amount and request time so an agent can check the status.","a_bn":"পরিমাণ ও সময় পাঠান, এজেন্ট অবস্থা দেখবেন।","next":["agent","admin","complaint","menu"]},{"id":"d17","cat":"withdraw","order":17,"on":true,"q_en":"Money Not Received","q_bn":"টাকা পাইনি","a_en":"Send the amount, time, receiving method and any transaction ID.","a_bn":"পরিমাণ, সময়, মাধ্যম ও Transaction ID থাকলে পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d18","cat":"withdraw","order":18,"on":true,"q_en":"Cancel Withdraw","q_bn":"উইথড্র বাতিল করতে চাই","a_en":"Send the amount and time. An agent will confirm whether it can still be cancelled.","a_bn":"পরিমাণ ও সময় পাঠান। বাতিল করা যাবে কি না এজেন্ট জানাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d19","cat":"withdraw","order":19,"on":true,"q_en":"Withdraw Limit","q_bn":"উইথড্র লিমিট","a_en":"An agent will tell you the current limit for your account.","a_bn":"আপনার অ্যাকাউন্টের বর্তমান লিমিট এজেন্ট জানাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d20","cat":"withdraw","order":20,"on":true,"q_en":"Other Withdraw Issues","q_bn":"উইথড্রর অন্য সমস্যা","a_en":"Describe the problem in a message.","a_bn":"সমস্যাটি লিখে পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d21","cat":"bonus","order":21,"on":true,"q_en":"Bonus Not Received","q_bn":"বোনাস পাইনি","a_en":"Send your username and the offer name.","a_bn":"ইউজারনেম ও অফারের নাম পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d22","cat":"bonus","order":22,"on":true,"q_en":"How to Use Bonus","q_bn":"বোনাস কীভাবে ব্যবহার করব","a_en":"Tell us which bonus you have and an agent will explain it.","a_bn":"কোন বোনাস পেয়েছেন জানান, এজেন্ট বুঝিয়ে দেবেন।","next":["agent","admin","complaint","menu"]},{"id":"d23","cat":"bonus","order":23,"on":true,"q_en":"Bonus Terms","q_bn":"বোনাসের শর্ত","a_en":"Terms depend on the offer. An agent will send the terms for yours.","a_bn":"শর্ত অফার অনুযায়ী আলাদা। এজেন্ট আপনার অফারের শর্ত জানাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d24","cat":"bonus","order":24,"on":true,"q_en":"Referral Bonus","q_bn":"রেফারেল বোনাস","a_en":"Send your username and the referred username.","a_bn":"আপনার ও রেফার করা ব্যক্তির ইউজারনেম পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d25","cat":"bonus","order":25,"on":true,"q_en":"Promo Code Problem","q_bn":"প্রোমো কোডে সমস্যা","a_en":"Send the promo code and the message you see.","a_bn":"প্রোমো কোড ও কী মেসেজ দেখাচ্ছে তা পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d26","cat":"bonus","order":26,"on":true,"q_en":"Current Offers","q_bn":"বর্তমান অফার","a_en":"An agent will tell you the offers available now.","a_bn":"এখন কী অফার আছে তা এজেন্ট জানাবেন।","next":["agent","admin","complaint","menu"]},{"id":"d27","cat":"game","order":27,"on":true,"q_en":"Game Not Opening","q_bn":"গেম খুলছে না","a_en":"Close and reopen the app and check your internet. If it continues, send the game name.","a_bn":"অ্যাপ বন্ধ করে আবার খুলুন, ইন্টারনেট দেখুন। না হলে গেমের নাম পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d28","cat":"game","order":28,"on":true,"q_en":"Game Technical Problem","q_bn":"গেমে টেকনিক্যাল সমস্যা","a_en":"Send the game name, what happened and a screenshot.","a_bn":"গেমের নাম, কী হয়েছে ও স্ক্রিনশট পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d29","cat":"game","order":29,"on":true,"q_en":"Balance Not Updated","q_bn":"ব্যালেন্স আপডেট হয়নি","a_en":"Reopen the app. If the balance is still wrong, send the game name, time and a screenshot.","a_bn":"অ্যাপ আবার খুলুন। তাও ভুল থাকলে গেমের নাম, সময় ও স্ক্রিনশট পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d30","cat":"game","order":30,"on":true,"q_en":"Game History","q_bn":"গেম হিস্ট্রি","a_en":"Open History inside the game table to see saved results.","a_bn":"গেমের টেবিলে History খুলে সেভ করা ফল দেখুন।","next":["agent","admin","complaint","menu"]},{"id":"d31","cat":"game","order":31,"on":true,"q_en":"Other Game Issues","q_bn":"গেমের অন্য সমস্যা","a_en":"Describe the problem in a message.","a_bn":"সমস্যাটি লিখে পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d32","cat":"app","order":32,"on":true,"q_en":"App Not Working","q_bn":"অ্যাপ কাজ করছে না","a_en":"Restart your phone and reopen the app. If it continues, send your phone model and a screenshot.","a_bn":"ফোন রিস্টার্ট করে অ্যাপ খুলুন। না হলে ফোনের মডেল ও স্ক্রিনশট পাঠান।","next":["agent","admin","complaint","menu"]},{"id":"d33","cat":"app","order":33,"on":true,"q_en":"App Loading Problem","q_bn":"অ্যাপ লোড হচ্ছে না","a_en":"Check your internet connection, then close and reopen the app.","a_bn":"ইন্টারনেট দেখে অ্যাপ বন্ধ করে আবার খুলুন।","next":["agent","admin","complaint","menu"]},{"id":"d34","cat":"app","order":34,"on":true,"q_en":"Notification Problem","q_bn":"নোটিফিকেশন সমস্যা","a_en":"Allow notifications for the app or browser in your phone settings.","a_bn":"ফোনের সেটিংসে অ্যাপ বা ব্রাউজারের নোটিফিকেশন চালু করুন।","next":["agent","admin","complaint","menu"]},{"id":"d35","cat":"app","order":35,"on":true,"q_en":"Other Issues","q_bn":"অন্য সমস্যা","a_en":"Describe the problem in a message.","a_bn":"সমস্যাটি লিখে পাঠান।","next":["agent","admin","complaint","menu"]}];
+var T={bn:{welcome:'লাইভ সাপোর্টে স্বাগতম',sub:'চ্যাট শুরু করতে আপনার তথ্য দিন',name:'আপনার নাম লিখুন',phone:'মোবাইল নম্বর লিখুন',start:'লাইভ চ্যাট শুরু করুন',safe:'পাসওয়ার্ড, OTP বা PIN কখনো পাঠাবেন না। আমরা কখনো চাই না।',rate:'আমাদের সেবা কেমন লাগল?',online:'অনলাইন',offline:'অফলাইন',type:'মেসেজ লিখুন…',needName:'আপনার নাম লিখুন।',needPhone:'সঠিক বাংলাদেশি মোবাইল নম্বর দিন।',agent:'লাইভ এজেন্টের সাথে কথা বলুন',admin:'অ্যাডমিনের সাথে কথা বলুন',menu:'মেইন মেনু',complaint:'অভিযোগ জমা দিন',faq:'সাধারণ প্রশ্ন (FAQ)',askC:'আপনার অভিযোগটি বিস্তারিত লিখে পাঠান।',gotC:'আপনার অভিযোগ জমা হয়েছে।',qA:'আপনি এজেন্টের অপেক্ষার তালিকায় যুক্ত হয়েছেন।',qD:'আপনার অনুরোধ Admin-এর তালিকায় গেছে। অনুগ্রহ করে অপেক্ষা করুন।',off:'এখন কেউ অনলাইনে নেই। আপনার মেসেজ লিখে রাখুন, পরে এখানেই উত্তর পাবেন।',pick:'বিভাগ বেছে নিন অথবা প্রশ্ন লিখুন।',greet:'স্বাগতম! কীভাবে সাহায্য করতে পারি?',fail:'সার্ভারে সংযোগ হয়নি',newMsg:'সাপোর্ট থেকে নতুন মেসেজ',thanks:'রেটিং দেওয়ার জন্য ধন্যবাদ।',closed:'এই টিকেট বন্ধ হয়েছে। নতুন মেসেজ দিলে নতুন টিকেট হবে।',auto:'অটো রিপ্লাই',c:{account:'👤 অ্যাকাউন্ট',deposit:'💰 ডিপোজিট',withdraw:'🏧 উইথড্র',bonus:'🎁 বোনাস ও অফার',game:'🎮 গেম',app:'📱 অ্যাপ'},s:{new:'নতুন',waiting:'অপেক্ষমাণ',assigned:'এজেন্ট নিযুক্ত',progress:'চলছে',resolved:'সমাধান হয়েছে',closed:'বন্ধ'}},
+en:{welcome:'Welcome to Live Support',sub:'Enter your details to start',name:'Enter Your Name',phone:'Enter Mobile Number',start:'START LIVE CHAT',safe:'Never send a password, OTP or PIN. We will never ask.',rate:'How was our support?',online:'Online',offline:'Offline',type:'Type a message…',needName:'Please enter your name.',needPhone:'Enter a valid Bangladeshi mobile number.',agent:'Talk to Live Agent',admin:'Talk to Admin',menu:'Back to Main Menu',complaint:'Submit Complaint',faq:'FAQ',askC:'Write your complaint in detail and send it.',gotC:'Your complaint has been submitted.',qA:'You have joined the agent queue.',qD:'Your request is in the admin queue. Please wait.',off:'Nobody is online right now. Leave your message and we will reply here.',pick:'Choose a category or type your question.',greet:'Welcome! How can we help?',fail:'Could not connect',newMsg:'New message from support',thanks:'Thanks for your rating.',closed:'This ticket is closed. A new message opens a new ticket.',auto:'Auto reply',c:{account:'👤 Account',deposit:'💰 Deposit',withdraw:'🏧 Withdraw',bonus:'🎁 Bonus & Offers',game:'🎮 Games',app:'📱 App'},s:{new:'New',waiting:'Waiting',assigned:'Assigned',progress:'In Progress',resolved:'Resolved',closed:'Closed'}}};
+var lang=get('aw-lang')||'bn',db,uid,ref,me,chat={},msgs=[],replies=DEF,cfg={},pres=[],stops=[],menu=null,complain=false,pic='',busy=false,starting=false,seen=0,typedAt=0,typingUntil=0,lastTyping=0,primed=false,sapp;
+function L(){return T[lang]}
+function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function stamp(){return firebase.firestore.FieldValue.serverTimestamp()}
+function ms(t){return !t?0:t.toMillis?t.toMillis():+t}
+function note(t){$('spNotice').textContent=t||'';$('spNotice').classList.toggle('hide',!t)}
+function fail(e){note(L().fail+' ('+((e&&e.code)||'?')+')')}
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function isOpen(){return !root.classList.contains('hide')&&!document.hidden}
+function onlineList(){return pres.filter(function(p){return p.on&&Date.now()-ms(p.at)<90000})}
+function words(){
+ [].forEach.call(root.querySelectorAll('[data-t]'),function(e){e.textContent=L()[e.dataset.t]});
+ $('scLang').textContent=lang==='bn'?'EN':'বাং';$('spReply').placeholder=L().type;head();render();quick();
 }
-function open(){
-  reset();prefill();
-  if($('app').classList.contains('hide'))$('support').className='';else location.hash='support';
+function head(){
+ var o=onlineList(),mine=pres.filter(function(p){return p.id===chat.agent})[0],on=mine?o.indexOf(mine)>=0:o.length>0;
+ $('scAgent').textContent=(mine&&mine.name)||chat.agentName||'Live Support';
+ $('scOnline').className=on?'on':'';$('scOnline').style.visibility=db?'':'hidden';$('scOnline').lastChild.textContent=db?(on?L().online:L().offline):'';
+ $('spTicketMeta').textContent=chat.ticket?'🎫 '+chat.ticket:'';$('scStatus').textContent=L().s[chat.status]||'';
+ var done=chat.status==='resolved'||chat.status==='closed';
+ $('scRate').classList.toggle('hide',!(done&&chat.ticket&&chat.rated!==chat.ticket));
 }
-function close(){
-  reset();$('support').className='hide';
-  if(location.hash==='#support')location.hash='';
-}
-$('openSupport').onclick=$('homeSupport').onclick=$('loginSupport').onclick=open;
-$('spBack').onclick=close;
-addEventListener('hashchange',function(){if(location.hash==='#support'){if(!ref)prefill()}else reset()});
-prefill();
-
-/* লগইন করা থাকলে সেই অ্যাকাউন্ট, না থাকলে আলাদা guest (anonymous) সেশন — মূল লগইনে কোনো প্রভাব পড়ে না */
-function connect(){
-  var main=firebase.auth().currentUser;
-  if(main)return Promise.resolve({app:firebase.app(),uid:main.uid});
-  var g=firebase.apps.filter(function(a){return a.name==='guest'})[0]||firebase.initializeApp(FB,'guest'),au=g.auth();
-  return new Promise(function(ok){var un=au.onAuthStateChanged(function(u){setTimeout(function(){un()});ok(u)})})
-  .then(function(u){return u||au.signInAnonymously().then(function(c){return c.user})})
-  .then(function(u){return {app:g,uid:u.uid}});
-}
-$('spForm').onsubmit=function(e){
-  e.preventDefault();
-  var n=$('spUser').value.trim(),ph=$('spPhone').value.replace(/[\s-]/g,'').replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)});
-  if(!n){note('আপনার নাম লিখুন।');return}
-  if(!/^(\+?880|0)?1[3-9]\d{8}$/.test(ph)){note('সঠিক মোবাইল নম্বর দিন (যেমন: 01XXXXXXXXX)।');return}
-  if(!window.CLOUD){note('লাইভ সার্ভার সংযুক্ত হয়নি। ইন্টারনেট চালু করে অ্যাপটি আবার খুলুন।');return}
-  if(starting)return;starting=true;note('');$('spStart').disabled=true;
-  store('aw-support',{n:n,ph:ph});
-  connect().then(function(c){
-    me={u:n,ph:ph};db=c.app.firestore();ref=db.doc('chats/'+c.uid);bot=store('aw-bot-'+c.uid)||{};
-    $('spTicketMeta').textContent=n+' · '+ph;view(true);render();
-    var r=ref;
-    stop=r.collection('messages').orderBy('at').onSnapshot(function(q){
-      msgs=[];q.forEach(function(x){var m=x.data();m.id=x.id;msgs.push(m)});render();
-    },fail);
-  }).catch(fail).then(function(){starting=false;$('spStart').disabled=false});
-};
-function fail(e){note('সার্ভারের সঙ্গে সংযোগ হয়নি ('+((e&&e.code)||'অজানা সমস্যা')+')।')}
-function bubble(from,text,img){
-  var el=document.createElement('div');el.className='sp-msg '+(from==='user'?'user':'admin');el.textContent=img&&text==='📷 ছবি'?'':text;
-  if(/^data:image\//.test(img||'')){var im=document.createElement('img');im.src=img;im.onload=down;el.appendChild(im)}
-  if(from!=='user'){var s=document.createElement('small');s.textContent=from==='bot'?'অটো রিপ্লাই':'Admin';el.appendChild(s)}
-  box.appendChild(el);
+function time(t){var d=new Date(ms(t)||Date.now());return d.toLocaleTimeString(lang==='bn'?'bn-BD':'en-GB',{hour:'2-digit',minute:'2-digit'})}
+function bubble(m){
+ var mine=m.from==='user',e=el('div',m.img&&m.text==='📷 ছবি'?'':m.text,'m'+(mine?' me':''));
+ if(/^data:image\//.test(m.img||'')){var i=el('img');i.src=m.img;i.onload=down;e.appendChild(i)}
+ var who=m.from==='bot'?L().auto+' · ':m.from==='admin'?(m.name||'Admin')+' · ':'';
+ e.appendChild(el('small',who+time(m.at)+(mine?(ms(chat.staffRead)>=ms(m.at)&&ms(m.at)?' ✓✓':' ✓'):'')));
+ box.appendChild(e);
 }
 function down(){box.scrollTop=box.scrollHeight}
 function render(){
-  box.textContent='';
-  bubble('bot','স্বাগতম'+(me?', '+me.u:'')+'! নিচের বাটন থেকে আপনার সমস্যা বেছে নিন, অথবা লিখে পাঠান।');
-  msgs.forEach(function(m){bubble(m.from,m.text,m.img);if(bot[m.id]&&REPLY[bot[m.id]])bubble('bot',REPLY[bot[m.id]])});
-  down();
+ box.textContent='';if(!ref)return;
+ bubble({from:'bot',text:(cfg['greeting_'+lang]||L().greet)+'\n'+L().pick,at:msgs[0]&&msgs[0].at});
+ msgs.forEach(bubble);down();
 }
-/* মেসেজ পাঠায়; q থাকলে ঐ মেসেজের নিচে অটো রিপ্লাই দেখায় */
-function send(text,img,q){
-  if(!ref)return Promise.reject();
-  var r=ref,m=r.collection('messages').doc(),data={from:'user',text:text,at:firebase.firestore.FieldValue.serverTimestamp()};
-  if(img)data.img=img;
-  if(q){bot[m.id]=q;store('aw-bot-'+r.id,bot)}
-  return r.set({u:me.u,ph:me.ph,last:text.slice(0,80),at:data.at,unread:true},{merge:true})
-  .then(function(){return m.set(data)})
-  .then(function(){note('');try{window.AWpush&&AWpush()}catch(e){}})
-  .catch(function(e){note('মেসেজ যায়নি ('+((e&&e.code)||'সমস্যা')+')। আবার চেষ্টা করুন।');throw e});
+function btn(text,fn){var b=el('button',text);b.type='button';b.onclick=fn;$('spQuick').appendChild(b)}
+function actions(list){
+ list.forEach(function(a){if(a==='agent'||a==='admin')btn(L()[a],function(){queue(a)});
+  else if(a==='complaint')btn(L().complaint,function(){complain=true;bot(L().askC);$('spReply').focus()});
+  else if(a==='menu')btn(L().menu,function(){menu=null;quick()})});
 }
-var lastQ=0;
-$('spQuick').onclick=function(e){
-  var b=e.target.closest('button');if(!b||!ref||Date.now()-lastQ<1500)return;lastQ=Date.now();
-  send(b.textContent,'',b.dataset.q).catch(function(){});
+function quick(){
+ var q=$('spQuick');q.textContent='';if(!ref)return;
+ var on=replies.filter(function(r){return r.on!==false}).sort(function(a,b){return (a.order||0)-(b.order||0)});
+ if(menu&&menu.next){actions(menu.next);return}
+ if(menu){on.filter(function(r){return r.cat===menu}).forEach(function(r){btn(r['q_'+lang]||r.q_bn||r.q_en,function(){ask(r)})});actions(['menu']);return}
+ Object.keys(L().c).forEach(function(c){if(on.some(function(r){return r.cat===c}))btn(L().c[c],function(){menu=c;quick()})});
+ if(on.some(function(r){return r.cat==='faq'}))btn(L().faq,function(){menu='faq';quick()});
+ actions(['agent','admin','complaint']);
+}
+/* চ্যাট ডকুমেন্টে ইউজার যেসব ঘর লিখতে পারে তা firestore.rules-এ সীমিত */
+function newTicket(){var d=new Date();return 'AW-'+d.toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function ensureTicket(){
+ if(chat.ticket&&chat.status!=='closed'&&chat.status!=='resolved')return {};
+ var p={ticket:newTicket(),status:'new',queue:'bot',agent:'',agentName:'',created:stamp(),firstReplyAt:null};
+ if(chat.ticket)p.past=firebase.firestore.FieldValue.arrayUnion({ticket:chat.ticket,status:chat.status,agent:chat.agent||'',queue:chat.queue||'bot',created:ms(chat.created),first:ms(chat.firstReplyAt),rating:chat.rated===chat.ticket?chat.rating||0:0});
+ return p;
+}
+function send(text,img,extra){
+ if(!ref)return Promise.reject();
+ var t=ensureTicket(),head_=Object.assign({u:me.u,ph:me.ph,last:text.slice(0,80),at:stamp(),unread:true,lang:lang},t,extra||{});
+ var data={from:'user',text:text,at:stamp(),t:head_.ticket||chat.ticket};if(img)data.img=img;
+ Object.assign(chat,t,extra||{});
+ return ref.set(head_,{merge:true}).then(function(){return ref.collection('messages').add(data)})
+ .then(function(){note('');push()}).catch(function(e){fail(e);throw e});
+}
+/* push.js শুধু মূল অ্যাকাউন্টের টোকেন পাঠায়, তাই guest হলে guest টোকেন দিয়ে পাঠানো হয় */
+function push(){
+ try{
+  if(sapp===firebase.app()){window.AWpush&&AWpush();return}
+  if(window.PUSH_WORKER)sapp.auth().currentUser.getIdToken().then(function(t){return fetch(PUSH_WORKER+'/send',{method:'POST',body:JSON.stringify({to:'',idToken:t}),keepalive:true})}).then(function(r){if(!r.ok)console.warn('push',r.status)}).catch(console.warn);
+ }catch(e){console.warn(e)}
+}
+function bot(text){return ref.collection('messages').add({from:'bot',text:text,at:stamp(),t:chat.ticket||''}).catch(fail)}
+var tapAt=0;
+function tap(){if(Date.now()-tapAt<900)return false;tapAt=Date.now();return true}
+function ask(r){
+ if(!tap())return;var q=r['q_'+lang]||r.q_bn||r.q_en;
+ menu={next:r.next||['agent','admin','complaint','menu']};quick();
+ send(q).then(function(){return bot(r['a_'+lang]||r.a_bn||r.a_en)}).catch(function(){});
+}
+function queue(kind){
+ if(!tap())return;
+ var on=onlineList(),extra={queue:kind,status:'waiting',agent:'',agentName:''};
+ if(kind==='agent'&&cfg.autoRoute!==false){
+  var a=on.filter(function(p){return p.role==='agent'}).sort(function(x,y){return (x.load||0)-(y.load||0)})[0];
+  if(a){extra.agent=a.id;extra.agentName=a.name||'';extra.status='assigned'}
+ }
+ menu={next:['menu','complaint']};quick();
+ var some=on.some(function(p){return kind==='admin'?p.role==='admin':true});
+ send(L()[kind],'',extra).then(function(){return bot(some?(kind==='admin'?L().qD:L().qA):L().off)}).then(head).catch(function(){});
+}
+function markRead(){
+ if(!isOpen()||!ref)return;
+ var last=0;msgs.forEach(function(m){if(m.from==='admin')last=Math.max(last,ms(m.at))});
+ if(last>seen){seen=last;ref.set({userRead:stamp()},{merge:true}).catch(function(){})}
+}
+function listen(){
+ stops.push(ref.onSnapshot(function(d){
+  var x=d.exists?d.data():{};
+  if(ms(x.staffTyping)&&ms(x.staffTyping)!==typedAt){if(typedAt!==0){$('scTyping').classList.remove('hide');clearTimeout(typingUntil);typingUntil=setTimeout(function(){$('scTyping').classList.add('hide')},4000)}typedAt=ms(x.staffTyping)}
+  var read=ms(x.staffRead)!==ms(chat.staffRead);chat=x;head();if(read)render();
+ },fail));
+ stops.push(ref.collection('messages').orderBy('at').onSnapshot(function(q){
+  var n=[];q.forEach(function(d){n.push(d.data())});
+  var fresh=primed&&n.length>msgs.length&&n[n.length-1].from==='admin';primed=true;msgs=n;render();markRead();
+  if(fresh){$('scTyping').classList.add('hide');if(!isOpen()){try{if(window.Notification&&Notification.permission==='granted')new Notification(L().newMsg,{body:n[n.length-1].text})}catch(e){}var h=$('homeSupport');if(h)h.style.boxShadow='0 0 0 3px #ff4d5e'}}
+ },fail));
+ stops.push(db.collection('presence').onSnapshot(function(q){pres=[];q.forEach(function(d){var p=d.data();p.id=d.id;pres.push(p)});head()},function(){}));
+ stops.push(db.collection('replies').onSnapshot(function(q){var n=[];q.forEach(function(d){var r=d.data();r.id=d.id;n.push(r)});replies=n.length?n:DEF;quick()},function(){}));
+ stops.push(db.doc('settings/support').onSnapshot(function(d){cfg=d.exists?d.data():{};render()},function(){}));
+}
+function reset(){stops.forEach(function(s){s()});stops=[];db=ref=me=uid=null;chat={};msgs=[];menu=null;seen=typedAt=0;primed=false;complain=false;box.textContent='';$('spQuick').textContent='';$('spChat').classList.add('hide');$('scMenuBtn').classList.add('hide');$('spForm').classList.remove('hide');clearPic();note('');head()}
+function connect(){
+ var main=firebase.auth().currentUser;
+ if(main)return Promise.resolve({app:firebase.app(),uid:main.uid});
+ var g=firebase.apps.filter(function(a){return a.name==='guest'})[0]||firebase.initializeApp(FB,'guest'),au=g.auth();
+ return new Promise(function(ok){var un=au.onAuthStateChanged(function(u){setTimeout(function(){un()});ok(u)})})
+ .then(function(u){return u||au.signInAnonymously().then(function(c){return c.user})}).then(function(u){return {app:g,uid:u.uid}});
+}
+$('spForm').onsubmit=function(e){
+ e.preventDefault();
+ var n=$('spUser').value.trim(),ph=$('spPhone').value.replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/[\s-]/g,'');
+ if(!n)return note(L().needName);
+ if(!/^(\+?880|0)1[3-9]\d{8}$/.test(ph))return note(L().needPhone);
+ if(!window.CLOUD)return note(L().fail);
+ if(starting||ref)return;starting=true;note('');$('spStart').disabled=true;put('aw-support',{n:n,ph:ph});
+ try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(x){}
+ connect().then(function(c){
+  uid=c.uid;sapp=c.app;db=c.app.firestore();var r=db.doc('chats/'+uid);
+  return r.get().then(function(d){
+   chat=d.exists?d.data():{};me={u:n,ph:ph};var t=ensureTicket();
+   return r.set(Object.assign({u:n,ph:ph,lang:lang},t,t.ticket?{at:stamp(),last:'টিকেট খোলা হয়েছে',unread:true}:{}),{merge:true}).then(function(){
+    Object.assign(chat,t);ref=r;$('spForm').classList.add('hide');$('spChat').classList.remove('hide');$('scMenuBtn').classList.remove('hide');listen();words();
+   });
+  });
+ }).catch(function(e){db=null;fail(e)}).then(function(){starting=false;$('spStart').disabled=false});
 };
+[1,2,3,4,5].forEach(function(n){var b=el('button','★');b.type='button';b.setAttribute('aria-label',n+' star');b.onclick=function(){
+ var t=chat.ticket;
+ db.doc('ratings/'+t).set({uid:uid,ticket:t,agent:chat.agent||'',stars:n,at:stamp()})
+ .then(function(){return ref.set({rating:n,rated:t},{merge:true})}).then(function(){note(L().thanks);setTimeout(function(){note('')},2500)}).catch(fail);
+};$('scRate').lastChild.appendChild(b)});
 function shrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onerror=no;i.onload=function(){var max=1280,q=.8,c=document.createElement('canvas'),d;do{var k=Math.min(1,max/Math.max(i.width,i.height));c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.8;q=Math.max(.5,q-.07)}while(d.length>700000&&max>200);URL.revokeObjectURL(u);ok(d)};i.src=u})}
 function clearPic(){pic='';$('spPhotoInput').value='';$('spPhotoPreview').classList.add('hide')}
-$('spPhotoBtn').onclick=function(){$('spPhotoInput').click()};
-$('spPhotoRemove').onclick=clearPic;
-$('spPhotoInput').onchange=function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){pic=d;$('spPhotoThumb').src=d;$('spPhotoName').textContent='ছবি প্রস্তুত — ➤ চাপুন';$('spPhotoPreview').classList.remove('hide')}).catch(function(){clearPic();alert('এই ছবিটি খোলা যায়নি।')})};
+$('spPhotoBtn').onclick=function(){$('spPhotoInput').click()};$('spPhotoRemove').onclick=clearPic;
+$('spPhotoInput').onchange=function(){var f=this.files[0];if(f)shrink(f).then(function(d){pic=d;$('spPhotoThumb').src=d;$('spPhotoPreview').classList.remove('hide')}).catch(function(){clearPic();note('ছবি খোলা যায়নি।')})};
+$('spReply').oninput=function(){if(ref&&chat.ticket&&Date.now()-lastTyping>2500){lastTyping=Date.now();ref.set({userTyping:lastTyping},{merge:true}).catch(function(){})}};
 $('spReplyForm').onsubmit=function(e){
-  e.preventDefault();var t=$('spReply').value.trim(),img=pic;
-  if(busy||!ref||(!t&&!img))return;busy=true;
-  send(t||'📷 ছবি',img).then(function(){$('spReply').value='';clearPic()}).catch(function(){}).then(function(){busy=false});
+ e.preventDefault();var t=$('spReply').value.trim(),img=pic;if(busy||!ref||(!t&&!img))return;busy=true;var isC=complain&&t;
+ send(t||'📷 ছবি',img).then(function(){
+  $('spReply').value='';clearPic();
+  if(isC){complain=false;return db.collection('complaints').add({uid:uid,ticket:chat.ticket,u:me.u,ph:me.ph,text:t,status:'open',at:stamp()}).then(function(){return bot(L().gotC)})}
+ }).catch(fail).then(function(){busy=false});
 };
+function prefill(){var g=get('aw-support')||{},a=get('pattern-ai-acct')||{},logged=!$('app').classList.contains('hide');$('spUser').value=g.n||(logged&&a.u)||'';$('spPhone').value=g.ph||(logged&&a.ph)||''}
+function shown(){if(!ref)prefill();var h=$('homeSupport');if(h)h.style.boxShadow='';markRead();down()}
+function open(){if($('app').classList.contains('hide')){root.classList.remove('hide');shown()}else location.hash='support'}
+function close(){root.classList.add('hide');if(location.hash==='#support')location.hash=''}
+$('openSupport').onclick=$('homeSupport').onclick=$('loginSupport').onclick=open;
+$('spBack').onclick=close;
+$('scMenuBtn').onclick=function(){menu=null;quick()};
+$('scLang').onclick=function(){lang=lang==='bn'?'en':'bn';put('aw-lang',lang);words()};
+addEventListener('hashchange',function(){if(location.hash==='#support')shown()});
+if(window.CLOUD){var last;firebase.auth().onAuthStateChanged(function(u){var id=u?u.uid:'';if(last!==undefined&&last!==id)reset();last=id})}
+setInterval(head,30000);
+prefill();words();
 })();
 </script>
 
