@@ -1504,8 +1504,6 @@ body.pr-open{overflow:hidden}
     <div class="card sp-hero"><div class="sp-avatar">✦</div><h2 style="justify-content:center;margin:5px 0">Admin Support Team</h2><div class="muted" style="text-align:center">আপনার সমস্যার সমাধানে আমরা সাহায্য করব</div><div class="sp-status"><i></i> সাপোর্ট রিকোয়েস্ট গ্রহণের জন্য প্রস্তুত</div></div>
     <form class="card" id="spForm">
       <h2>আপনার সমস্যাটি জানান</h2>
-      <label class="sp-label" for="spUser">আপনার Username</label><input class="sp-input" id="spUser" maxlength="40" autocomplete="username" placeholder="আপনার অ্যাকাউন্টের Username" required>
-      <label class="sp-label" for="spPhone">মোবাইল নম্বর</label><input class="sp-input" id="spPhone" type="tel" inputmode="tel" maxlength="20" placeholder="যেমন: 01XXXXXXXXX" required>
       <label class="sp-label" for="spIssue">সমস্যার বিবরণ</label><textarea id="spIssue" class="sp-input" rows="4" maxlength="1500" placeholder="আপনার সমস্যাটি বিস্তারিত লিখুন..." required></textarea>
       <button class="pri" type="submit">সাপোর্টে মেসেজ পাঠান</button>
       <div class="muted" style="margin-top:9px;text-align:center">রিকোয়েস্ট পাঠানোর পর এই পেজে অপেক্ষা করুন। Admin উত্তর দিলে কথোপকথন এখানে দেখা যাবে।</div>
@@ -1656,10 +1654,43 @@ body.pr-open{overflow:hidden}
 var FB={apiKey:"AIzaSyCWMZ4ywlyKltCyeWiFbZtX0IcZy2_v3bU",authDomain:"ai-winner-support.firebaseapp.com",projectId:"ai-winner-support",appId:"1:547176226398:web:180818fb7871cd6a555ecf"};
 var ready=!!window.firebase&&FB.apiKey!=="PASTE";if(ready)firebase.initializeApp(FB);
 function mail(u){return u+'@users.aiwinner.app'}
+function normPhone(ph){
+  var n=String(ph||'').replace(/[\\s-]/g,'');
+  if(/^01[3-9]\\d{8}$/.test(n))return '+88'+n;
+  if(/^8801[3-9]\\d{8}$/.test(n))return '+'+n;
+  if(/^\\+8801[3-9]\\d{8}$/.test(n))return n;
+  throw new Error('মোবাইল নম্বরটি সঠিক নয়। 01XXXXXXXXX ফরম্যাটে দিন।');
+}
+function phoneClaimKey(phone){
+  var bytes=new TextEncoder().encode(phone);
+  return crypto.subtle.digest('SHA-256',bytes).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(x){return x.toString(16).padStart(2,'0')}).join('');
+  });
+}
 </script>
 <script>
 window.CLOUD=ready?{
- reg:function(u,p,ph){return firebase.auth().createUserWithEmailAndPassword(mail(u),p).then(function(c){return firebase.firestore().doc('users/'+c.user.uid).set({u:u,ph:ph})})},
+ reg:function(u,p,ph){
+   var phone=normPhone(ph), db=firebase.firestore(), cred;
+   return phoneClaimKey(phone).then(function(phoneKey){
+    return firebase.auth().createUserWithEmailAndPassword(mail(u),p).then(function(c){
+     cred=c;
+     return db.runTransaction(function(tx){
+       var ur=db.doc('usernameClaims/'+u), pr=db.doc('phoneClaims/'+phoneKey), profile=db.doc('users/'+c.user.uid);
+       return Promise.all([tx.get(ur),tx.get(pr)]).then(function(ds){
+         if(ds[0].exists)throw new Error('এই ইউজারনেম আগে থেকেই ব্যবহার করা হয়েছে।');
+         if(ds[1].exists)throw new Error('এই মোবাইল নম্বর দিয়ে আগে অ্যাকাউন্ট খোলা হয়েছে।');
+         tx.set(ur,{uid:c.user.uid,username:u});
+         tx.set(pr,{uid:c.user.uid});
+         tx.set(profile,{u:u,ph:phone,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+       });
+     }).then(function(){return c});
+    });
+   }).catch(function(e){
+     if(cred)return cred.user.delete().catch(function(){throw e}).then(function(){throw e});
+     throw e;
+   });
+ },
  login:function(u,p){return firebase.auth().signInWithEmailAndPassword(mail(u),p)},
  out:function(){return firebase.auth().signOut()}
 }:null;
@@ -3396,8 +3427,14 @@ $('fReg').onsubmit=function(e){
   if(!pwOk(p,$('rp2').value))return;
   var ph=($('rph').value||'').trim();
   if(!/^[a-z0-9_.]{3,15}$/.test(u)){msg('ইউজারনেমে শুধু ইংরেজি অক্ষর, সংখ্যা, _ বা . দিন।');return}
+  if(!/^01[3-9]\\d{8}$/.test(ph)){msg('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।');return}
   (window.CLOUD?CLOUD.reg(u,p,ph):Promise.resolve()).then(function(){return keep(u,p,ph)})
-  .catch(function(x){bad(x&&x.code==='auth/email-already-in-use'?'এই ইউজারনেম আগে থেকেই আছে।':'রেজিস্ট্রেশন হয়নি, ইন্টারনেট পরীক্ষা করুন।')});
+  .catch(function(x){
+    var t=(x&&x.message)||'';
+    if(x&&x.code==='auth/email-already-in-use')t='এই ইউজারনেম আগে থেকেই আছে।';
+    if(t.indexOf('মোবাইল নম্বর')>=0||t.indexOf('ইউজারনেম')>=0)msg(t);
+    else bad('রেজিস্ট্রেশন হয়নি, ইন্টারনেট পরীক্ষা করুন।');
+  });
 };
 function keep(u,p,ph){
   var salt=crypto.getRandomValues(new Uint8Array(16));
@@ -4687,22 +4724,27 @@ $('spBack').onclick=function(){location.hash='settings'};
 if(!window.CLOUD){$('spForm').onsubmit=function(e){e.preventDefault();alert('লাইভ সার্ভার এখনো সংযুক্ত হয়নি।')};return}
 var db=firebase.firestore(),ts=firebase.firestore.FieldValue.serverTimestamp;
 function note(t){var n=$('spNotice');n.textContent=t||'';n.classList.toggle('hide',!t)}
-function lock(on){$('spUser').readOnly=$('spPhone').readOnly=on}
+function lock(on){}
 function show(chat){$('spIntro').classList.toggle('hide',chat);$('spChat').classList.toggle('hide',!chat)}
 firebase.auth().onAuthStateChanged(function(user){
  if(stop)stop();stop=me=ref=null;$('spMessages').textContent='';show(false);
  lock(false);
- if(!user){note('লাইভ চ্যাট চালু করতে একবার লগ আউট করে আবার ইউজারনেম ও পাসওয়ার্ড দিয়ে লগ ইন করুন।');return}
- note('');
+ if(!user){$('spForm').hidden=true;note('কাস্টমার সাপোর্ট ব্যবহার করতে আগে আপনার অ্যাকাউন্টে লগইন করুন।');return}
+ $('spForm').hidden=false;note('');
  var doc=db.doc('users/'+user.uid);
  doc.get().then(function(d){
   if(d.exists)return d.data();
-  var p={u:user.email.split('@')[0],ph:''};try{p.ph=JSON.parse(localStorage.getItem('pattern-ai-acct')).ph||''}catch(e){};
-  return doc.set(p).then(function(){return p});
+  throw new Error('এই অ্যাকাউন্টের প্রোফাইল তথ্য পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।');
  }).then(function(p){
-  me=p;lock(true);$('spUser').value=me.u;$('spPhone').value=me.ph;
+  me=p;lock(true);
   ref=db.doc('chats/'+user.uid);$('spTicketMeta').textContent=me.u;$('spState').textContent='লাইভ';
   stop=ref.collection('messages').orderBy('at').onSnapshot(function(q){
+   q.docChanges().forEach(function(ch){
+    if(ch.type==='added'&&ch.doc.data().from==='admin'&&seenSupportMessages[ch.doc.id]!==true){
+     if(Object.keys(seenSupportMessages).length)alertSupportMessage();
+    }
+    if(ch.type==='added')seenSupportMessages[ch.doc.id]=true;
+   });
    var box=$('spMessages');box.textContent='';show(!q.empty);
    q.forEach(function(x){var m=x.data(),el=document.createElement('div');el.className='sp-msg '+(m.from==='user'?'user':'admin');el.textContent=m.img&&m.text==='📷 ছবি'?'':m.text;
     if(/^data:image\//.test(m.img||'')){var im=document.createElement('img');im.src=m.img;im.onload=function(){box.scrollTop=box.scrollHeight};el.appendChild(im)}
@@ -4711,11 +4753,27 @@ firebase.auth().onAuthStateChanged(function(user){
   },fail);
  }).catch(fail);
 });
+var seenSupportMessages={},supportAudio=null;
+function alertSupportMessage(){
+ try{
+  var C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  supportAudio=supportAudio||new C();
+  if(supportAudio.state==='suspended')supportAudio.resume();
+  var t=supportAudio.currentTime,o=supportAudio.createOscillator(),g=supportAudio.createGain();
+  o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1320,t+.13);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.34);
+  o.connect(g);g.connect(supportAudio.destination);o.start(t);o.stop(t+.36);
+ }catch(e){}
+ if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){
+  try{new Notification('AI WINNER — নতুন সাপোর্ট মেসেজ',{body:'একজন ইউজার আপনাকে মেসেজ পাঠিয়েছেন।'});}catch(e){}
+ }
+}
 function fail(e){note('সার্ভারের সঙ্গে সংযোগ হয়নি ('+((e&&e.code)||'অজানা সমস্যা')+')।')}
 function send(text,input){
  text=text.trim();if(!text)return;
- if(!ref){alert('লাইভ চ্যাট সংযুক্ত হয়নি। লগ আউট করে আবার লগ ইন করুন।');return}
- ref.set({u:me.u,ph:me.ph,last:text.slice(0,80),at:ts(),unread:true},{merge:true})
+ if(!ref||!me){alert('কাস্টমার সাপোর্টে মেসেজ করতে আগে লগইন করুন।');return}
+ ref.set({uid:firebase.auth().currentUser.uid,u:me.u,ph:me.ph,last:text.slice(0,80),at:ts(),unread:true},{merge:true})
  .then(function(){return ref.collection('messages').add({from:'user',text:text,at:ts()})})
  .then(function(){input.value='';window.AWpush&&AWpush()}).catch(function(){alert('মেসেজ যায়নি, আবার চেষ্টা করুন।')});
 }
@@ -4732,7 +4790,7 @@ $('spReplyForm').onsubmit=function(e){e.preventDefault();
  if(!ref){alert('লাইভ চ্যাট সংযুক্ত হয়নি।');return}
  if(busy)return;busy=true;
  var t=$('spReply').value.trim()||'📷 ছবি',img=pic,r=ref;
- r.set({u:me.u,ph:me.ph,last:t.slice(0,80),at:ts(),unread:true},{merge:true})
+ r.set({uid:firebase.auth().currentUser.uid,u:me.u,ph:me.ph,last:t.slice(0,80),at:ts(),unread:true},{merge:true})
  .then(function(){return r.collection('messages').add({from:'user',text:t,img:img,at:ts()})})
  .then(function(){busy=false;$('spReply').value='';clearPic();window.AWpush&&AWpush()})
  .catch(function(e){busy=false;alert('ছবি যায়নি ('+((e&&e.code)||'সমস্যা')+')')});
