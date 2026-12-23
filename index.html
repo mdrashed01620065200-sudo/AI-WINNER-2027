@@ -1449,6 +1449,7 @@ body.pr-open{overflow:hidden}
       <label for="fc">Authenticator কোড</label>
       <input id="fc" inputmode="numeric" maxlength="6" placeholder="Authenticator-এর ৬ সংখ্যার কোড" required>
       <button class="gold">পাসওয়ার্ড বদলান</button><div class="frow c"><button type="button" class="lnk" id="toLog">← লগইনে ফিরুন</button></div></form>
+    <button type="button" id="gLogin" style="width:100%;margin:10px 0;padding:13px;border:0;border-radius:12px;background:#fff;color:#1f1f1f;font-weight:700;font-size:16px">G&nbsp; Google দিয়ে সাইন ইন</button>
     <div id="lmsg" role="status"></div>
     <button type="button" id="loginSupport">💬 লাইভ সাপোর্ট</button>
   </div>
@@ -3478,6 +3479,27 @@ setInterval(function(){if(live_()&&!idleOk())outNow()},60000);
 document.addEventListener('visibilitychange',function(){if(live_()&&!idleOk())outNow();else if(live_()){tick();syncLic()}});
 function open_(){$('login').className='hide';$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
 $('logout').onclick=outNow;
+$('gLogin').onclick=function(){
+  if(!window.CLOUD){msg('ইন্টারনেট পরীক্ষা করুন।');return}
+  var btn=this;btn.disabled=true;msg('');
+  firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(c){
+    var user=c.user,ref=firebase.firestore().doc('users/'+user.uid);
+    return ref.get().then(function(d){
+      if(d.exists)return d.data();
+      var ph=(prompt('আপনার ১১ সংখ্যার মোবাইল নম্বর লিখুন (01XXXXXXXXX)')||'').replace(/[\s-]/g,'');
+      if(!/^01[3-9][0-9]{8}$/.test(ph))throw {code:'phone'};
+      var x={u:String(user.displayName||user.email||'User').slice(0,50),ph:ph};
+      return ref.set(x).then(function(){return x});
+    }).then(function(x){
+      A={u:x.u,s:'',h:'',on:true,ph:x.ph};sA();
+      if(!LIC||LIC.u!==x.u){LIC={u:x.u,did:rid(),t0:tnow()};sL()}
+      touch(true);open_();
+    });
+  }).catch(function(e){
+    if(e.code==='phone'){CLOUD.out();msg('সঠিক মোবাইল নম্বর দিন, তারপর আবার চেষ্টা করুন।')}
+    else msg('Google সাইন ইন হয়নি ('+(e.code||'?')+')')
+  }).then(function(){btn.disabled=false});
+};
 if(A&&!A.on){A=null;try{localStorage.removeItem(AK)}catch(e){}}
 if(A&&A.sec){delete A.sec;sA()}
 if(!A)sv('fReg');else sv('fLog');
