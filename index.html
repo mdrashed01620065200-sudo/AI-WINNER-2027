@@ -4717,7 +4717,7 @@ function send(text,input){
  if(!ref){alert('লাইভ চ্যাট সংযুক্ত হয়নি। লগ আউট করে আবার লগ ইন করুন।');return}
  ref.set({u:me.u,ph:me.ph,last:text.slice(0,80),at:ts(),unread:true},{merge:true})
  .then(function(){return ref.collection('messages').add({from:'user',text:text,at:ts()})})
- .then(function(){input.value=''}).catch(function(){alert('মেসেজ যায়নি, আবার চেষ্টা করুন।')});
+ .then(function(){input.value='';window.AWpush&&AWpush()}).catch(function(){alert('মেসেজ যায়নি, আবার চেষ্টা করুন।')});
 }
 $('spForm').onsubmit=function(e){e.preventDefault();send($('spIssue').value,$('spIssue'))};
 function shrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onerror=no;i.onload=function(){var max=1280,q=.8,c=document.createElement('canvas'),d;do{var k=Math.min(1,max/Math.max(i.width,i.height));c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.8;q=Math.max(.5,q-.07)}while(d.length>700000&&max>200);URL.revokeObjectURL(u);ok(d)};i.src=u})}
@@ -4734,12 +4734,15 @@ $('spReplyForm').onsubmit=function(e){e.preventDefault();
  var t=$('spReply').value.trim()||'📷 ছবি',img=pic,r=ref;
  r.set({u:me.u,ph:me.ph,last:t.slice(0,80),at:ts(),unread:true},{merge:true})
  .then(function(){return r.collection('messages').add({from:'user',text:t,img:img,at:ts()})})
- .then(function(){busy=false;$('spReply').value='';clearPic()})
+ .then(function(){busy=false;$('spReply').value='';clearPic();window.AWpush&&AWpush()})
  .catch(function(e){busy=false;alert('ছবি যায়নি ('+((e&&e.code)||'সমস্যা')+')')});
 };
 })();
 </script>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="push.js"></script>
+<script>if(window.firebase&&firebase.apps.length)AWinit(firebase.app())</script>
 </body>
 </html>
 <style>
