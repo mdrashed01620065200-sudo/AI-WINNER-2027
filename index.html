@@ -1689,6 +1689,7 @@ body.pr-open{overflow:hidden}
 <div id="tgpop" class="hide" role="dialog" aria-modal="true"><div class="lkc"><h3>অ্যাপটি পুনরায় চালু করতে Admin-এর সাথে যোগাযোগ করুন।</h3><a class="tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener"><span class="pl"><i data-ic="plane" class="ico"></i></span><span>Telegram</span></a><div><button type="button" class="lnk" id="tgx">বন্ধ করুন</button></div></div></div>
 <div id="mdl" class="hide"><div class="card" style="max-width:340px;width:100%;margin:0"><div id="mtx" style="margin-bottom:12px"></div><div class="tools"><button id="myes">হ্যাঁ</button><button id="mno">না</button></div></div></div>
 
+<script>window.alert=function(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:16px;right:16px;top:40%;z-index:2147483647;background:#141c1f;color:#fff;border:1px solid #f2b134;border-radius:14px;padding:18px;text-align:center';d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d);setTimeout(function(){d.remove()},4000)};</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -3479,6 +3480,13 @@ setInterval(function(){if(live_()&&!idleOk())outNow()},60000);
 document.addEventListener('visibilitychange',function(){if(live_()&&!idleOk())outNow();else if(live_()){tick();syncLic()}});
 function open_(){$('login').className='hide';$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
 $('logout').onclick=outNow;
+function askPhone(){return new Promise(function(done){
+  var w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:999999;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px';
+  w.innerHTML='<div style="width:100%;max-width:340px;background:#141c1f;color:#fff;border-radius:16px;padding:18px"><b>আপনার মোবাইল নম্বর দিন</b><input type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px;border-radius:10px;border:1px solid #555;background:#fff;color:#000;font-size:18px"><div style="display:flex;gap:10px"><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px">বাতিল</button><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px;background:#f2b134;color:#111;font-weight:700">ঠিক আছে</button></div></div>';
+  document.body.appendChild(w);var i=w.querySelector('input'),b=w.querySelectorAll('button');
+  function end(v){w.remove();done(v.replace(/[\s-]/g,''))}
+  b[0].onclick=function(){end('')};b[1].onclick=function(){end(i.value)};i.focus();
+})}
 $('gLogin').onclick=function(){
   if(!window.CLOUD){msg('ইন্টারনেট পরীক্ষা করুন।');return}
   var btn=this;btn.disabled=true;msg('');
@@ -3486,10 +3494,11 @@ $('gLogin').onclick=function(){
     var user=c.user,ref=firebase.firestore().doc('users/'+user.uid);
     return ref.get().then(function(d){
       if(d.exists)return d.data();
-      var ph=(prompt('আপনার ১১ সংখ্যার মোবাইল নম্বর লিখুন (01XXXXXXXXX)')||'').replace(/[\s-]/g,'');
+      return askPhone().then(function(ph){
       if(!/^01[3-9][0-9]{8}$/.test(ph))throw {code:'phone'};
       var x={u:String(user.displayName||user.email||'User').slice(0,50),ph:ph};
       return ref.set(x).then(function(){return x});
+      });
     }).then(function(x){
       A={u:x.u,s:'',h:'',on:true,ph:x.ph};sA();
       if(!LIC||LIC.u!==x.u){LIC={u:x.u,did:rid(),t0:tnow()};sL()}
@@ -3497,7 +3506,7 @@ $('gLogin').onclick=function(){
     });
   }).catch(function(e){
     if(e.code==='phone'){CLOUD.out();msg('সঠিক মোবাইল নম্বর দিন, তারপর আবার চেষ্টা করুন।')}
-    else msg('Google সাইন ইন হয়নি ('+(e.code||'?')+')')
+    else msg('সাইন ইন হয়নি, আবার চেষ্টা করুন।')
   }).then(function(){btn.disabled=false});
 };
 if(A&&!A.on){A=null;try{localStorage.removeItem(AK)}catch(e){}}

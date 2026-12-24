@@ -16,5 +16,5 @@ window.AWinit=function(a){app=a;app.auth().onAuthStateChanged(function(u){
  btn.hidden=!can||Notification.permission!=='default';
  if(can&&Notification.permission==='granted')register().catch(console.warn)})};
 window.AWpush=function(to){call('/send',{to:to||''}).catch(console.warn)};
-btn.onclick=function(){Notification.requestPermission().then(function(p){btn.hidden=true;if(p==='granted')return register().then(function(){alert('নোটিফিকেশন চালু হয়েছে।')})}).catch(function(e){btn.hidden=false;alert('চালু হয়নি: '+e.message)})};
+btn.onclick=function(){Notification.requestPermission().then(function(p){btn.hidden=true;if(p==='granted')return register().then(function(){(btn.textContent='✓ নোটিফিকেশন চালু হয়েছে',btn.hidden=false,setTimeout(function(){btn.hidden=true},2500))})}).catch(function(e){btn.hidden=false;(btn.textContent='চালু হয়নি, আবার চাপুন')})};
 })();
