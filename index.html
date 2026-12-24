@@ -1414,46 +1414,6 @@ body.pr-open{overflow:hidden}
 </style>
 </head>
 <body class="mm">
-<section id="login">
-  <div class="lhd"><span id="ltitle">লগ ইন</span><button type="button" id="lx" class="lx hide" aria-label="বন্ধ করুন">&#10005;</button></div>
-  <div id="lform">
-    <div class="lbrand"><svg viewBox="0 0 220 118" width="220" height="118" role="img" aria-label="AI WINNER"><defs><linearGradient id="lgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5232d"/><stop offset="1" stop-color="#8e0710"/></linearGradient></defs><path d="M96 14a42 42 0 1 0 28 74 42 42 0 0 0-28-74z" fill="url(#lgR)"/><path d="M44 78q-14-14 4-34 16-18 40-22-26 8-34 28-6 16-10 28z" fill="#c51b24"/><path d="M52 72l17-44h12l17 44h-12l-3-9H67l-3 9zm18-19h10l-5-14z" fill="#fff"/><path d="M92 28h11l6 26 8-26h9l8 26 6-26h11l-12 44h-10l-8-25-8 25h-10z" fill="#fff"/><text x="110" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-style="italic" font-weight="800" font-size="25" fill="#fff" letter-spacing=".5">AI WINNER</text></svg></div>
-    <form id="fReg" class="fv hide" autocomplete="off">
-      <label for="ru">ব্যবহারকারীর নাম</label>
-      <input id="ru" placeholder="৪-১৫ অক্ষর নাম্বার এলাউ" autocapitalize="none" autocomplete="username" required>
-      <label for="rp">পাসওয়ার্ড</label>
-      <div class="pwb"><input id="rp" type="password" placeholder="৬–২০টি অক্ষর এবং সংখ্যা" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
-      <ul class="rules" id="rules"><li data-r="len"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#131a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>৬~২০ অক্ষরের মধ্যে।</span></li><li data-r="up"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#131a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>অন্তত একটি বড় হাতের বর্ণমালা।</span></li><li data-r="num"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#131a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>কমপক্ষে একটি সংখ্যা। (বিশেষ অক্ষর, যেমন - @#$% প্রতীক অনুমোদিত)</span></li></ul>
-      <label for="rp2">পাসওয়ার্ড নিশ্চিত করুন</label>
-      <div class="pwb"><input id="rp2" type="password" placeholder="পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
-      <label for="rph">ফোন নাম্বার</label>
-      <div class="phb"><span class="flg"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#0a7a35"/><circle cx="18" cy="20" r="9" fill="#e0102a"/></svg></span><span class="cc">+880</span><i class="dv"></i><input id="rph" type="tel" inputmode="numeric" maxlength="11" placeholder="আপনার ফোন নম্বর লিখুন।" autocomplete="tel-national" required></div>
-      <label for="rcap">ভেরিফিকেশন কোড</label>
-      <div class="capb"><input id="rcap" inputmode="numeric" maxlength="4" placeholder="4 ডিজিটের কোড লিখুন" autocomplete="off" required><canvas id="capcv" width="276" height="102" aria-label="ভেরিফিকেশন কোড"></canvas><button type="button" id="caprf" class="caprf" tabindex="-1" aria-label="কোড বদলান"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></svg></button></div>
-      <button class="gold">সাবমিট</button></form>
-    <form id="fLog" class="fv hide" autocomplete="off">
-      <label for="lu">ব্যবহারকারীর নাম</label>
-      <input id="lu" placeholder="৪-১৫ অক্ষর নাম্বার এলাউ" autocapitalize="none" autocomplete="username" required>
-      <label for="lp">পাসওয়ার্ড</label>
-      <div class="pwb"><input id="lp" type="password" placeholder="৬–২০টি অক্ষর এবং সংখ্যা" autocomplete="current-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
-      <div class="frow"><button type="button" class="lnk" id="toFor">পাসওয়ার্ড ভুলে গেছেন?</button></div>
-      <button class="gold">লগ ইন</button></form>
-    <form id="fFor" class="fv hide" autocomplete="off">
-      <div class="warn" style="text-align:center">এই অ্যাপ ব্যবহার করতে Admin-এর অনুমতি লাগবে। অনুমতির জন্য Telegram-এ যোগাযোগ করুন:<br><a class="tg" style="margin-top:8px;color:#8fd0ff" href="https://t.me/qsmarufa" target="_blank" rel="noopener">✈ Admin Telegram Support · @qsmarufa</a></div>
-      <label for="fu">ব্যবহারকারীর নাম</label>
-      <input id="fu" placeholder="৪-১৫ অক্ষর নাম্বার এলাউ" autocapitalize="none" required>
-      <label for="fp">নতুন পাসওয়ার্ড</label>
-      <div class="pwb"><input id="fp" type="password" placeholder="৬–২০টি অক্ষর এবং সংখ্যা" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
-      <label for="fp2">পাসওয়ার্ড নিশ্চিত করুন</label>
-      <div class="pwb"><input id="fp2" type="password" placeholder="পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" required><button type="button" class="eye" tabindex="-1" aria-label="পাসওয়ার্ড দেখুন"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button></div>
-      <label for="fc">Authenticator কোড</label>
-      <input id="fc" inputmode="numeric" maxlength="6" placeholder="Authenticator-এর ৬ সংখ্যার কোড" required>
-      <button class="gold">পাসওয়ার্ড বদলান</button><div class="frow c"><button type="button" class="lnk" id="toLog">← লগইনে ফিরুন</button></div></form>
-    <button type="button" id="gLogin" style="width:100%;margin:10px 0;padding:13px;border:0;border-radius:12px;background:#fff;color:#1f1f1f;font-weight:700;font-size:16px">G&nbsp; Google দিয়ে সাইন ইন</button>
-    <div id="lmsg" role="status"></div>
-    <button type="button" id="loginSupport">💬 লাইভ সাপোর্ট</button>
-  </div>
-</section>
 <main id="app" class="hide">
 <section id="home">
   <header class="hd"><button id="burger" class="burger" aria-label="মেনু"><i></i><i></i><i></i></button><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#e5111b"/><path d="M8 31L20 8l12 23h-6l-6-12-6 12z" fill="#fff"/></svg><span class="bw p0 m0" id="bw" role="img" aria-label="AI WINNER"><span class="bt" aria-hidden="true"><span class="l" style="--i:0"><span class="c">A</span></span><span class="l" style="--i:1"><span class="c">I</span></span><span class="l sp" style="--i:2"></span><span class="l" style="--i:3"><span class="c">W</span></span><span class="l" style="--i:4"><span class="c">I</span></span><span class="l" style="--i:5"><span class="c">N</span></span><span class="l" style="--i:6"><span class="c">N</span></span><span class="l" style="--i:7"><span class="c">E</span></span><span class="l" style="--i:8"><span class="c">R</span></span></span><span class="fx" aria-hidden="true"></span></span></div><div class="hbs"><button id="subOpen" class="hb" type="button"><i class="ico">👑</i><span>প্যাকেজ</span></button><button id="homeSupport" class="hb"><i data-ic="headset" class="ico"></i><span>সাপোর্ট</span></button><button id="gear" class="hb"><i data-ic="gear" class="ico"></i><span>সেটিংস</span></button></div></header><div class="bnr"><div class="s"><small>WELCOME TO</small><strong>AI <b>WINNER</b></strong><span>Gaming Pattern History</span></div><div class="s"><small>PATTERN SIGNAL</small><strong>ধাপে ধাপে <b>বিশ্লেষণ</b></strong></div></div><div class="dots"><i></i><i></i><i></i></div><div class="mq"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1a1204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 4V6L6 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><div id="mqt"> &nbsp;&nbsp;<b style="color:#7a0a3a">এই অ্যাপ ব্যবহারের সুবিধা ✦</b>&nbsp;&nbsp; আপনার হাতে ঢোকানো ফল থেকে AI নিজে প্যাটার্ন খুঁজে সিগন্যাল দেখায়, তাই আন্দাজে চলতে হয় না। &nbsp;&nbsp;•&nbsp;&nbsp; প্রতিটি সিগন্যালে GOOD বা MEDIUM, সম্ভাবনার শতাংশ এবং কারণ লেখা থাকে। কেন সিগন্যাল এলো তা আপনি নিজে দেখতে পারেন। &nbsp;&nbsp;•&nbsp;&nbsp; স্পষ্ট প্যাটার্ন না থাকলে অ্যাপ "সিগন্যাল নেই" বা "অপেক্ষা করুন" বলে দেয়, জোর করে সিগন্যাল দেয় না। &nbsp;&nbsp;•&nbsp;&nbsp; ব্যালেন্স, স্টেক, জেতা/হারা ও লাভ/লস অ্যাপ নিজে হিসাব করে রাখে। &nbsp;&nbsp;•&nbsp;&nbsp; সব টেবিলের ফল সেভ থাকে। পরে History থেকে দেখে নিজের কাজ যাচাই করা যায়। &nbsp;&nbsp;•&nbsp;&nbsp; Backup নিয়ে রাখলে নতুন ফোনেও সব ডাটা ফেরত পাওয়া যায়। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">কীভাবে সিগন্যাল পাবেন ✦</b>&nbsp;&nbsp; গেম বেছে "সিগন্যাল (লাইভ)" মোডে ঢুকুন। &nbsp;&nbsp;•&nbsp;&nbsp; আসল টেবিলের হিস্ট্রি দেখে একটার পর একটা ফল ইনপুট দিন। যেমন Baccarat-এ PLAYER, BANKER বা TIE, আর Fan Tan-এ ১, ২, ৩, ৪। &nbsp;&nbsp;•&nbsp;&nbsp; কমপক্ষে ১০টি ফল জমলে AI বিশ্লেষণ শুরু করে। সঠিক প্যাটার্ন পেলে পরের হাতের জন্য সিগন্যাল দেখায়। &nbsp;&nbsp;•&nbsp;&nbsp; যত বেশি ফল দেবেন, বিশ্লেষণ তত ভালো হবে। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">আসল ডাটা রাখার নিয়ম ✦</b>&nbsp;&nbsp; গেমের আসল হিস্ট্রি ঠিক যেভাবে এসেছে সেভাবেই ইনপুট দিন। ভুল বা বানানো ফল দেবেন না, কারণ ভুল ডাটা দিলে সিগন্যালও ভুল হবে। &nbsp;&nbsp;•&nbsp;&nbsp; ভুল বাটন চাপলে "শেষটা মুছুন" দিয়ে ঠিক করুন। &nbsp;&nbsp;•&nbsp;&nbsp; টেবিলের কাজ শেষে SAVE &amp; FINISH TABLE চাপলে সেই আসল ফল স্মৃতিতে জমা হয়। AI এই জমা ডাটা দেখে পরের বার আরও ভালো বিশ্লেষণ করে। &nbsp;&nbsp;•&nbsp;&nbsp; পুরোনো হিস্ট্রি একসঙ্গে দিতে চাইলে "প্রশিক্ষণ" মোডে পেস্ট করুন। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;✦&nbsp;&nbsp; </div></div><nav class="cats" id="cats"><button data-t="casino" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-t="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-t="guide" id="guideTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 11h7"/></svg>অ্যাপ ব্যবহারের গাইডলাইন</button><button data-t="pred" id="predTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10zM12 3v4M16 10l4-1M14.500 15l3 4M9.500 15l-3 4M8 10L4 9"/></svg>Football ও Cricket AI</button></nav><div class="sec sc">Casino</div>
@@ -1524,7 +1484,7 @@ body.pr-open{overflow:hidden}
     <div class="card"><h2><i data-ic="backup" class="ico sm"></i>Backup &amp; Restore</h2>
       <div class="tools"><button id="bkp">ব্যাকআপ ডাউনলোড</button><label class="fbtn">Restore (ফাইল আপলোড)<input type="file" id="rfile" accept=".json,application/json" hidden></label></div>
       <div class="muted" id="bkn" style="margin-top:8px"></div><div id="rmsg" class="muted" style="margin-top:6px"></div>
-      <div class="muted" style="margin-top:8px">ব্যাকআপে সেশন, প্যাটার্ন, টেবিল নম্বর, হিসাব ও প্রশিক্ষণ স্মৃতি থাকে; পাসওয়ার্ড বা Authenticator কী থাকে না। নতুন ফোনে আগে রেজিস্টার করে লগইন করুন, তারপর Restore করুন।</div></div>
+      <div class="muted" style="margin-top:8px">ব্যাকআপে সেশন, প্যাটার্ন, টেবিল নম্বর, হিসাব ও প্রশিক্ষণ স্মৃতি থাকে; পাসওয়ার্ড বা Authenticator কী থাকে না। নতুন ফোনে অ্যাপ খুলে ব্যাকআপ ফাইলটি দিন।</div></div>
     <div class="card"><h2><i data-ic="headset" class="ico sm"></i>লাইভ সাপোর্ট</h2><div class="muted">অ্যাপের ভেতর থেকেই Admin-এর সঙ্গে যোগাযোগ করুন।</div><button class="pri" type="button" id="openSupport" style="margin-top:10px">লাইভ সাপোর্ট খুলুন</button></div>
   </div>
   <div id="hdet" class="hide"></div>
@@ -1646,7 +1606,7 @@ body.pr-open{overflow:hidden}
   <p class="muted">ইউরোপিয়ান Roulette (0–36)। RED/BLACK/ODD/EVEN-এ ১:১, একক নম্বরে ৩৫:১। ০ এলে RED/BLACK/ODD/EVEN হারে। কয়েন ভার্চুয়াল, আসল টাকা নয়।</p>
 </section>
 </main>
-<div id="drwbg"></div><aside class="drw" id="drw"><button data-d="home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button data-d="casino"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-d="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-d="set"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button><button id="logout"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>Logout</button></aside><div id="lock" class="hide" role="dialog" aria-modal="true">
+<div id="drwbg"></div><aside class="drw" id="drw"><button data-d="home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button data-d="casino"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-d="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-d="set"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button></aside><div id="lock" class="hide" role="dialog" aria-modal="true">
   <div class="lkc" id="lkA">
     <button type="button" class="gift" id="giftBtn" data-gift aria-label="Gift Box"></button>
     <h3>আপনার ৩০ মিনিটের ফ্রি ট্রায়ালের সময় শেষ হয়েছে।</h3>
@@ -2409,9 +2369,10 @@ function render(){
       '<div class="muted" style="margin-top:6px">বিশ্লেষিত শেষ <b>'+(p.W||'—')+'</b> হাত · শনাক্ত প্যাটার্ন: <b>'+esc(p.rule||'—')+'</b></div>'+
       '<div class="muted">'+p.txt+(p.cls==='med'?' · আত্মবিশ্বাস সীমিত':'')+'</div>'+(p.cal?'<div class="muted">বাস্তব ফলাফল ('+p.cal+'টি) মিলিয়ে কনফিডেন্স সংশোধিত।</div>':'')+(p.N<100?'<div class="warn">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'');
   }
-  if(h===null){fanSig(id,p,el);bank(id,p,document.createElement('div'))}else{el.innerHTML=h;bank(id,p,el)}
-  if(g.rl)rlShow(b,id,p,tm);
-  if(g.A[0]==='DRAGON'&&g.B[0]==='TIGER'){var dS=!tm&&(p.cls==='good'||p.cls==='med')?p.side:null,dR=dS?replay(id):null;dtShow(b,dS,dS?pct(p.ps):0,dR&&!dR.bust&&!dR.halt?Math.round(dR.st):0)}if(!tm&&synOn(id)&&!SYN[id])0;
+  var lk=!!(window.proLocked&&window.proLocked());
+  if(lk){el.className='card sig';el.innerHTML=window.pkgCta()}else if(h===null){fanSig(id,p,el);bank(id,p,document.createElement('div'))}else{el.innerHTML=h;bank(id,p,el)}
+  if(g.rl)rlShow(b,id,p,tm||lk);
+  if(g.A[0]==='DRAGON'&&g.B[0]==='TIGER'){var dS=!tm&&!lk&&(p.cls==='good'||p.cls==='med')?p.side:null,dR=dS?replay(id):null;dtShow(b,dS,dS?pct(p.ps):0,dR&&!dR.bust&&!dR.halt?Math.round(dR.st):0)}if(!tm&&synOn(id)&&!SYN[id])0;
   document.getElementById('lPN').style.display=g.N?'':'none';
 
   var sg=rs.filter(function(r){return r.pred&&r.pred.side&&r.r!=='N'});
@@ -3105,7 +3066,7 @@ $('rNew').onclick=function(){ogS().rou=null;ogG('rou');save();RV.bets={};RV.stac
 
 var OGH={'play-andar':'ogab','play-roulette':'ogrou'},curOG=null;
 function route(){
-  if(live_()&&lstate()==='locked'&&location.hash){location.hash='';return}
+  
   var x=location.hash.slice(1),og=OGH[x]||null,was=curOG;
   if(was&&was!==og){if(was==='ogab')abLeave();else rouLeave()}
   route0();
@@ -3340,7 +3301,6 @@ function tnow(){
 function lstate(){
   var n=tnow();
   if(n<(window.AWSUB||0))return 'ok';
-  if(!LIC.t0||n<LIC.t0+TRIAL)return 'trial';
   return 'locked';
 }
 function api(p,b){return fetch(CFG_API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
@@ -3381,7 +3341,7 @@ window.proLocked=function(){return live_()&&lstate()==='locked'};
 function tick(){
   if(!live_())return;
   var st=lstate();
-  if(st!==lastSt){lastSt=st;applyLock();try{window.__prRender&&window.__prRender()}catch(e){}}
+  if(st!==lastSt){lastSt=st;applyLock();try{if(cur&&location.hash)render()}catch(e){}try{window.__prRender&&window.__prRender()}catch(e){}}
   if(st==='trial'){
     var left=Math.min(TRIAL,Math.max(0,LIC.t0+TRIAL-tnow())),s=Math.max(0,Math.ceil(left/1000)-1);
     $('tH').textContent=p2(Math.floor(s/3600));$('tM').textContent=p2(Math.floor(s%3600/60));$('tS').textContent=p2(s%60);
@@ -3422,134 +3382,14 @@ $('fAct').onsubmit=function(e){
 $('lock').addEventListener('click',function(e){if(e.target===this){$('tgpop').className='';SND.play('warn')}});
 $('tgpop').addEventListener('click',function(e){if(e.target===this||e.target.id==='tgx')this.className='hide'});
 
-function msg(t){$('lmsg').textContent=t}
-function sv(v){['fReg','fLog','fFor'].forEach(function(x){$(x).className=x===v?'fv':'fv hide'});msg('')}
-function guard(){
-  if(!window.crypto||!crypto.subtle){msg('এই ফিচারের জন্য https লিংক বা অ্যাপের ভেতর থেকে খুলুন।');return false}
-  if(Date.now()<lockTill){msg('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।');return false}
-  return true;
-}
-function bad(t){if(++fails>=5){fails=0;lockTill=Date.now()+60000}msg(t)}
-function pwOk(p,p2_){if(p.length<6){msg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।');return false}if(p!==p2_){msg('পাসওয়ার্ড দুটি মিলছে না।');return false}return true}
-$('fReg').onsubmit=function(e){
-  e.preventDefault();if(!guard())return;
-  var u=$('ru').value.trim().toLowerCase(),p=$('rp').value;
-  if(u.length<3){msg('ইউজারনেম কমপক্ষে ৩ অক্ষর দিন।');return}
-  if(!pwOk(p,$('rp2').value))return;
-  var ph=($('rph').value||'').trim();
-  if(!/^[a-z0-9_.]{3,15}$/.test(u)){msg('ইউজারনেমে শুধু ইংরেজি অক্ষর, সংখ্যা, _ বা . দিন।');return}
-  (window.CLOUD?CLOUD.reg(u,p,ph):Promise.resolve()).then(function(){return keep(u,p,ph)})
-  .catch(function(x){bad(x&&x.code==='auth/email-already-in-use'?'এই ইউজারনেম আগে থেকেই আছে।':'রেজিস্ট্রেশন হয়নি, ইন্টারনেট পরীক্ষা করুন।')});
-};
-function keep(u,p,ph){
-  var salt=crypto.getRandomValues(new Uint8Array(16));
-  return hashPw(p,salt).then(function(h){
-    A={u:u,s:hex(salt),h:h,on:true,ph:ph};sA();
-    if(!LIC||LIC.u!==u){LIC={u:u,did:rid(),t0:tnow()};sL()}
-    $('rp').value=$('rp2').value=$('lp').value='';fails=0;touch(true);open_();
-  });
-}
-$('fLog').onsubmit=function(e){
-  e.preventDefault();if(!guard())return;
-  var u=$('lu').value.trim().toLowerCase(),p=$('lp').value;
-  var local=A&&A.u===u?hashPw(p,unhex(A.s)).then(function(h){return h===A.h}):Promise.resolve(false);
-  local.then(function(ok){
-    if(!window.CLOUD){if(!ok)return bad('ইউজারনেম বা পাসওয়ার্ড ভুল।');fails=0;$('lp').value='';touch(true);open_();return}
-    return CLOUD.login(u,p).then(function(){return keep(u,p,ok?A.ph:'')},function(x){
-      if(!ok)throw x;
-      return CLOUD.reg(u,p,A.ph||'').then(function(){return keep(u,p,A.ph)})})
-  }).catch(function(){bad('ইউজারনেম বা পাসওয়ার্ড ভুল, অথবা ইন্টারনেট নেই।')});
-};
-$('fFor').onsubmit=function(e){
-  e.preventDefault();if(!guard())return;
-  var u=$('fu').value.trim().toLowerCase(),p=$('fp').value;
-  if(u!==A.u){bad('এই ইউজারনেম পাওয়া যায়নি।');return}
-  if(!pwOk(p,$('fp2').value))return;
-  chkCode($('fc').value.trim()).then(function(ok){
-    if(!ok){bad('Authenticator কোড ভুল বা মেয়াদ শেষ।');return}
-    var salt=crypto.getRandomValues(new Uint8Array(16));
-    return hashPw(p,salt).then(function(h){A.s=hex(salt);A.h=h;sA();$('fp').value=$('fp2').value=$('fc').value='';fails=0;sv('fLog');msg('নতুন পাসওয়ার্ড সেট হয়েছে। এবার লগইন করুন।')})}).catch(function(){bad('পাসওয়ার্ড বদলানো যায়নি।')});
-};
-$('toFor').onclick=function(){sv('fFor')};$('toLog').onclick=function(){sv('fLog')};
-function touch(f){var n=Date.now();if(f||n-(touch.t||0)>15000){touch.t=n;try{localStorage.setItem(LK,String(n))}catch(e){}}}
-function idleOk(){var l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}return l>0&&Date.now()-l<IDLE}
-function outNow(){if(window.CLOUD)CLOUD.out();try{localStorage.removeItem(LK)}catch(e){}location.hash='';location.reload()}
+window.pkgCta=function(){return '<button type="button" data-pkg="1" style="display:block;width:100%;order:3;margin:0 0 12px;padding:16px 12px;border:0;border-radius:14px;background:linear-gradient(90deg,#ffc928,#ff8a1f,#ff4fa3);color:#2a0a00;font:inherit;font-size:17px;font-weight:800;cursor:pointer">🔒 সিগন্যাল দেখতে প্যাকেজ অ্যাক্টিভ করুন</button>'};
+document.addEventListener('click',function(e){var t=(e.composedPath?e.composedPath()[0]:e.target);if(t&&t.closest&&t.closest('[data-pkg]')){e.preventDefault();e.stopImmediatePropagation();if(window.openPro)window.openPro()}},true);
 function live_(){return !$('app').classList.contains('hide')}
-['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){if(live_())touch()},true)});
-setInterval(function(){if(live_()&&!idleOk())outNow()},60000);
-document.addEventListener('visibilitychange',function(){if(live_()&&!idleOk())outNow();else if(live_()){tick();syncLic()}});
-function open_(){$('login').className='hide';$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
-$('logout').onclick=outNow;
-function askPhone(){return new Promise(function(done){
-  var w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:999999;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px';
-  w.innerHTML='<div style="width:100%;max-width:340px;background:#141c1f;color:#fff;border-radius:16px;padding:18px"><b>আপনার মোবাইল নম্বর দিন</b><input type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:12px;border-radius:10px;border:1px solid #555;background:#fff;color:#000;font-size:18px"><div style="display:flex;gap:10px"><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px">বাতিল</button><button type="button" style="flex:1;padding:12px;border:0;border-radius:10px;background:#f2b134;color:#111;font-weight:700">ঠিক আছে</button></div></div>';
-  document.body.appendChild(w);var i=w.querySelector('input'),b=w.querySelectorAll('button');
-  function end(v){w.remove();done(v.replace(/[\s-]/g,''))}
-  b[0].onclick=function(){end('')};b[1].onclick=function(){end(i.value)};i.focus();
-})}
-$('gLogin').onclick=function(){
-  if(!window.CLOUD){msg('ইন্টারনেট পরীক্ষা করুন।');return}
-  var btn=this;btn.disabled=true;msg('');
-  firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(c){
-    var user=c.user,ref=firebase.firestore().doc('users/'+user.uid);
-    return ref.get().then(function(d){
-      if(d.exists)return d.data();
-      return askPhone().then(function(ph){
-      if(!/^01[3-9][0-9]{8}$/.test(ph))throw {code:'phone'};
-      var x={u:String(user.displayName||user.email||'User').slice(0,50),ph:ph};
-      return ref.set(x).then(function(){return x});
-      });
-    }).then(function(x){
-      A={u:x.u,s:'',h:'',on:true,ph:x.ph};sA();
-      if(!LIC||LIC.u!==x.u){LIC={u:x.u,did:rid(),t0:tnow()};sL()}
-      touch(true);open_();
-    });
-  }).catch(function(e){
-    if(e.code==='phone'){CLOUD.out();msg('সঠিক মোবাইল নম্বর দিন, তারপর আবার চেষ্টা করুন।')}
-    else msg('সাইন ইন হয়নি, আবার চেষ্টা করুন।')
-  }).then(function(){btn.disabled=false});
-};
-if(A&&!A.on){A=null;try{localStorage.removeItem(AK)}catch(e){}}
-if(A&&A.sec){delete A.sec;sA()}
-if(!A)sv('fReg');else sv('fLog');
-if(A&&A.on&&idleOk()){touch(true);open_()}
+document.addEventListener('visibilitychange',function(){if(live_()){tick();syncLic()}});
+function open_(){$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
+if(!A)A={u:'',ph:''};
+open_();
 </script>
-<script>(function(){
-var T={fLog:'লগ ইন',fReg:'সাইন আপ',fFor:'নতুন পাসওয়ার্ড সেট'};
-var _sv=window.sv;
-window.sv=function(v){_sv(v);document.getElementById('ltitle').textContent=T[v]||'';document.getElementById('lx').classList.toggle('hide',v==='fLog'||v==='fReg')};
-document.getElementById('lx').onclick=function(){sv('fLog')};
-[].forEach.call(document.querySelectorAll('#login .eye'),function(b){b.onclick=function(){var i=b.parentNode.querySelector('input'),on=i.type==='password';i.type=on?'text':'password';b.classList.toggle('on',on)}});
-var rp=document.getElementById('rp');
-function rules(){var v=rp.value,ok={len:v.length>=6&&v.length<=20,up:/[A-Z]/.test(v),num:/[0-9]/.test(v)};[].forEach.call(document.querySelectorAll('#rules li'),function(l){l.classList.toggle('ok',!!ok[l.dataset.r])})}
-rp.addEventListener('input',rules);
-var cur=document.getElementById('fReg').classList.contains('hide')?(document.getElementById('fFor').classList.contains('hide')?'fLog':'fFor'):'fReg';
-sv(cur);
-})();</script>
-<script>(function(){
-var cv=document.getElementById('capcv'),code='';
-function rn(n){var a=new Uint32Array(1);try{crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
-function gen(){
-  code='';for(var i=0;i<4;i++)code+=rn(10);
-  var x=cv.getContext('2d'),W=cv.width,H=cv.height,i;
-  x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  for(i=0;i<5;i++){x.strokeStyle='rgba(60,60,60,'+(.25+rn(30)/100)+')';x.lineWidth=2+rn(2);x.beginPath();x.moveTo(rn(W),rn(H));x.bezierCurveTo(rn(W),rn(H),rn(W),rn(H),rn(W),rn(H));x.stroke()}
-  x.textBaseline='middle';x.textAlign='center';
-  for(i=0;i<4;i++){x.save();x.translate(W/8+i*W/4,H/2+rn(14)-7);x.rotate((rn(50)-25)/100);x.font='bold '+(62+rn(12))+'px Arial,sans-serif';x.fillStyle='#222';x.fillText(code.charAt(i),0,0);x.restore()}
-  for(i=0;i<40;i++){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(rn(W),rn(H),2,2)}
-}
-gen();
-cv.onclick=document.getElementById('caprf').onclick=function(){gen();document.getElementById('rcap').value=''};
-var f=document.getElementById('fReg'),orig=f.onsubmit;
-f.onsubmit=function(e){
-  var ph=document.getElementById('rph').value.trim(),cp=document.getElementById('rcap').value.trim();
-  if(!/^0?1[3-9][0-9]{8}$/.test(ph)){e.preventDefault();msg('সঠিক ফোন নম্বর দিন (যেমন 01XXXXXXXXX)।');return}
-  if(cp!==code){e.preventDefault();msg('ভেরিফিকেশন কোড ভুল। আবার চেষ্টা করুন।');gen();document.getElementById('rcap').value='';return}
-  return orig.call(this,e);
-};
-document.getElementById('rph').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,11)};
-document.getElementById('rcap').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,4)};
-})();</script>
 <script>(function(){var b=document.body,$=function(i){return document.getElementById(i)};
 function tab(x){b.dataset.tab=x;[].forEach.call(document.querySelectorAll('#cats button'),function(c){c.className=c.dataset.t===x?'on':''})}
 b.dataset.tab='casino';
@@ -3791,6 +3631,7 @@ function ydHtml(){
 /* ---- cards ---- */
 function fbCard(m){
   var o='<div class="sc fb">'+sh('⚽',m.time,'',m.comp)+'<div class="st">'+tr(m.home)+tr(m.away)+'</div>';
+  if(LK())return o+window.pkgCta()+'</div>';
   if(!m.p)return o+'<div class="sn">Not enough stats for this match (cup or new league), so no prediction was made.</div></div>';
   var h=Math.round(m.p[0]),d=Math.round(m.p[1]),a=Math.round(m.p[2]),pk=m.pick,who=pk==='H'?m.home:(pk==='A'?m.away:null);
   return o+'<div class="og">'+bx('W1',h,pk==='H')+bx('DRAW',d,pk!=='H'&&pk!=='A')+bx('W2',a,pk==='A')+bx('1X',h+d,0,1)+bx('12',h+a,0,1)+'</div>'+
@@ -3798,6 +3639,7 @@ function fbCard(m){
 }
 function crCard(m){
   var o='<div class="sc cr">'+sh('🏏',m.time,m.live?' <b class="lv">LIVE</b>':'',(m.type||'').toUpperCase())+'<div class="st">'+tr(m.a)+tr(m.b)+'</div>';
+  if(LK())return o+window.pkgCta()+'</div>';
   if(!m.p)return o+'<div class="sn">No team rating for this match (women, club or league teams), so no prediction was made.</div></div>';
   var w=m.pick==='A'?m.a:m.b;
   return o+'<div class="og two">'+bx('W1 · TEAM 1',m.p[0],m.pick==='A')+bx('W2 · TEAM 2',m.p[1],m.pick!=='A')+'</div>'+
@@ -3830,7 +3672,7 @@ function load(force){
     if(!j||!j.ok)throw 0;PR.d=j;PR.at=j.at||Date.now();try{localStorage.setItem(PK,JSON.stringify({d:j,at:PR.at}))}catch(e){}render();
   }).catch(function(){PR.err=PR.d?'Could not reach the server. Showing previously saved data.':'Could not reach the server. Check the link and your internet connection.';render()});
 }
-function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false);if(LK())setTimeout(function(){if(window.openPro)window.openPro()},350)}
+function show(){['home','settings','game','guide'].forEach(function(i){var e=$(i);if(e)e.className='hide'});$('pred').className='';scrollTo(0,0);load(false)}
 function hide(){if($('pred').className==='')$('pred').className='hide'}
 $('predTab').addEventListener('click',function(e){e.stopImmediatePropagation();show()},true);
 $('prback').onclick=function(){hide();location.hash='';$('home').className='';scrollTo(0,0)};
@@ -4121,8 +3963,7 @@ var BLOCK='#sig,#finCard,#btns,.fc,[data-en],label.fbtn,#rfile,.tlock,#pred .pn'
 document.addEventListener('click',function(e){
   if(!window.proLocked||!window.proLocked())return;
   var t=e.target;if(!t||!t.closest)return;
-  if(t.closest('#pro,#plk,#proBtn,[data-pro]'))return;
-  if(t.closest('.gc.prov:not(.pred),.s.tb')){e.preventDefault();e.stopImmediatePropagation();showMsg('⏰ ৩০ মিনিটের ফ্রি সময় শেষ হয়েছে। অনুগ্রহ করে Pro Subscription নিয়ে অ্যাপটি সক্রিয় করুন। (এখানে চাপুন)');return}
+  if(t.closest('#pro,#plk,#proBtn,[data-pro],[data-pkg]'))return;
   if(t.closest(BLOCK)){e.preventDefault();e.stopImmediatePropagation();showPlk()}
 },true);
 document.addEventListener('change',function(e){
@@ -4632,9 +4473,10 @@ function proof(a){
 }
 function draw(){
   if(!ready){w.innerHTML='<p>লোড হচ্ছে...</p><button data-x="1">←</button>';return}
-  var a=list(),s=crSig(a),win=a.filter(function(x){return x.s>=0&&good(x)}).length,loss=a.filter(function(x){return x.s>=0&&!good(x)}).length;
+  var a=list(),lk=!!(window.proLocked&&window.proLocked()),s=lk?-1:crSig(a),win=a.filter(function(x){return x.s>=0&&good(x)}).length,loss=a.filter(function(x){return x.s>=0&&!good(x)}).length;
   var why;
-  if(s>=0){var nm=R[s][1];why='<b style="font-size:17px">🔔 '+nm+' · '+(info.cls==='good'?'GOOD':'MEDIUM')+'</b><br>কেন এলো: আগের রাউন্ডগুলোতে '+nm+(s?' বা বেশি':'')+' আসা ও না-আসার ধারায় অ্যাপের প্যাটার্ন নিয়ম মিলেছে। এটা অল্প নমুনার মিল, আসবে তার প্রমাণ নয়।<br>আসল সম্ভাবনা: প্রায় '+(s?Math.round(97/R[s][0]):35)+'%<br><span class="m">“পাস” মানে '+(s?nm+' বা তার উপরে':'শুধু '+nm)+' আসা।</span>'}
+  if(lk)why=window.pkgCta();
+  else if(s>=0){var nm=R[s][1];why='<b style="font-size:17px">🔔 '+nm+' · '+(info.cls==='good'?'GOOD':'MEDIUM')+'</b><br>কেন এলো: আগের রাউন্ডগুলোতে '+nm+(s?' বা বেশি':'')+' আসা ও না-আসার ধারায় অ্যাপের প্যাটার্ন নিয়ম মিলেছে। এটা অল্প নমুনার মিল, আসবে তার প্রমাণ নয়।<br>আসল সম্ভাবনা: প্রায় '+(s?Math.round(97/R[s][0]):35)+'%<br><span class="m">“পাস” মানে '+(s?nm+' বা তার উপরে':'শুধু '+nm)+' আসা।</span>'}
   else why='<span class="m">'+(a.length<10?'সিগন্যালের জন্য আরও '+(10-a.length)+' রাউন্ড দিন।':'এখন সিগন্যাল নেই। সিগন্যাল এলে তার কারণ এখানে দেখাবে।')+'</span>';
   view=day?a.filter(function(x){return x.t&&new Date(x.t).toLocaleDateString('en-CA')===day}):last?a.slice(-last):a;
   var grid=R.map(function(r,i){return '<button class="rg'+(i===s?' sig':'')+'" data-k="'+i+'" style="font-size:14px;background:'+r[2]+'">'+r[1]+(i===s?'<br>🔔 সিগন্যাল':'')+(all?'<br>'+a.filter(function(x){return x.k===i}).length+' বার':'')+'</button>'}).join('');
@@ -4884,7 +4726,7 @@ function listen(){
 function reset(){stops.forEach(function(s){s()});stops=[];db=ref=me=uid=null;chat={};msgs=[];menu=null;seen=typedAt=0;primed=false;complain=false;box.textContent='';$('spQuick').textContent='';$('spChat').classList.add('hide');$('scMenuBtn').classList.add('hide');$('spForm').classList.remove('hide');clearPic();note('');head()}
 function connect(){
  var main=firebase.auth().currentUser;
- if(main)return Promise.resolve({app:firebase.app(),uid:main.uid});
+ if(main&&!main.isAnonymous)return Promise.resolve({app:firebase.app(),uid:main.uid});
  var g=firebase.apps.filter(function(a){return a.name==='guest'})[0]||firebase.initializeApp(FB,'guest'),au=g.auth();
  return new Promise(function(ok){var un=au.onAuthStateChanged(function(u){setTimeout(function(){un()});ok(u)})})
  .then(function(u){return u||au.signInAnonymously().then(function(c){return c.user})}).then(function(u){return {app:g,uid:u.uid}});
@@ -4928,12 +4770,12 @@ function prefill(){var g=get('aw-support')||{},a=get('pattern-ai-acct')||{},logg
 function shown(){if(!ref)prefill();var h=$('homeSupport');if(h)h.style.boxShadow='';markRead();down()}
 function open(){if($('app').classList.contains('hide')){root.classList.remove('hide');shown()}else location.hash='support'}
 function close(){root.classList.add('hide');if(location.hash==='#support')location.hash=''}
-$('openSupport').onclick=$('homeSupport').onclick=$('loginSupport').onclick=open;
+$('openSupport').onclick=$('homeSupport').onclick=open;
 $('spBack').onclick=close;
 $('scMenuBtn').onclick=function(){menu=null;quick()};
 $('scLang').onclick=function(){lang=lang==='bn'?'en':'bn';put('aw-lang',lang);words()};
 addEventListener('hashchange',function(){if(location.hash==='#support')shown()});
-if(window.CLOUD){var last;firebase.auth().onAuthStateChanged(function(u){var id=u?u.uid:'';if(last!==undefined&&last!==id)reset();last=id})}
+if(window.CLOUD){var last;firebase.auth().onAuthStateChanged(function(u){var id=u&&!u.isAnonymous?u.uid:'';if(last!==undefined&&last!==id)reset();last=id})}
 setInterval(head,30000);
 prefill();words();
 })();
@@ -4984,14 +4826,14 @@ function shrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(
  do{var k=Math.min(1,max/Math.max(i.width,i.height));c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.8;q=Math.max(.5,q-.07)}while(d.length>600000&&max>200);
  URL.revokeObjectURL(u);ok(d)};i.src=u})}
 $('subShot').onchange=function(){pic='';var f=this.files[0];if(f)shrink(f).then(function(d){pic=d;say('স্ক্রিনশট নেওয়া হয়েছে।',true)}).catch(function(){say('ছবি খোলা যায়নি।')})};
-$('subPayForm').onsubmit=function(e){e.preventDefault();if(!db){say('আগে লগইন করুন।');return}
+$('subPayForm').onsubmit=function(e){e.preventDefault();if(!db){say('ইন্টারনেট চালু করে আবার চেষ্টা করুন।');return}
  var sender=$('subSender').value.replace(/[\s-]/g,'').replace(/^\+?88/,''),txid=$('subTxn').value.replace(/\s/g,'').toUpperCase();
  if(!/^01[3-9][0-9]{8}$/.test(sender))return say('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।');
  if(!/^[A-Z0-9]{6,30}$/.test(txid))return say('সঠিক Transaction ID দিন।');
  if(!pic)return say('পেমেন্টের স্ক্রিনশট দিন।');
  var btn=$('subSubmit'),d=days,m=method,img=pic;btn.disabled=true;say('জমা হচ্ছে…',true);
  db.doc('users/'+uid).get().then(function(s){var x=s.data()||{},r=db.collection('payRequests').doc(),b=db.batch();
-  b.set(r,{uid:uid,name:String(x.u||'').slice(0,50),phone:String(x.ph||'').slice(0,20),days:d,amount:price(d),method:m,sender:sender,txid:txid,status:'pending',createdAt:FV()});
+  b.set(r,{uid:uid,name:String(x.u||'Guest').slice(0,50),phone:String(x.ph||sender).slice(0,20),days:d,amount:price(d),method:m,sender:sender,txid:txid,status:'pending',createdAt:FV()});
   b.set(db.doc('payShots/'+r.id),{uid:uid,img:img});
   b.set(db.doc('payTxns/'+m+'_'+txid),{uid:uid,requestId:r.id});
   return b.commit()})
@@ -5022,13 +4864,14 @@ function thread(list){var box=$('subHistory');box.textContent='';
   box.appendChild(g)})}
 function stop(){stops.forEach(function(s){s()});stops=[];db=null;uid='';sub=null;cfg={};relock();status()}
 function fail(){say('তথ্য লোড হয়নি। Firestore Rules পরীক্ষা করুন।')}
-if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){stop();$('subHistory').textContent='';if(!u||u.isAnonymous)return;
+if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){stop();$('subHistory').textContent='';if(!u){firebase.auth().signInAnonymously().catch(function(){});return}
  db=firebase.firestore();uid=u.uid;
  stops.push(db.doc('subscriptions/'+uid).onSnapshot(function(d){var x=d.data({serverTimestamps:'estimate'});sub=x||null;relock();status()},fail));
  stops.push(db.doc('paymentConfig/public').onSnapshot(function(d){cfg=d.data()||{};plans()},fail));
  stops.push(db.collection('payRequests').where('uid','==',uid).onSnapshot(function(q){thread(q.docs.map(function(d){var x=d.data();x.id=d.id;return x}))},fail))});
-function open(){modal.classList.add('on');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';status();plans();if(!db)say('প্যাকেজ কিনতে ইন্টারনেট চালু করে অ্যাকাউন্টে লগইন করুন।')}
+function open(){modal.classList.add('on');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';status();plans();if(!db)say('প্যাকেজ কিনতে ইন্টারনেট চালু করুন।')}
 function close(){modal.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+window.openPro=open;
 ['subOpen','lockSubOpen','lockSubOpen2'].forEach(function(i){if($(i))$(i).addEventListener('click',open)});
 [].forEach.call(modal.querySelectorAll('[data-subclose]'),function(b){b.addEventListener('click',close)});
 setInterval(function(){if(db&&modal.classList.contains('on'))status()},30000);
