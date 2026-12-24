@@ -4116,14 +4116,13 @@ function showMsg(t){
   pl.textContent=t;pl.classList.add('on');clearTimeout(pt);pt=setTimeout(hidePlk,7000);
   try{SND.play('warn')}catch(e){}
 }
-/* ট্রায়াল শেষ ও Pro না থাকলে: সিগন্যাল, ফল ইনপুট/ইমপোর্ট, Restore আর টিমের নামে চাপলে শুধু ছোট বার্তা */
-var BLOCK='#sig,#pred .pn';
+/* ট্রায়াল শেষ হলে শুধু সিগন্যাল আউটপুট প্রিমিয়াম-গেট হবে। গেম ওপেন, রেজাল্ট ইনপুট/ইমপোর্ট, হিস্ট্রি ও অন্যান্য ফিচার ব্লক হবে না। */
+var BLOCK='';
 document.addEventListener('click',function(e){
   if(!window.proLocked||!window.proLocked())return;
   var t=e.target;if(!t||!t.closest)return;
   if(t.closest('#pro,#plk,#proBtn,[data-pro]'))return;
-  if(t.closest('.gc.prov:not(.pred),.s.tb')){e.preventDefault();e.stopImmediatePropagation();showMsg('👑 Premium Signal Access প্রয়োজন। রেজাল্ট ও হিস্ট্রি ব্যবহার চালিয়ে যান; সিগন্যাল পেতে যেকোনো প্যাকেজ নির্বাচন করে সাবস্ক্রিপশন সক্রিয় করুন। এখানে চাপুন');return}
-  if(t.closest(BLOCK)){e.preventDefault();e.stopImmediatePropagation();showPlk()}
+  if(BLOCK&&t.closest(BLOCK)){e.preventDefault();e.stopImmediatePropagation();showPlk()}
 },true);
 document.addEventListener('change',function(e){
   if(window.proLocked&&window.proLocked()&&e.target&&e.target.id==='rfile'){e.stopImmediatePropagation();e.target.value='';showPlk()}
@@ -5035,6 +5034,13 @@ setInterval(function(){if(db&&modal.classList.contains('on'))status()},30000);
 })();
 </script>
 
+
+<style id="aw-floating-support-style">
+#awFloatingSupport{position:fixed;right:12px;bottom:110px;z-index:8800;width:48px;height:48px;border-radius:50%;border:2px solid #73eaff;background:linear-gradient(135deg,#163d9b,#071b45);color:#fff;box-shadow:0 4px 18px #00bfff66;display:flex;align-items:center;justify-content:center;font-size:23px;touch-action:none;cursor:grab;user-select:none}
+#awFloatingSupport:after{content:'লাইভ';position:absolute;bottom:-17px;font-size:10px;color:#9deaff;font-weight:800}
+</style>
+<button id="awFloatingSupport" type="button" aria-label="লাইভ সাপোর্ট খুলুন" title="টেনে সরান অথবা ক্লিক করে লাইভ চ্যাট খুলুন">💬</button>
+<script>(function(){var b=document.getElementById('awFloatingSupport'),sx=0,sy=0,dx=0,dy=0,moved=false;function down(e){sx=e.clientX;sy=e.clientY;dx=sx-(parseFloat(b.style.left)||b.getBoundingClientRect().left);dy=sy-(parseFloat(b.style.top)||b.getBoundingClientRect().top);moved=false;b.setPointerCapture&&b.setPointerCapture(e.pointerId)}function move(e){if(!b.hasPointerCapture||!b.hasPointerCapture(e.pointerId))return;if(Math.abs(e.clientX-sx)>5||Math.abs(e.clientY-sy)>5)moved=true;if(moved){b.style.left=Math.max(0,Math.min(innerWidth-52,e.clientX-dx))+'px';b.style.top=Math.max(0,Math.min(innerHeight-60,e.clientY-dy))+'px';b.style.right='auto';b.style.bottom='auto'}}function up(){if(!moved){var h=document.getElementById('homeSupport');if(h)h.click();else if(window.openSupport)window.openSupport()}}b.addEventListener('pointerdown',down);b.addEventListener('pointermove',move);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)})();</script>
 </body>
 </html>
 <style>
@@ -5064,10 +5070,12 @@ var t=box.querySelector('.tt');setInterval(function(){n=(n+1)%4;t.className='tt 
     if(locked()){
       if(!el.dataset.premiumGate){el.dataset.premiumGate='1';original=el.innerHTML;}
       el.classList.remove('wait');
-      el.innerHTML='<div style="text-align:center;padding:18px 12px;border:1px solid #ffc928;border-radius:14px;background:linear-gradient(135deg,#211044,#081c36);color:#fff"><div style="font-size:25px">👑</div><h3 style="color:#ffd84d;margin:7px 0">PREMIUM SIGNAL ACCESS</h3><p style="margin:7px 0;line-height:1.6">আপনার রেজাল্ট সফলভাবে সংরক্ষণ করা হয়েছে।<br>AI সিগন্যাল ও বিস্তারিত বিশ্লেষণ পেতে Premium Subscription সক্রিয় করুন।</p><p style="font-size:13px;color:#d9c9ff">যেকোনো একটি প্যাকেজ নির্বাচন করে সাবস্ক্রিপশন চালু করুন।</p><button type="button" data-premium-package="1" style="width:100%;padding:12px;border:0;border-radius:11px;background:linear-gradient(#ffe27a,#e0a526);color:#241600;font-weight:900;font-size:15px">💎 প্রিমিয়াম আপডেট করুন · প্যাকেজ দেখুন</button></div>';
+      el.innerHTML='<div style="text-align:center;padding:18px 12px;border:1px solid #ffc928;border-radius:14px;background:linear-gradient(135deg,#211044,#081c36);color:#fff"><div style="font-size:25px">👑</div><h3 style="color:#ffd84d;margin:7px 0">PREMIUM SIGNAL ACCESS</h3><p style="margin:7px 0;line-height:1.6">আপনার রেজাল্ট সফলভাবে সংরক্ষণ করা হয়েছে।<br>AI সিগন্যাল ও বিস্তারিত বিশ্লেষণ পেতে Premium Subscription সক্রিয় করুন।</p><p style="font-size:13px;color:#d9c9ff">সিগন্যাল পেতে যেকোনো একটি প্যাকেজ নির্বাচন করে সাবস্ক্রিপশন সক্রিয় করুন।</p><p style="font-size:13px;color:#ffe29a">প্রয়োজনে লাইভ চ্যাটে কথা বলুন।</p><button type="button" data-premium-package="1" style="width:100%;padding:12px;border:0;border-radius:11px;background:linear-gradient(#ffe27a,#e0a526);color:#241600;font-weight:900;font-size:15px">💎 প্যাকেজ নির্বাচন করুন</button><button type="button" id="premiumLiveChat" style="width:100%;margin-top:8px;padding:11px;border:1px solid #36d8ff;border-radius:11px;background:#102b50;color:#8deaff;font-weight:800">💬 লাইভ সাপোর্টে কথা বলুন</button></div>';
+      var chatBtn=el.querySelector('#premiumLiveChat');if(chatBtn)chatBtn.onclick=function(){var h=document.getElementById('homeSupport');if(h)h.click()};
     }else if(el.dataset.premiumGate){delete el.dataset.premiumGate;el.innerHTML=original;try{window.__prRender&&window.__prRender()}catch(e){}}
   }
-  document.addEventListener('click',function(e){if(e.target&&e.target.closest('[data-premium-package]')){try{if(window.openPro)window.openPro()}catch(err){}});\n  var mo=new MutationObserver(gate);
+  document.addEventListener('click',function(e){if(e.target&&e.target.closest('[data-premium-package]')){try{if(window.openPro)window.openPro()}catch(err){}}});
+  var mo=new MutationObserver(gate);
   function start(){var el=document.getElementById('sig');if(el)mo.observe(el,{childList:true,subtree:true,characterData:true});gate();setInterval(gate,800)}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
