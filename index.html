@@ -8,6 +8,20 @@
 -->
 
 <html lang="bn">
+<!--
+APP-UPDATE-NUMBER: B2
+
+AI সহকারীর জন্য মালিকের স্থায়ী নির্দেশ (অ্যাপের স্ক্রিনে কখনো দেখাবে না):
+1. মালিক এই ফাইল দিয়ে যেকোনো পরিবর্তন চাইলে, পরিবর্তন করা নতুন HTML দেওয়ার সময় আলাদা করে বলার অপেক্ষা না করে উপরের APP-UPDATE-NUMBER এক বাড়াবে (B1 → B2 → B3 ...)। পুরোনো নম্বর কেটে নতুন নম্বর লিখবে।
+2. নতুন ফাইলের নাম দেবে index_<নতুন নম্বর>.html।
+3. নিচের ইতিহাসে নতুন লাইন যোগ করবে; আগের লাইন ও এই নির্দেশ মুছবে না।
+4. ফাইল না বদলালে (শুধু প্রশ্নের উত্তর দিলে) নম্বর বাড়াবে না।
+5. মালিক জানতে চাইলে ফাইলের নাম নয়, ভেতরের APP-UPDATE-NUMBER দেখে বলবে কোন ফাইল কত নম্বর।
+
+আপডেট ইতিহাস:
+B1 (2026-12-26): নতুন প্যাটার্ন সিগন্যাল নিয়ম, সেটিংসে নিয়ম বাছাই, হিস্ট্রিতে দুই নদী।
+B2 (2026-12-26): দুই নিয়মের নদী একই ঘরের ডিজাইনে উপর-নিচে, কোন নদী দেখাবে তার সেটিং।
+-->
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet"><title>AI WINNER</title>
@@ -1888,7 +1902,64 @@ function backtestW(h,w){
   for(var i=s;i<n;i++){var x=runPat(h.slice(Math.max(0,i-w),i));if(x){tot++;if(x.side===h[i])hit++}}
   return [hit,tot];
 }
-function signal(rs,W,mem,X){X=X||{skip:4,wp:3,lim:0,warn:120,rounds:rs.length,rec:false};
+/* === B1: নতুন প্যাটার্ন নিয়ম === */
+function newMode(){return S.cfg.mth==='new'}
+function nrCalc(q){ /* q: আগের ফল 'A'/'B' (Tie বাদ) */
+  var n=q.length,runs=[],i;
+  if(!n)return {total:0,a:0,rule:'—'};
+  for(i=0;i<n;i++){if(i&&q[i]===q[i-1])runs[runs.length-1].len++;else runs.push({s:q[i],st:i,len:1})}
+  var cur=runs[runs.length-1],prev=runs[runs.length-2],last=q[n-1],alt=1,a=0,t=0,rule;
+  while(alt<n&&q[n-alt]!==q[n-alt-1])alt++;
+  function add(x){t++;if(x==='A')a++}
+  function other(x){return x==='A'?'B':'A'}
+  if(alt>=4){rule='Alternating';
+    var m=Math.min(alt,5),cs=n-alt,st=0;
+    for(i=1;i<=cs;i++){if(i===cs||q[i]===q[i-1]){
+      for(var j=st+m-1;j<i;j++)if(q[j]===last){add(q[j+1]);break}
+      st=i}}
+  }else if(cur.len>=2){rule='Streak';
+    var k=Math.min(cur.len,5);
+    for(i=0;i<runs.length-1;i++){var r=runs[i];if(r.s===last&&r.len>=k)add(r.len>k?last:other(last))}
+  }else if(prev&&prev.len>=2){rule='Repeat';
+    var L=Math.min(prev.len,5);
+    for(i=0;i<runs.length-2;i++){var x=runs[i];if(x.s===prev.s&&Math.min(x.len,5)===L)add(runs[i+1].len>=2?last:prev.s)}
+  }else{rule='Single';
+    for(i=0;i<runs.length-1;i++){var y=runs[i];if(y.s===last)add(q[y.st+1])}
+  }
+  return {total:t,a:a,rule:rule};
+}
+function nrSignal(q){
+  var c=nrCalc(q),n=q.length;
+  if(c.total<5)return {cls:'no',n:n,why:'নমুনা কম (অতীত মিল '+c.total+'টি, দরকার অন্তত ৫টি)'};
+  var side=c.a*2>=c.total?'A':'B',hit=side==='A'?c.a:c.total-c.a,ps=hit/c.total;
+  if(hit*5<c.total*3)return {cls:'no',n:n,why:'NO CLEAR SIGNAL (কোনো দিক ৬০% হয়নি)'};
+  return {cls:ps>=0.7?'good':'med',side:side,ps:ps,pA:c.a/c.total,n:n,W:n,k:c.total,m:2,rk:'',rule:c.rule,
+    txt:'অতীতে '+c.total+'টি মিলের মধ্যে '+hit+' বার এই দিক এসেছে। এটি অনুমান, নিশ্চিত নয়।'};
+}
+function onlyAB(str){return String(str).replace(/[^AB]/g,'').split('')}
+function oldView(rs){return rs.map(function(r){
+  if(r.o!==undefined)return {r:r.r,l:r.l,pred:r.o?{cls:'med',side:r.o}:null};
+  if(r.pred&&r.pred.m===2)return {r:r.r,l:r.l,pred:null};
+  return r})}
+function signal(rs,W,mem,X){
+  if(!newMode())return signalOld(oldView(rs),W,mem,X);
+  return nrSignal(onlyAB(mem||rs.map(function(r){return r.r}).join('')));
+}
+/* দুই নিয়মের আলাদা নদী (আগের নদীর ঘরের ডিজাইনেই) */
+function rvShow(){var v=S.cfg.rv;return v==='old'||v==='new'?v:'both'}
+function ruleItems(rs,which){
+  var seq=onlyAB((S.man[cur]||'')+(S.t[cur]||'')),a=[];
+  rs.forEach(function(r,i){
+    var side=null,med=false;
+    if(which==='new'){var q=nrSignal(seq);side=q.side;med=q.cls==='med'}
+    else if(r.o!==undefined){side=r.o;med=r.oc==='med'}
+    else if(r.pred&&r.pred.m!==2){side=r.pred.side;med=r.pred.cls==='med'}
+    if(side)a.push({k:r.r==='N'?'t':(r.r===side?'w':'l'),m:med,n:i+1});
+    if(r.r==='A'||r.r==='B')seq.push(r.r);
+  });
+  return a;
+}
+function signalOld(rs,W,mem,X){X=X||{skip:4,wp:3,lim:0,warn:120,rounds:rs.length,rec:false};
   var seq=[];
   rs.forEach(function(r){if(r.r!=='N')seq.push(r.r)});
   var n=seq.length;
@@ -1953,10 +2024,13 @@ function add(id,k,lab){
   var rs=R(id),p=sigFor(id),has=(p.cls==='good'||p.cls==='med');
   var e={r:k,ts:Date.now(),pred:has?{cls:p.cls,side:p.side,ps:p.ps,rk:p.rk||'',k:p.k||0}:{cls:p.cls}};
   if(lab)e.l=lab;
+  if(newMode()){var po=signalOld(oldView(rs),cfg().win,memStr(id),sigX(id));e.o=po.side||null;e.oc=po.cls}
+  if(p.m)e.pred.m=2;
   if((G[id].dig||G[id].rl||G[id].sic)&&lab){
     var q2=sigOE(id),q3=G[id].sic?{cls:'no'}:sigP3(id);
     e.p2=(q2.cls==='good'||q2.cls==='med')?{cls:q2.cls,side:q2.side,ps:q2.ps,rk:q2.rk||'',k:q2.k||0}:{cls:q2.cls};
     e.p3=(q3.cls==='good'||q3.cls==='med')?(G[id].rl?{cls:q3.cls,side:q3.side,ps:q3.ps,rk:q3.rk||'',k:q3.k||0}:{cls:q3.cls,ex:q3.ex,ps:q3.ps,k:q3.k||0}):{cls:q3.cls};
+    if(q2.m)e.p2.m=2;if(q3.m)e.p3.m=2;
     S.pd2=S.pd2||{};S.pd3=S.pd3||{};
     var AK_=cf2().ask;
     if(e.p2.side){e.p2.en=(!AK_||S.pd2[id]===1)?1:0;e.p2.dec=(!AK_||S.pd2[id]===0||S.pd2[id]===1)?1:0}
@@ -2114,6 +2188,7 @@ function sigP3(id){return G[id].rl?sigLH(id):sig3For(id)}
 /* ---- ৩ সংখ্যা সিগন্যাল: ৪টার মধ্যে যে সংখ্যাটা আসার সম্ভাবনা সবচেয়ে কম সেটা বাদ, বাকি ৩টা ধরা ---- */
 function sig3For(id){return sig3(R(id),cfg().win,sigX(id))}
 function sig3(rs,W,X){
+  if(newMode())return {cls:'no',n:rs.length,why:'নতুন নিয়ম শুধু দুই দিকের সিগন্যালে কাজ করে; এই অংশে সিগন্যাল বন্ধ।'};
   var recs=rs.filter(function(r){return r.l}),seq=recs.map(function(r){return String(r.l)}),n=seq.length;
   if(n<MIN)return {cls:'wait',n:n};
   var f=0,lf=-1,ws=0,ls=-1,i,p;
@@ -2259,8 +2334,14 @@ function riverGrid(a){
 }
 function fanRiver(id,rs){
   var g=G[id],tr=(g.dig||g.rl)?[['bs',g.A[0]+' / '+g.B[0],'#2a8cff'],['oe','ODD / EVEN','#ff3d8f'],['num',g.rl?'1-18 / 19-36':'৩ সংখ্যা','#a45cff']]:g.sic?[['bs','BIG / SMALL','#f5c542'],['oe','ODD / EVEN','#ff3d8f']]:[['bs',g.A[0]+' / '+g.B[0],'#f5c542']],o='',any=false;
+  var rows=[];
   tr.forEach(function(t){
-    var a=riverItems(rs,t[0],g.rl),w=0,l=0,tt=0;
+    if(t[0]!=='bs'){rows.push(t);return}
+    if(rvShow()!=='new')rows.push(['bs',t[1]+' · আগের নিয়ম',t[2],'old']);
+    if(rvShow()!=='old')rows.push(['bs',t[1]+' · নতুন নিয়ম',t[2],'new']);
+  });
+  rows.forEach(function(t){
+    var a=t[3]?ruleItems(rs,t[3]):riverItems(rs,t[0],g.rl),w=0,l=0,tt=0;
     a.forEach(function(x){if(x.k==='w')w++;else if(x.k==='l')l++;else tt++});
     var d=w+l,p=d?Math.round(w*100/d):null,pc=p===null?'var(--mu)':(p>=60?'#2fd47a':(p>=50?'#f2b134':'#ff6b6b'));
     o+='<div class="rvr"><div class="rvh"><b style="color:'+t[2]+'">'+t[1]+'</b><span class="rvp" style="color:'+pc+'">'+(p===null?'—':'সঠিক '+p+'%')+' <small>('+w+' ✓ · '+l+' ✗'+(tt?' · '+tt+' টাই':'')+')</small></span></div>'+(a.length?riverGrid(a):'<div class="rve">এখনো কোনো সিগন্যাল ধরা হয়নি।</div>')+'</div>';
@@ -3204,11 +3285,17 @@ function sigSetUI(){
     '<label>নিজের সংখ্যা <input type="number" id="sgc" min="0" max="9" value="'+o.sg+'"></label></div></div>';
   h+='<label class="swr"><span><b>জয়ের Animation (Confetti)</b><small>সঠিক সিগন্যালে আতশবাজি ও Confetti</small></span><input type="checkbox" id="animck"'+(o.anim?' checked':'')+'></label>';
   h+='<label class="swr"><span><b>এন্ট্রি জিজ্ঞাসা (হ্যাঁ / না বাটন)</b><small>বন্ধ থাকলে কোথাও “ধরবেন? হ্যাঁ/না” আসবে না, প্রতিটি সিগন্যাল নিজে থেকেই ধরা হিসেবে গণ্য হবে। চালু করলে সব সিগন্যালে হ্যাঁ/না বাটন দেখাবে।</small></span><input type="checkbox" id="askck"'+(o.ask?' checked':'')+'></label>';
+  var mb=function(v,t){var on=(v==='new')===newMode();return '<button data-mth="'+v+'" class="'+(on?'on':'')+'">'+t+(on?' ✓':'')+'</button>'};
+  h='<div class="swr" style="display:block;cursor:default"><b>সিগন্যাল দেওয়ার নিয়ম</b><small>যেটি চালু, শুধু সেই নিয়মে সিগন্যাল আসবে। নিচের সিগন্যাল সেটিংস শুধু আগের নিয়মে কাজ করে।</small><div class="tools" style="margin-top:8px">'+mb('old','আগের নিয়ম')+mb('new','নতুন নিয়ম')+'</div></div>'+h;
+  var vb=function(v,t){var on=rvShow()===v;return '<button data-rv="'+v+'" class="'+(on?'on':'')+'">'+t+(on?' ✓':'')+'</button>'};
+  h='<div class="swr" style="display:block;cursor:default"><b>সিগন্যাল নদী দেখা</b><small>কোন নিয়মের নদী দেখবেন। সিগন্যাল কোন নিয়মে আসবে তা এতে বদলায় না।</small><div class="tools" style="margin-top:8px">'+vb('old','আগের নদী')+vb('new','নতুন নদী')+vb('both','দুইটাই')+'</div></div>'+h;
   $('sigset').innerHTML=h;
 }
 function numSet(k,v,min,max){v=Math.floor(+v);if(isNaN(v))return;S.cfg[k]=Math.max(min,Math.min(max,v));save();sigSetUI()}
 $('sigset').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rv){S.cfg.rv=b.dataset.rv;save();sigSetUI();try{render()}catch(x){}return}
+  if(b.dataset.mth){S.cfg.mth=b.dataset.mth;save();sigSetUI();try{render()}catch(x){}return}
   if(b.dataset.sk!=null)numSet('skip',b.dataset.sk,0,99);
   else if(b.dataset.mc!=null)numSet('mc',b.dataset.mc,50,90);
   else if(b.dataset.sg!=null)numSet('sg',b.dataset.sg,0,9);
