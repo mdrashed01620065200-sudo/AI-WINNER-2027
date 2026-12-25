@@ -9,7 +9,7 @@
 
 <html lang="bn">
 <!--
-APP-UPDATE-NUMBER: B2
+APP-UPDATE-NUMBER: B3
 
 AI সহকারীর জন্য মালিকের স্থায়ী নির্দেশ (অ্যাপের স্ক্রিনে কখনো দেখাবে না):
 1. মালিক এই ফাইল দিয়ে যেকোনো পরিবর্তন চাইলে, পরিবর্তন করা নতুন HTML দেওয়ার সময় আলাদা করে বলার অপেক্ষা না করে উপরের APP-UPDATE-NUMBER এক বাড়াবে (B1 → B2 → B3 ...)। পুরোনো নম্বর কেটে নতুন নম্বর লিখবে।
@@ -21,6 +21,7 @@ AI সহকারীর জন্য মালিকের স্থায়�
 আপডেট ইতিহাস:
 B1 (2026-12-26): নতুন প্যাটার্ন সিগন্যাল নিয়ম, সেটিংসে নিয়ম বাছাই, হিস্ট্রিতে দুই নদী।
 B2 (2026-12-26): দুই নিয়মের নদী একই ঘরের ডিজাইনে উপর-নিচে, কোন নদী দেখাবে তার সেটিং।
+B3 (2026-12-26): নতুন নিয়মে ১৬টি প্যাটার্ন ও সেটিংসে তার তালিকা।
 -->
 <head>
 <meta charset="utf-8">
@@ -1928,13 +1929,50 @@ function nrCalc(q){ /* q: আগের ফল 'A'/'B' (Tie বাদ) */
   }
   return {total:t,a:a,rule:rule};
 }
+/* ১৬টি প্যাটার্ন (নতুন নিয়ম) */
+var PAT16=['Long Dragon / Long Tiger','Ping-Pong','Double Jump','Triple Jump','Two-One','One-Two','Three-One','Break','Mirror','Staircase','Reverse Staircase','Four-Four','Three-Two','Sandwich','Choppy','Tie Streak'];
+function patName(R){ /* R: ধারা [{s,len}], শেষটি চলমান */
+  var n=R.length;if(!n)return '';
+  function l(i){return i<n?R[n-1-i].len:0}
+  var c=l(0),a=l(1),b=l(2),d=l(3),S1=R[n-1].s,S2=n>1?R[n-2].s:'';
+  if(d===4&&b===3&&a===2&&c===1)return PAT16[10];
+  if(d===1&&b===2&&a===3&&c<=4)return PAT16[9];
+  if(d===2&&b===3&&a===2&&c<=3||d===3&&b===2&&a===3&&c<=2)return PAT16[12];
+  if(d&&((d===3&&b===1&&a===3&&c===1)||(d===1&&b===3&&a===1&&c<=3)))return PAT16[6];
+  if(d&&((d===a&&b===c&&a+b===3)||(c<b&&d===a&&a+b===3))){
+    var two=a===2?S2:R[n-3].s;return two==='A'?PAT16[4]:PAT16[5]}
+  if(d===2&&b===2&&a===2&&c<=2)return PAT16[2];
+  if(c===3&&a===1&&b===3)return PAT16[13];
+  if(c===2&&a===2&&b===2)return PAT16[8];
+  if(a===4&&c>=2&&c<=4)return PAT16[11];
+  if(a===3&&c>=2&&c<=3)return PAT16[3];
+  if(a>=4&&c===1)return PAT16[7];
+  if(c>=5)return PAT16[0];
+  if(c===1&&a===1&&b===1&&d===1)return PAT16[1];
+  if(n>=6){var one=0,tw=0;for(var i=0;i<6;i++){if(l(i)===1)one++;else if(l(i)===2)tw++}if(one+tw===6&&one>=2&&tw>=2)return PAT16[14]}
+  return '';
+}
+function patCalc(q){
+  var R=[],seen=[],t=0,a=0,name='';
+  for(var i=0;i<q.length;i++){
+    if(i&&q[i]===q[i-1])R[R.length-1].len++;else R.push({s:q[i],len:1});
+    seen.push({p:patName(R),s:q[i],k:Math.min(R[R.length-1].len,5),len:R[R.length-1].len});
+  }
+  var now=seen[seen.length-1];if(!now)return {name:'',total:0,a:0};
+  name=now.p;
+  if(name&&name!==PAT16[0]&&name!==PAT16[1])for(var j=0;j<seen.length-1;j++){var x=seen[j];
+    if(x.p===name&&x.s===now.s&&x.len===now.len){t++;if(q[j+1]==='A')a++}}
+  return {name:name,total:t,a:a};
+}
 function nrSignal(q){
-  var c=nrCalc(q),n=q.length;
-  if(c.total<5)return {cls:'no',n:n,why:'নমুনা কম (অতীত মিল '+c.total+'টি, দরকার অন্তত ৫টি)'};
+  var c=nrCalc(q),n=q.length,p=patCalc(q),tag=p.name?p.name+' · ':'';
+  if(p.total>=5){c.total=p.total;c.a=p.a;c.rule=p.name}
+  else if(p.name){c.rule=p.name+' ('+c.rule+' হিসাব)'}
+  if(c.total<5)return {cls:'no',n:n,why:tag+'নমুনা কম (অতীত মিল '+c.total+'টি, দরকার অন্তত ৫টি)'};
   var side=c.a*2>=c.total?'A':'B',hit=side==='A'?c.a:c.total-c.a,ps=hit/c.total;
-  if(hit*5<c.total*3)return {cls:'no',n:n,why:'NO CLEAR SIGNAL (কোনো দিক ৬০% হয়নি)'};
+  if(hit*5<c.total*3)return {cls:'no',n:n,why:tag+'NO CLEAR SIGNAL (কোনো দিক ৬০% হয়নি)'};
   return {cls:ps>=0.7?'good':'med',side:side,ps:ps,pA:c.a/c.total,n:n,W:n,k:c.total,m:2,rk:'',rule:c.rule,
-    txt:'অতীতে '+c.total+'টি মিলের মধ্যে '+hit+' বার এই দিক এসেছে। এটি অনুমান, নিশ্চিত নয়।'};
+    txt:tag+'অতীতে '+c.total+'টি মিলের মধ্যে '+hit+' বার এই দিক এসেছে। এটি অনুমান, নিশ্চিত নয়।'};
 }
 function onlyAB(str){return String(str).replace(/[^AB]/g,'').split('')}
 function oldView(rs){return rs.map(function(r){
@@ -1943,7 +1981,9 @@ function oldView(rs){return rs.map(function(r){
   return r})}
 function signal(rs,W,mem,X){
   if(!newMode())return signalOld(oldView(rs),W,mem,X);
-  return nrSignal(onlyAB(mem||rs.map(function(r){return r.r}).join('')));
+  var z=nrSignal(onlyAB(mem||rs.map(function(r){return r.r}).join(''))),m=rs.length;
+  if(m>1&&rs[m-1].r==='N'&&rs[m-2].r==='N'){if(z.why)z.why='Tie Streak · '+z.why;else z.txt='Tie Streak · '+z.txt}
+  return z;
 }
 /* দুই নিয়মের আলাদা নদী (আগের নদীর ঘরের ডিজাইনেই) */
 function rvShow(){var v=S.cfg.rv;return v==='old'||v==='new'?v:'both'}
@@ -3289,6 +3329,7 @@ function sigSetUI(){
   h='<div class="swr" style="display:block;cursor:default"><b>সিগন্যাল দেওয়ার নিয়ম</b><small>যেটি চালু, শুধু সেই নিয়মে সিগন্যাল আসবে। নিচের সিগন্যাল সেটিংস শুধু আগের নিয়মে কাজ করে।</small><div class="tools" style="margin-top:8px">'+mb('old','আগের নিয়ম')+mb('new','নতুন নিয়ম')+'</div></div>'+h;
   var vb=function(v,t){var on=rvShow()===v;return '<button data-rv="'+v+'" class="'+(on?'on':'')+'">'+t+(on?' ✓':'')+'</button>'};
   h='<div class="swr" style="display:block;cursor:default"><b>সিগন্যাল নদী দেখা</b><small>কোন নিয়মের নদী দেখবেন। সিগন্যাল কোন নিয়মে আসবে তা এতে বদলায় না।</small><div class="tools" style="margin-top:8px">'+vb('old','আগের নদী')+vb('new','নতুন নদী')+vb('both','দুইটাই')+'</div></div>'+h;
+  h+='<details class="swr" style="display:block"><summary><b>নতুন সিগন্যাল প্যাটার্ন তালিকা ('+PAT16.length+'টি)</b></summary><small>'+PAT16.map(function(x,i){return (i+1)+'. '+x}).join('<br>')+'</small></details>';
   $('sigset').innerHTML=h;
 }
 function numSet(k,v,min,max){v=Math.floor(+v);if(isNaN(v))return;S.cfg[k]=Math.max(min,Math.min(max,v));save();sigSetUI()}
