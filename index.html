@@ -9,7 +9,7 @@
 
 <html lang="bn">
 <!--
-APP-UPDATE-NUMBER: B3
+APP-UPDATE-NUMBER: B4
 
 AI সহকারীর জন্য মালিকের স্থায়ী নির্দেশ (অ্যাপের স্ক্রিনে কখনো দেখাবে না):
 1. মালিক এই ফাইল দিয়ে যেকোনো পরিবর্তন চাইলে, পরিবর্তন করা নতুন HTML দেওয়ার সময় আলাদা করে বলার অপেক্ষা না করে উপরের APP-UPDATE-NUMBER এক বাড়াবে (B1 → B2 → B3 ...)। পুরোনো নম্বর কেটে নতুন নম্বর লিখবে।
@@ -22,6 +22,7 @@ AI সহকারীর জন্য মালিকের স্থায়�
 B1 (2026-12-26): নতুন প্যাটার্ন সিগন্যাল নিয়ম, সেটিংসে নিয়ম বাছাই, হিস্ট্রিতে দুই নদী।
 B2 (2026-12-26): দুই নিয়মের নদী একই ঘরের ডিজাইনে উপর-নিচে, কোন নদী দেখাবে তার সেটিং।
 B3 (2026-12-26): নতুন নিয়মে ১৬টি প্যাটার্ন ও সেটিংসে তার তালিকা।
+B4 (2026-12-26): অ্যাপ্রুভ হলে ভাউচার ছাড়া নিজে চালু, পরে রিজেক্ট হলে লক।
 -->
 <head>
 <meta charset="utf-8">
@@ -4935,11 +4936,13 @@ prefill();words();
 'use strict';
 var $=function(i){return document.getElementById(i)},modal=$('subModal');if(!modal)return;
 var PLANS=[[3,'৩ দিন'],[7,'৭ দিন'],[15,'১৫ দিন'],[30,'৩০ দিন'],[365,'৩৬৫ দিন (১ বছর)']];
-var db,uid='',cfg={},days=30,method='bkash',pic='',sub=null,stops=[];
+var db,uid='',cfg={},days=30,method='bkash',pic='',sub=null,stops=[],reqs=[],busy={};
 var FV=function(){return firebase.firestore.FieldValue.serverTimestamp()};
 function el(t,x,c){var e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
 function say(t,ok){$('subMsg').className=ok?'sub-msg-ok':'sub-msg-err';$('subMsg').textContent=t}
-function until(){return sub?sub.base.toMillis()+sub.days*86400000:0}
+/* যে রিকোয়েস্ট দিয়ে চালু হয়েছে সেটি পরে রিজেক্ট হলে সেই মেয়াদ বাতিল */
+function revoked(){return !!sub&&reqs.some(function(x){return x.status==='rejected'&&x.voucherCode===sub.voucher})}
+function until(){return sub?sub.base.toMillis()+(revoked()?0:sub.days*86400000):0}
 function relock(){window.AWSUB=until();try{lastSt='';applyLock();tick();window.__prRender&&window.__prRender()}catch(e){}}
 function status(){var u=until(),on=u>Date.now();$('subStatus').className='sub-status '+(on?'active':'expired');
  $('subStatus').textContent=on?'● সাবস্ক্রিপশন চালু · মেয়াদ শেষ '+new Date(u).toLocaleString('bn-BD'):'● সাবস্ক্রিপশন সক্রিয় নেই'}
@@ -4976,21 +4979,22 @@ function redeem(req,code,btn){btn.disabled=true;
    t.update(vr,{status:'used',usedAt:FV()});t.set(sr,{voucher:code,days:v.data().days,base:base,updatedAt:FV()});t.update(rr,{status:'activated',activatedAt:FV()})})})})}
  run().catch(function(e){if(e.code!=='permission-denied'||!sub)throw e;return run(!(until()>Date.now()))})
  .then(function(){say('অভিনন্দন! আপনার সাবস্ক্রিপশন চালু হয়েছে।',true)})
- .catch(function(){btn.disabled=false;say('ভাউচারটি সঠিক নয় বা আগে ব্যবহার হয়েছে।')})}
-function thread(list){var box=$('subHistory');box.textContent='';
+ .catch(function(){btn.disabled=false;say('চালু করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।')})}
+function thread(list){reqs=list;relock();status();var box=$('subHistory');box.textContent='';
  if(!list.length){box.textContent='এখনো কোনো পেমেন্ট রিকোয়েস্ট নেই।';return}
  list.sort(function(a,b){return (b.createdAt?b.createdAt.toMillis():Date.now())-(a.createdAt?a.createdAt.toMillis():Date.now())});
  list.forEach(function(x){var g=el('div','','pm-group');
   g.appendChild(el('div',x.days+' দিন · ৳'+x.amount+' · '+x.method.toUpperCase()+'\nযে নম্বর থেকে: '+x.sender+'\nTxID: '+x.txid+'\n'+(x.createdAt?x.createdAt.toDate().toLocaleString('bn-BD'):''),'pm me'));
   var a=el('div','','pm');g.appendChild(a);
-  if(x.status==='pending')a.textContent='আপনার পেমেন্ট রিকোয়েস্ট চেক করা হচ্ছে। পেমেন্ট সফল হলে অ্যাকাউন্ট চালু করার ভাউচার দেওয়া হবে।';
+  if(x.status==='pending')a.textContent='আপনার পেমেন্ট রিকোয়েস্ট চেক করা হচ্ছে। অ্যাপ্রুভ হলে অ্যাকাউন্ট নিজে থেকেই চালু হবে।';
   else if(x.status==='rejected')a.textContent='পেমেন্ট রিকোয়েস্ট বাতিল হয়েছে। '+(x.reason||'');
-  else if(x.status==='activated')a.textContent='✓ ভাউচার '+x.voucherCode+' ব্যবহার হয়েছে। সাবস্ক্রিপশন চালু হয়েছিল।';
-  else{a.textContent='পেমেন্ট সফল হয়েছে। আপনার ভাউচার: '+x.voucherCode;
-   var i=el('input');i.placeholder='এখানে ভাউচার কোড লিখুন';i.autocomplete='off';var b=el('button','অ্যাক্টিভেট করুন','sub-submit');b.type='button';
-   b.onclick=function(){var c=i.value.trim().toUpperCase();if(c!==x.voucherCode)return say('ভুল ভাউচার কোড।');redeem(x,c,b)};a.appendChild(i);a.appendChild(b)}
+   else if(x.status==='activated'||(sub&&sub.voucher===x.voucherCode))a.textContent='✓ পেমেন্ট অ্যাপ্রুভ হয়েছে। সাবস্ক্রিপশন চালু হয়েছিল।';
+   else if(!x.voucherCode)a.textContent='পেমেন্ট অ্যাপ্রুভ হয়েছে, চালু হওয়ার অপেক্ষায়।';
+   else{a.textContent='পেমেন্ট অ্যাপ্রুভ হয়েছে। অ্যাকাউন্ট চালু হচ্ছে…';
+    var b=el('button','আবার চেষ্টা করুন','sub-submit');b.type='button';b.onclick=function(){redeem(x,x.voucherCode,b)};a.appendChild(b);
+    if(!busy[x.id]){busy[x.id]=1;redeem(x,x.voucherCode,b)}}
   box.appendChild(g)})}
-function stop(){stops.forEach(function(s){s()});stops=[];db=null;uid='';sub=null;cfg={};relock();status()}
+function stop(){stops.forEach(function(s){s()});stops=[];db=null;uid='';sub=null;reqs=[];busy={};cfg={};relock();status()}
 function fail(){say('তথ্য লোড হয়নি। Firestore Rules পরীক্ষা করুন।')}
 if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){stop();$('subHistory').textContent='';if(!u){firebase.auth().signInAnonymously().catch(function(){});return}
  db=firebase.firestore();uid=u.uid;
