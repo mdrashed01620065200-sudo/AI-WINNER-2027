@@ -4229,17 +4229,117 @@ function on(k){return !(D.off||[])[k]}
 function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function rk(v){var k=0;R.forEach(function(r,i){if(v>=r[0])k=i});return k}
 function list(){return ALL[id]||(ALL[id]=[])}
-/* Baccarat/Fan Tan-এর একই signal() ইঞ্জিন: প্রতিটা অন বাটনের জন্য "পাস হতো (A) / হতো না (B)" ধারা পরীক্ষা */
-var info=null;
-function crSig(a){
-  var tail=a.slice(-600),best=-1,o=cf2();info=null;
-  R.forEach(function(r,i){
-    if(!on(i))return;
-    var rs=tail.map(function(x,n){return{r:hit(x.k,i)?'A':'B',pred:n>=tail.length-8&&x.s===i?{side:'A',cls:'med'}:null}});
-    var p=window.signal(rs,cfg().win,'',{skip:o.skip,wp:o.wp,lim:0,warn:o.warn,rounds:rs.length,rec:false});
-    if((p.cls==='good'||p.cls==='med')&&p.side==='A'&&(!info||p.ps>=info.ps)){info=p;best=i}
+/* ===== Crash Signal Engine =====
+   Low = 2×-এর নিচে, High = 2× বা বেশি। প্রতিটা প্যাটার্ন শুধু আগের ফল দেখে ধরা হয়। */
+var PT={LOW_STREAK:['Low Streak',5],LOW_CLUSTER:['Low Cluster',10],EXT_LOW:['Extended Low',20],HIGH_CLUSTER:['High Cluster',10],HIGH_STREAK:['High Streak',5],HIGH_SPIKE:['High Spike',5],UP:['Upward Trend',10],DOWN:['Downward Trend',10],ALT:['Alternating Pattern',5],REPEAT:['Repeat Pattern',10],VOLATILE:['High Volatility',10],NONE:['No Clear Pattern',5]};
+var MINR=5,SCAN=3000,NEED=30,ZMIN=3.2;
+/* ks[0..end-1] পর্যন্ত ফল থেকে প্যাটার্ন */
+function detect(ks,end){
+  if(end<MINR)return [];
+  var p=[],i,low=function(j){return ks[j]<2};
+  function count(n,f){var c=0;for(var j=end-n;j<end;j++)if(f(j))c++;return c}
+  function streak(f){var c=0;for(var j=end-1;j>=0&&c<50&&f(j);j--)c++;return c}
+  var ls=streak(low),hs=streak(function(j){return !low(j)});
+  if(ls>=3)p.push('LOW_STREAK');
+  if(end>=10&&count(10,low)>=7)p.push('LOW_CLUSTER');
+  if(ls>=7||(end>=20&&count(20,low)>=15))p.push('EXT_LOW');
+  if(end>=10&&count(10,function(j){return !low(j)})>=7)p.push('HIGH_CLUSTER');
+  if(hs>=3)p.push('HIGH_STREAK');
+  if(ks[end-1]>=5)p.push('HIGH_SPIKE');
+  if(end>=10){
+    var a=0,b=0,m=0,v=0,sl=0;
+    for(i=0;i<5;i++){a+=ks[end-10+i];b+=ks[end-5+i]}
+    m=(a+b)/10;
+    for(i=0;i<10;i++){var d=ks[end-10+i]-m;v+=d*d;sl+=(i-4.5)*d}
+    sl/=82.5;
+    if((b-a)/5>=1&&sl>0.15)p.push('UP');
+    if((a-b)/5>=1&&sl<-0.15)p.push('DOWN');
+  }
+  var alt=true;for(i=end-4;i<end;i++)if(low(i)===low(i-1)){alt=false;break}
+  if(alt)p.push('ALT');
+  var same=ks[end-1]===ks[end-2]&&ks[end-2]===ks[end-3],cyc=end>=6;
+  for(i=1;cyc&&i<=3;i++)if(ks[end-i]!==ks[end-i-3])cyc=false;
+  if(same||cyc)p.push('REPEAT');
+  if(end>=10&&Math.sqrt(v/10)>=2)p.push('VOLATILE');
+  if(!p.length)p.push('NONE');
+  return p;
+}
+function windows(ks){
+  return [5,10,20,50].filter(function(n){return ks.length>=n}).map(function(n){
+    var h=0;for(var j=ks.length-n;j<ks.length;j++)if(ks[j]>=2)h++;
+    return {n:n,high:h,low:n-h};
   });
-  return best;
+}
+/* প্রমাণ: একই প্যাটার্নের পরের ফল কি সাধারণ হারের চেয়ে নির্ভরযোগ্যভাবে বেশি পাস করেছে? */
+function evaluate(all,enabled){
+  var ks=all.slice(-SCAN),n=ks.length,now=detect(ks,n),out={wait:n<MINR,patterns:now,win:windows(ks),target:-1,stats:{},best:null};
+  if(out.wait)return out;
+  var occ={},tot=[0,0,0,0,0,0,0],N=0,t,i,j;
+  now.forEach(function(c){occ[c]=[]});
+  for(j=MINR;j<n;j++){
+    var k=ks[j];N++;for(t=0;t<7;t++)if(hit(k,t))tot[t]++;
+    var f=detect(ks,j);for(i=0;i<f.length;i++)if(occ[f[i]])occ[f[i]].push(k);
+  }
+  now.forEach(function(c){
+    var o=occ[c],h2=0;o.forEach(function(k){if(k>=2)h2++});
+    out.stats[c]={n:o.length,h2:h2,base2:N?tot[2]/N:0};
+    if(c==='NONE'||o.length<NEED)return;
+    for(t=0;t<7;t++){
+      if(!enabled(t))continue;
+      var p0=tot[t]/N;if(p0<=0||p0>=1)continue;
+      var h=0,late=0,half=o.length>>1;
+      for(j=0;j<o.length;j++)if(hit(o[j],t)){h++;if(j>=half)late++}
+      var z=(h-o.length*p0)/Math.sqrt(o.length*p0*(1-p0));
+      /* একাধিক পরীক্ষা হয় বলে কড়া সীমা, আর সাম্প্রতিক অর্ধেকেও ফল টিকতে হবে */
+      if(z>=ZMIN&&late/(o.length-half)>p0&&(!out.best||z>out.best.z))out.best={z:z,code:c,t:t,hits:h,n:o.length,base:p0};
+    }
+  });
+  if(out.best)out.target=out.best.t;
+  return out;
+}
+
+var info=null,EV=null,evKey='',showH=false;
+function crSig(a){
+  var z=a[a.length-1],key=id+'|'+a.length+'|'+(z?z.t+':'+z.k:'')+'|'+(D.off||[]).join();
+  if(key!==evKey){EV=evaluate(a.map(function(x){return x.k}),on);evKey=key}
+  var b=EV.best;info=b?{cls:b.z>=4?'good':'med',ps:b.hits/b.n}:null;
+  return EV.target;
+}
+/* প্রতি রাউন্ডে একটাই রেকর্ড, সব প্যাটার্ন একসঙ্গে; ফলের সঙ্গেই সেভ হয় */
+function record(a){
+  var z=a[a.length-1];crSig(a);if(EV.wait)return;
+  var b=EV.best,c=b?b.code:EV.patterns[0],st=EV.stats[c];
+  z.g={id:id.slice(0,3).toUpperCase()+'-'+a.length+'-'+z.t.toString(36).slice(-5),p:EV.patterns.slice(),w:EV.patterns.map(function(c){return PT[c][1]}),t:z.t,s:EV.target,
+    a:b?{c:c,h:b.hits,n:b.n,base:b.base}:{c:c,h:st.h2,n:st.n,base:st.base2}};
+}
+function pc(x){return (x*100).toFixed(1)+'%'}
+function accText(g){
+  var q=g.a;if(!q.n)return 'আগের কোনো উদাহরণ নেই';
+  return (g.s>=0?R[g.s][1]+' পাস':'পরের ফল 2×+')+' '+q.h+'/'+q.n+' = '+pc(q.h/q.n)+' (সাধারণ হার '+pc(q.base)+', '+PT[q.c][0]+')';
+}
+function histHtml(a){
+  var h=[],i;
+  for(i=a.length-1;i>=0&&h.length<50;i--){
+    var x=a[i],g=x.g;if(!g)continue;var nx=a[i+1];
+    h.push('<div style="border-top:1px solid #ffffff22;padding:6px 0"><b>'+g.id+'</b> · '+new Date(g.t).toLocaleString('bn-BD')+
+    '<br>ট্রিগার ফল: '+lab(x)+' · '+(g.s>=0?'🔔 সিগন্যাল '+R[g.s][1]:'NO RELIABLE PREDICTION')+
+    '<br>প্যাটার্ন: '+g.p.map(function(c,n){return PT[c][0]+' (শেষ '+g.w[n]+')'}).join(', ')+
+    '<br>পরের ফল: '+(nx?lab(nx)+(g.s>=0?(hit(nx.k,g.s)?' ✓':' ✗'):''):'অপেক্ষা')+
+    '<br>ঐতিহাসিক হার: '+accText(g)+'</div>');
+  }
+  return '<div style="max-height:320px;overflow-y:auto;font-size:12px">'+(h.join('')||'<div class="m">এখনো কোনো রেকর্ড নেই। নতুন ফল দিলে জমা হবে।</div>')+'</div>';
+}
+function reason(a){
+  crSig(a);var o=EV,h;
+  if(o.wait)h='<b style="font-size:17px">⏳ WAIT</b><br><span class="m">বিশ্লেষণের জন্য আরও '+(MINR-a.length)+' রাউন্ড দিন।</span>';
+  else{
+    var b=o.best;
+    h=b?'<b style="font-size:17px">🔔 '+R[b.t][1]+' · '+(info.cls==='good'?'GOOD':'MEDIUM')+'</b><br>কারণ: '+PT[b.code][0]+'-এর পরে আগে '+b.hits+'/'+b.n+' বার পাস ('+pc(b.hits/b.n)+'), সাধারণ হার '+pc(b.base)+'।<br><span class="m">এটা অতীতের হিসাব, জেতার নিশ্চয়তা নয়।</span>'
+      :'<b style="font-size:17px">⛔ NO RELIABLE PREDICTION</b><br><span class="m">কোনো প্যাটার্নে নির্ভরযোগ্য পূর্বাভাসের প্রমাণ পাওয়া যায়নি।</span>';
+    h+='<div style="margin-top:8px"><b>শনাক্ত প্যাটার্ন</b>'+o.patterns.map(function(c){var t=o.stats[c];return '<div>• '+PT[c][0]+' (শেষ '+PT[c][1]+') <span class="m">'+(t.n?'এর পরে 2×+ এসেছে '+t.h2+'/'+t.n:'আগের উদাহরণ নেই')+'</span></div>'}).join('')+'</div>'+
+    '<div class="m" style="margin-top:6px">'+o.win.map(function(w){return 'শেষ '+w.n+': High '+w.high+' / Low '+w.low}).join('<br>')+'</div>';
+  }
+  return h+'<button data-h="1" style="width:100%;margin-top:8px">🗂 সিগন্যাল হিস্ট্রি '+(showH?'▲':'▼')+'</button>'+(showH?histHtml(a):'');
 }
 /* ফল IndexedDB-তে ১০০০টা করে ভাগে থাকে, তাই লাখ লাখ রেজাল্টও রাখা যায় */
 function store(g,from,done){
@@ -4317,7 +4417,7 @@ function guide(){
   li('কীভাবে ইনপুট দেবেন',['আসল গেমে রাউন্ড শেষ হলে ক্রাশ পয়েন্ট যে রেঞ্জে পড়ে সেই বাটন একবার চাপুন। একবার চাপ = একটা রাউন্ড।','সঠিক সংখ্যা রাখতে চাইলে 15× বাটনের পাশের ঘরে লিখে “যোগ” চাপুন (বাটন আর ঘর, দুটোই দেবেন না)।','পুরোনো হিস্ট্রি “প্রশিক্ষণ”-এ পুরোনো থেকে নতুন ক্রমে পেস্ট করুন। ওগুলোতে পাস/লস ধরা হয় না।','ভুল চাপলে “শেষটা মুছুন”।'])+
   li('কোন বাটনে কোন ফল জমা হয়',R.map(function(r,i){return r[1]+' বাটন: '+(i<6?r[0]+' থেকে '+(R[i+1][0]-.01).toFixed(2):'15 বা তার বেশি')}))+
   li('কেন দেবেন',['হিস্ট্রি না থাকলে প্যাটার্ন বের করা যায় না। বাদ পড়া বা বানানো ফল দিলে হিসাব ভুল হবে।'])+
-  li('সিগন্যাল কখন ও কীভাবে আসে',['কমপক্ষে ১০ রাউন্ড লাগে।','ক্রাশে ডান-বাম নেই। শুধু দেখা হয় ফল সিগন্যালের গুনে পৌঁছেছে কিনা। ৫×, ১০× আগে থেকে বলা যায় না।','শেষ ১০, ১৫, ২০… রাউন্ডে টানা ধারা বা অদলবদল প্যাটার্ন খোঁজা হয়।','যে বাটনে ✅ আছে শুধু সেটায় সিগন্যাল আসে, একবারে একটা। বাটনটা বড় ও উজ্জ্বল হয়।','পরপর ২টা ভুল হলে '+o.skip+' রাউন্ড বিরতি। একই বাটনে ঘনঘন সিগন্যালের পরও বিরতি।','GOOD মানে প্যাটার্ন বেশি পরিষ্কার, MEDIUM মানে তুলনায় দুর্বল। কোনোটাই জেতার নিশ্চয়তা নয়।'])+
+  li('সিগন্যাল কখন ও কীভাবে আসে',['কমপক্ষে ৫ রাউন্ড না হলে WAIT।','প্রতিটা ফলের পরে শেষ ৫, ১০, ২০ ও ৫০ রাউন্ড বিশ্লেষণ করা হয়।','প্যাটার্নটা আগে অন্তত ৩০ বার এসে সাধারণ হারের চেয়ে স্পষ্ট ভালো ফল দিলে তবেই সিগন্যাল (শেষ ৩০০০ রাউন্ড দেখা হয়)।','প্রমাণ না থাকলে NO RELIABLE PREDICTION।','যে বাটনে ✅ আছে শুধু সেটায় সিগন্যাল আসে, একবারে একটা।','কোনো সিগন্যালই জেতার নিশ্চয়তা নয়।'])+
   li('পাস নাকি ভুল',['সিগন্যালের রেঞ্জ বা তার উপরে এলে ✓, নিচে এলে ✗।','1×–1.49× সিগন্যাল শুধু ওই রেঞ্জ এলেই ✓।','3× বা উপরের সিগন্যাল মিস হলেও ফল 2× বা বেশি হলে রেজাল্টে “2✓” দেখাবে। ২× আলাদা হিসাবে সেটা জয়।'])+'</div>';
 }
 function amt(){return D.am||(D.am={base:20,bal:2500,max:0,mx:[2,2,2,2,2,2,2]})}
@@ -4383,9 +4483,7 @@ function proof(a){
 function draw(){
   if(!ready){w.innerHTML='<p>লোড হচ্ছে...</p><button data-x="1">←</button>';return}
   var a=list(),lk=false,s=crSig(a),win=a.filter(function(x){return x.s>=0&&good(x)}).length,loss=a.filter(function(x){return x.s>=0&&!good(x)}).length;
-  var why;
-  if(s>=0){var nm=R[s][1];why='<b style="font-size:17px">🔔 '+nm+' · '+(info.cls==='good'?'GOOD':'MEDIUM')+'</b><br>কেন এলো: আগের রাউন্ডগুলোতে '+nm+(s?' বা বেশি':'')+' আসা ও না-আসার ধারায় অ্যাপের প্যাটার্ন নিয়ম মিলেছে। এটা অল্প নমুনার মিল, আসবে তার প্রমাণ নয়।<br>আসল সম্ভাবনা: প্রায় '+(s?Math.round(97/R[s][0]):35)+'%<br><span class="m">“পাস” মানে '+(s?nm+' বা তার উপরে':'শুধু '+nm)+' আসা।</span>'}
-  else why='<span class="m">'+(a.length<10?'সিগন্যালের জন্য আরও '+(10-a.length)+' রাউন্ড দিন।':'এখন সিগন্যাল নেই। সিগন্যাল এলে তার কারণ এখানে দেখাবে।')+'</span>';
+  var why=reason(a);
   view=day?a.filter(function(x){return x.t&&new Date(x.t).toLocaleDateString('en-CA')===day}):last?a.slice(-last):a;
   var grid=R.map(function(r,i){return '<button class="rg'+(i===s?' sig':'')+'" data-k="'+i+'" style="font-size:14px;background:'+r[2]+'">'+r[1]+(i===s?'<br>🔔 সিগন্যাল':'')+(all?'<br>'+a.filter(function(x){return x.k===i}).length+' বার':'')+'</button>'}).join('');
   layout();
@@ -4414,7 +4512,8 @@ var crT=0;
 function push(items,train){
   if(!ready)return;
   var a=list(),from=a.length,now=Date.now();
-  items.forEach(function(x){x.s=train?-1:crSig(a);if(x.s>=0&&info)x.c=info.cls;x.t=now;a.push(x)});
+  items.forEach(function(x){x.s=train?-1:crSig(a);if(x.s>=0&&info)x.c=info.cls;x.t=now;a.push(x);if(!train)record(a)});
+  if(train&&items.length)record(a);
   left0=-1;store(id,from);draw();
   if(!train&&a.length){
     var z=a[a.length-1],dl=0;clearTimeout(crT);
@@ -4436,6 +4535,7 @@ pg.onclick=function(e){
   if(d.bulk){typed('crta');return}
     if(d.v){D.off=D.off||[];D.off[d.v]=!D.off[d.v];save()}
   if(d.g){showG=!showG}
+  if(d.h){showH=!showH}
   if(d.tr)train=d.tr==='1';if(d.all)all=!all;if(d.n){last=+d.n;day='';left0=-1}
   if(d.undo&&ready&&list().length){list().pop();store(id,list().length?list().length-1:0)}
   if(d.clr){if(t.textContent!=='নিশ্চিত?'){t.textContent='নিশ্চিত?';return}ALL[id]=[];delete D[id];save();store(id,0)}
