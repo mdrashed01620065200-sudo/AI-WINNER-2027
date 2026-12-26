@@ -9,7 +9,7 @@
 
 <html lang="bn">
 <!--
-APP-UPDATE-NUMBER: B4
+APP-UPDATE-NUMBER: B3
 
 AI সহকারীর জন্য মালিকের স্থায়ী নির্দেশ (অ্যাপের স্ক্রিনে কখনো দেখাবে না):
 1. মালিক এই ফাইল দিয়ে যেকোনো পরিবর্তন চাইলে, পরিবর্তন করা নতুন HTML দেওয়ার সময় আলাদা করে বলার অপেক্ষা না করে উপরের APP-UPDATE-NUMBER এক বাড়াবে (B1 → B2 → B3 ...)। পুরোনো নম্বর কেটে নতুন নম্বর লিখবে।
@@ -22,7 +22,6 @@ AI সহকারীর জন্য মালিকের স্থায়�
 B1 (2026-12-26): নতুন প্যাটার্ন সিগন্যাল নিয়ম, সেটিংসে নিয়ম বাছাই, হিস্ট্রিতে দুই নদী।
 B2 (2026-12-26): দুই নিয়মের নদী একই ঘরের ডিজাইনে উপর-নিচে, কোন নদী দেখাবে তার সেটিং।
 B3 (2026-12-26): নতুন নিয়মে ১৬টি প্যাটার্ন ও সেটিংসে তার তালিকা।
-B4 (2026-12-26): অ্যাপ্রুভ হলে ভাউচার ছাড়া নিজে চালু, পরে রিজেক্ট হলে লক।
 -->
 <head>
 <meta charset="utf-8">
@@ -1430,13 +1429,82 @@ body.pr-open{overflow:hidden}
 </style>
 </head>
 <body class="mm">
+<style>
+#gate{position:fixed;inset:0;z-index:2147483647;display:flex;overflow:auto;padding:16px;box-sizing:border-box;background:radial-gradient(circle at 50% 20%,#24104f,#07030f 70%);font-family:system-ui,"Segoe UI",sans-serif}
+#gate.off{display:none}
+.sec.sc{display:none!important}
+#gate form{margin:auto;width:100%;max-width:340px;box-sizing:border-box;text-align:center;padding:26px 18px;border:2px solid #ffc928;border-radius:22px;background:#0f0a26;color:#fff}
+#gate .ic{font-size:44px}
+#gate h2{display:block;text-align:center;margin:8px 0;color:#ffd34d;font-size:20px}
+#gate p{margin:0 0 14px;font-size:14px;color:#e6dfc8;line-height:1.5}
+#gateCode{display:block;width:100%;box-sizing:border-box;padding:12px 6px;text-align:center;font-size:28px;font-weight:800;letter-spacing:.4em;border-radius:12px;border:1.5px solid #ffc928;background:#000;color:#fff}
+#gateMsg{min-height:22px;margin:8px 0;font-size:14px;font-weight:700;color:#ff6b6b}
+#gateBtn{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:900;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);cursor:pointer}
+#gateBtn:disabled{opacity:.6}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <form id="gateForm" autocomplete="off">
+    <div class="ic">🔐</div>
+    <h2 id="gateT">অ্যাপ লক করা আছে</h2>
+    <p>Google Authenticator-এর ৬ সংখ্যার কোড দিন</p>
+    <input id="gateCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------" aria-label="৬ সংখ্যার কোড">
+    <div id="gateMsg" role="alert"></div>
+    <button type="submit" id="gateBtn">আনলক করুন</button>
+  </form>
+</div>
+<script>
+/* ১ ঘণ্টা অ্যাপে না ঢুকলে লক; Google Authenticator কোড দিলে খোলে */
+(function(){
+var LIMIT=60*60*1000,SEEN='pattern-ai-seen',STEP='pattern-ai-ls',BLOCK='pattern-ai-gate-wait';
+var gate=document.getElementById('gate'),inp=document.getElementById('gateCode'),msg=document.getElementById('gateMsg'),btn=document.getElementById('gateBtn');
+var locked=true,fails=0,mem={},frozen=[];
+function get(k){try{var v=localStorage.getItem(k);if(v!==null)return +v||0}catch(e){}return mem[k]||0}
+function put(k,v){mem[k]=v;try{localStorage.setItem(k,String(v))}catch(e){}}
+function stale(){var t=get(SEEN),d=Date.now()-t;return !t||d>=LIMIT||d<-60000}
+function freeze(){[].forEach.call(document.body.children,function(el){if(el!==gate&&!el.inert){el.inert=true;frozen.push(el)}})}
+function lock(){locked=true;inp.value='';msg.textContent='';gate.classList.remove('off');freeze()}
+function unlock(){locked=false;put(SEEN,Date.now());gate.classList.add('off');frozen.forEach(function(el){el.inert=false});frozen=[]}
+/* সময় শেষ কি না আগে দেখা হয়, তারপর "শেষবার ঢোকার সময়" হালনাগাদ হয় */
+function check(){if(locked){freeze();return}if(stale())lock();else if(document.visibilityState==='visible')put(SEEN,Date.now())}
+var K=(function(a,b){var o=new Uint8Array(20);for(var i=0;i<20;i++)o[i]=parseInt(a.substr(i*2,2),16)^parseInt(b.substr(i*2,2),16);return o})('f3767cc075e5df25bbd719f5213383646d51430e','f6124373530351d9074632c6dcd47bbeed8796e8');
+function totp(key,n){var m=new Uint8Array(8);for(var i=7;i>=0;i--){m[i]=n%256;n=Math.floor(n/256)}
+  return crypto.subtle.sign('HMAC',key,m).then(function(s){var d=new Uint8Array(s),o=d[19]&15;
+    return ('00000'+(((d[o]&127)*16777216+d[o+1]*65536+d[o+2]*256+d[o+3])%1000000)).slice(-6)})}
+function verify(code){return crypto.subtle.importKey('raw',K,{name:'HMAC',hash:'SHA-1'},false,['sign']).then(function(k){
+  var t=Math.floor(Date.now()/30000),st=[t-1,t,t+1],last=get(STEP);
+  return Promise.all(st.map(function(x){return totp(k,x)})).then(function(l){
+    for(var i=0;i<3;i++)if(l[i]===code&&st[i]>last){put(STEP,st[i]);return true}
+    return false})})}
+inp.oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6);msg.textContent=''};
+document.getElementById('gateForm').onsubmit=function(e){
+  e.preventDefault();
+  var c=inp.value,w=get(BLOCK)-Date.now();
+  if(w>0&&w<=60000){msg.textContent='অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।';return}
+  if(!/^[0-9]{6}$/.test(c)){msg.textContent='৬ সংখ্যার কোড লিখুন।';return}
+  btn.disabled=true;
+  Promise.resolve().then(function(){return verify(c)}).then(function(ok){
+    btn.disabled=false;
+    if(ok){fails=0;inp.blur();unlock();return}
+    if(++fails>=5){fails=0;put(BLOCK,Date.now()+60000)}
+    inp.value='';msg.textContent='কোডটি সঠিক নয়। আবার চেষ্টা করুন।';
+  }).catch(function(){btn.disabled=false;msg.textContent='এই ব্রাউজারে কোড যাচাই করা যাচ্ছে না। https লিংক থেকে অ্যাপ খুলুন।'});
+};
+if(stale())lock();else unlock();
+document.addEventListener('DOMContentLoaded',check);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();else if(!locked&&!stale())put(SEEN,Date.now())});
+window.addEventListener('pageshow',check);window.addEventListener('focus',check);
+window.addEventListener('pagehide',function(){if(!locked&&!stale())put(SEEN,Date.now())});
+['pointerdown','keydown'].forEach(function(ev){window.addEventListener(ev,function(e){if(!locked&&stale()){e.preventDefault();e.stopImmediatePropagation();lock()}},true)});
+setInterval(check,5000);
+})();
+</script>
+
 <main id="app" class="hide">
 <section id="home">
-  <header class="hd"><button id="burger" class="burger" aria-label="মেনু"><i></i><i></i><i></i></button><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#e5111b"/><path d="M8 31L20 8l12 23h-6l-6-12-6 12z" fill="#fff"/></svg><span class="bw p0 m0" id="bw" role="img" aria-label="AI WINNER"><span class="bt" aria-hidden="true"><span class="l" style="--i:0"><span class="c">A</span></span><span class="l" style="--i:1"><span class="c">I</span></span><span class="l sp" style="--i:2"></span><span class="l" style="--i:3"><span class="c">W</span></span><span class="l" style="--i:4"><span class="c">I</span></span><span class="l" style="--i:5"><span class="c">N</span></span><span class="l" style="--i:6"><span class="c">N</span></span><span class="l" style="--i:7"><span class="c">E</span></span><span class="l" style="--i:8"><span class="c">R</span></span></span><span class="fx" aria-hidden="true"></span></span></div><div class="hbs"><button id="subOpen" class="hb" type="button"><i class="ico">👑</i><span>প্যাকেজ</span></button><button id="homeSupport" class="hb"><i data-ic="headset" class="ico"></i><span>সাপোর্ট</span></button><button id="gear" class="hb"><i data-ic="gear" class="ico"></i><span>সেটিংস</span></button></div></header><div class="bnr"><div class="s"><small>WELCOME TO</small><strong>AI <b>WINNER</b></strong><span>Gaming Pattern History</span></div><div class="s"><small>PATTERN SIGNAL</small><strong>ধাপে ধাপে <b>বিশ্লেষণ</b></strong></div></div><div class="dots"><i></i><i></i><i></i></div><div class="mq"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1a1204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 4V6L6 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><div id="mqt"> &nbsp;&nbsp;<b style="color:#7a0a3a">এই অ্যাপ ব্যবহারের সুবিধা ✦</b>&nbsp;&nbsp; আপনার হাতে ঢোকানো ফল থেকে AI নিজে প্যাটার্ন খুঁজে সিগন্যাল দেখায়, তাই আন্দাজে চলতে হয় না। &nbsp;&nbsp;•&nbsp;&nbsp; প্রতিটি সিগন্যালে GOOD বা MEDIUM, সম্ভাবনার শতাংশ এবং কারণ লেখা থাকে। কেন সিগন্যাল এলো তা আপনি নিজে দেখতে পারেন। &nbsp;&nbsp;•&nbsp;&nbsp; স্পষ্ট প্যাটার্ন না থাকলে অ্যাপ "সিগন্যাল নেই" বা "অপেক্ষা করুন" বলে দেয়, জোর করে সিগন্যাল দেয় না। &nbsp;&nbsp;•&nbsp;&nbsp; ব্যালেন্স, স্টেক, জেতা/হারা ও লাভ/লস অ্যাপ নিজে হিসাব করে রাখে। &nbsp;&nbsp;•&nbsp;&nbsp; সব টেবিলের ফল সেভ থাকে। পরে History থেকে দেখে নিজের কাজ যাচাই করা যায়। &nbsp;&nbsp;•&nbsp;&nbsp; Backup নিয়ে রাখলে নতুন ফোনেও সব ডাটা ফেরত পাওয়া যায়। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">কীভাবে সিগন্যাল পাবেন ✦</b>&nbsp;&nbsp; গেম বেছে "সিগন্যাল (লাইভ)" মোডে ঢুকুন। &nbsp;&nbsp;•&nbsp;&nbsp; আসল টেবিলের হিস্ট্রি দেখে একটার পর একটা ফল ইনপুট দিন। যেমন Baccarat-এ PLAYER, BANKER বা TIE, আর Fan Tan-এ ১, ২, ৩, ৪। &nbsp;&nbsp;•&nbsp;&nbsp; কমপক্ষে ১০টি ফল জমলে AI বিশ্লেষণ শুরু করে। সঠিক প্যাটার্ন পেলে পরের হাতের জন্য সিগন্যাল দেখায়। &nbsp;&nbsp;•&nbsp;&nbsp; যত বেশি ফল দেবেন, বিশ্লেষণ তত ভালো হবে। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">আসল ডাটা রাখার নিয়ম ✦</b>&nbsp;&nbsp; গেমের আসল হিস্ট্রি ঠিক যেভাবে এসেছে সেভাবেই ইনপুট দিন। ভুল বা বানানো ফল দেবেন না, কারণ ভুল ডাটা দিলে সিগন্যালও ভুল হবে। &nbsp;&nbsp;•&nbsp;&nbsp; ভুল বাটন চাপলে "শেষটা মুছুন" দিয়ে ঠিক করুন। &nbsp;&nbsp;•&nbsp;&nbsp; টেবিলের কাজ শেষে SAVE &amp; FINISH TABLE চাপলে সেই আসল ফল স্মৃতিতে জমা হয়। AI এই জমা ডাটা দেখে পরের বার আরও ভালো বিশ্লেষণ করে। &nbsp;&nbsp;•&nbsp;&nbsp; পুরোনো হিস্ট্রি একসঙ্গে দিতে চাইলে "প্রশিক্ষণ" মোডে পেস্ট করুন। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;✦&nbsp;&nbsp; </div></div><nav class="cats" id="cats"><button data-t="casino" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-t="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-t="guide" id="guideTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 11h7"/></svg>অ্যাপ ব্যবহারের গাইডলাইন</button><button data-t="pred" id="predTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10zM12 3v4M16 10l4-1M14.500 15l3 4M9.500 15l-3 4M8 10L4 9"/></svg>Football ও Cricket AI</button></nav><div class="sec sc">Casino</div>
+  <header class="hd"><button id="burger" class="burger" aria-label="মেনু"><i></i><i></i><i></i></button><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#e5111b"/><path d="M8 31L20 8l12 23h-6l-6-12-6 12z" fill="#fff"/></svg><span class="bw p0 m0" id="bw" role="img" aria-label="AI WINNER"><span class="bt" aria-hidden="true"><span class="l" style="--i:0"><span class="c">A</span></span><span class="l" style="--i:1"><span class="c">I</span></span><span class="l sp" style="--i:2"></span><span class="l" style="--i:3"><span class="c">W</span></span><span class="l" style="--i:4"><span class="c">I</span></span><span class="l" style="--i:5"><span class="c">N</span></span><span class="l" style="--i:6"><span class="c">N</span></span><span class="l" style="--i:7"><span class="c">E</span></span><span class="l" style="--i:8"><span class="c">R</span></span></span><span class="fx" aria-hidden="true"></span></span></div><div class="hbs"><button id="homeSupport" class="hb"><i data-ic="headset" class="ico"></i><span>সাপোর্ট</span></button><button id="gear" class="hb"><i data-ic="gear" class="ico"></i><span>সেটিংস</span></button></div></header><div class="bnr"><div class="s"><small>WELCOME TO</small><strong>AI <b>WINNER</b></strong><span>Gaming Pattern History</span></div><div class="s"><small>PATTERN SIGNAL</small><strong>ধাপে ধাপে <b>বিশ্লেষণ</b></strong></div></div><div class="dots"><i></i><i></i><i></i></div><div class="mq"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1a1204" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 4V6L6 10zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><div id="mqt"> &nbsp;&nbsp;<b style="color:#7a0a3a">এই অ্যাপ ব্যবহারের সুবিধা ✦</b>&nbsp;&nbsp; আপনার হাতে ঢোকানো ফল থেকে AI নিজে প্যাটার্ন খুঁজে সিগন্যাল দেখায়, তাই আন্দাজে চলতে হয় না। &nbsp;&nbsp;•&nbsp;&nbsp; প্রতিটি সিগন্যালে GOOD বা MEDIUM, সম্ভাবনার শতাংশ এবং কারণ লেখা থাকে। কেন সিগন্যাল এলো তা আপনি নিজে দেখতে পারেন। &nbsp;&nbsp;•&nbsp;&nbsp; স্পষ্ট প্যাটার্ন না থাকলে অ্যাপ "সিগন্যাল নেই" বা "অপেক্ষা করুন" বলে দেয়, জোর করে সিগন্যাল দেয় না। &nbsp;&nbsp;•&nbsp;&nbsp; ব্যালেন্স, স্টেক, জেতা/হারা ও লাভ/লস অ্যাপ নিজে হিসাব করে রাখে। &nbsp;&nbsp;•&nbsp;&nbsp; সব টেবিলের ফল সেভ থাকে। পরে History থেকে দেখে নিজের কাজ যাচাই করা যায়। &nbsp;&nbsp;•&nbsp;&nbsp; Backup নিয়ে রাখলে নতুন ফোনেও সব ডাটা ফেরত পাওয়া যায়। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">কীভাবে সিগন্যাল পাবেন ✦</b>&nbsp;&nbsp; গেম বেছে "সিগন্যাল (লাইভ)" মোডে ঢুকুন। &nbsp;&nbsp;•&nbsp;&nbsp; আসল টেবিলের হিস্ট্রি দেখে একটার পর একটা ফল ইনপুট দিন। যেমন Baccarat-এ PLAYER, BANKER বা TIE, আর Fan Tan-এ ১, ২, ৩, ৪। &nbsp;&nbsp;•&nbsp;&nbsp; কমপক্ষে ১০টি ফল জমলে AI বিশ্লেষণ শুরু করে। সঠিক প্যাটার্ন পেলে পরের হাতের জন্য সিগন্যাল দেখায়। &nbsp;&nbsp;•&nbsp;&nbsp; যত বেশি ফল দেবেন, বিশ্লেষণ তত ভালো হবে। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;<b style="color:#7a0a3a">আসল ডাটা রাখার নিয়ম ✦</b>&nbsp;&nbsp; গেমের আসল হিস্ট্রি ঠিক যেভাবে এসেছে সেভাবেই ইনপুট দিন। ভুল বা বানানো ফল দেবেন না, কারণ ভুল ডাটা দিলে সিগন্যালও ভুল হবে। &nbsp;&nbsp;•&nbsp;&nbsp; ভুল বাটন চাপলে "শেষটা মুছুন" দিয়ে ঠিক করুন। &nbsp;&nbsp;•&nbsp;&nbsp; টেবিলের কাজ শেষে SAVE &amp; FINISH TABLE চাপলে সেই আসল ফল স্মৃতিতে জমা হয়। AI এই জমা ডাটা দেখে পরের বার আরও ভালো বিশ্লেষণ করে। &nbsp;&nbsp;•&nbsp;&nbsp; পুরোনো হিস্ট্রি একসঙ্গে দিতে চাইলে "প্রশিক্ষণ" মোডে পেস্ট করুন। &nbsp;&nbsp;•&nbsp;&nbsp;  &nbsp;&nbsp;✦&nbsp;&nbsp; </div></div><nav class="cats" id="cats"><button data-t="casino" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-t="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-t="guide" id="guideTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 11h7"/></svg>অ্যাপ ব্যবহারের গাইডলাইন</button><button data-t="pred" id="predTab"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10zM12 3v4M16 10l4-1M14.500 15l3 4M9.500 15l-3 4M8 10L4 9"/></svg>Football ও Cricket AI</button></nav><div class="sec sc">Casino</div>
   <div id="dash" class="dash"></div>
   <div id="provs" class="menu"></div>
   <div id="list" class="hide"><h1><button class="back" id="lback" aria-label="ফিরুন">←</button><span id="pname"></span></h1><div id="ctabs" class="tabs"></div><div id="menu"></div></div>
-  <div id="trial" class="trial hide"><div class="gb" data-gift></div><div class="tb"><div class="tt">30 Minutes Free Trial</div><div class="st">★ ★ ★</div><div class="tl">অবশিষ্ট সময়:</div><div class="tm"><div><b id="tH">00</b><small>ঘন্টা</small></div><i>:</i><div><b id="tM">30</b><small>মিনিট</small></div><i>:</i><div><b id="tS">00</b><small>সেকেন্ড</small></div></div></div></div>
   <div class="note"><i data-ic="bulb" class="ico"></i><div>এই অ্যাপ শুধু আপনার হাতে ঢোকানো ফল গোনে। কোনো ক্যাসিনো সাইটের সঙ্গে যুক্ত নয় এবং নিজে বাজি ধরে না।</div></div>
 
 <button id="reset" class="reset"><i data-ic="refresh" class="ico"></i>Reset App</button>
@@ -1622,48 +1690,7 @@ body.pr-open{overflow:hidden}
   <p class="muted">ইউরোপিয়ান Roulette (0–36)। RED/BLACK/ODD/EVEN-এ ১:১, একক নম্বরে ৩৫:১। ০ এলে RED/BLACK/ODD/EVEN হারে। কয়েন ভার্চুয়াল, আসল টাকা নয়।</p>
 </section>
 </main>
-<div id="drwbg"></div><aside class="drw" id="drw"><button data-d="home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button data-d="casino"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-d="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-d="set"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button></aside><div id="lock" class="hide" role="dialog" aria-modal="true">
-  <div class="lkc" id="lkA">
-    <button type="button" class="gift" id="giftBtn" data-gift aria-label="Gift Box"></button>
-    <h3>আপনার ৩০ মিনিটের ফ্রি ট্রায়ালের সময় শেষ হয়েছে।</h3>
-    <p>আপনার ফ্রি ট্রায়াল শেষ হয়েছে। প্যাকেজ কিনে সার্ভিস চালু করতে পারেন।</p><button type="button" class="pri" id="lockSubOpen">💳 প্যাকেজ কিনুন</button>
-  </div>
-  <div class="lkc hide" id="lkB">
-    <div class="gs" data-gift></div>
-    <h3>আপনার ফ্রি সময় শেষ!</h3>
-    <p>অ্যাপ ব্যবহার কন্টিনিউ করতে চাইলে এখানে আপনার গোপন কোড লিখুন।</p>
-    <form id="fAct" autocomplete="off">
-      <input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------" aria-label="6 digit code">
-      <div id="lkerr" class="lkerr" role="alert"></div>
-      <button class="pri" id="actBtn">Verify &amp; Activate</button>
-    </form>
-    <a class="tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener"><span>কোড জানতে এখানে ক্লিক করুন</span><span class="pl"><i data-ic="plane" class="ico"></i></span></a>
-    <button type="button" class="pri" id="lockSubOpen2" style="margin-top:8px">💳 প্যাকেজ কিনুন</button><div><button type="button" class="lnk" id="actBack">← ফিরুন</button></div>
-  </div>
-</div>
-<div id="subModal" class="subm" aria-hidden="true">
- <div class="sub-back" data-subclose="1"></div><section class="sub-sheet" role="dialog" aria-modal="true" aria-labelledby="subTitle">
-  <button type="button" class="sub-x" data-subclose="1">✕</button>
-  <div class="sub-crown">👑</div><h2 id="subTitle">AI WINNER MEMBERSHIP</h2>
-  <p class="sub-muted">নির্দিষ্ট মেয়াদের জন্য অ্যাপের সার্ভিস চালু রাখুন</p>
-  <div id="subStatus" class="sub-status">সাবস্ক্রিপশনের তথ্য লোড হচ্ছে…</div>
-  <h3>আপনার প্যাকেজ নির্বাচন করুন</h3><div id="subPlans" class="sub-plans"></div>
-  <div class="sub-paybox">
-   <h3>পেমেন্ট পদ্ধতি</h3><div class="sub-methods"><button type="button" data-method="bkash" class="sub-method on">bKash</button><button type="button" data-method="nagad" class="sub-method">Nagad</button></div>
-   <div class="sub-number"><div><small>পেমেন্ট নম্বর</small><b id="subPayNumber">অ্যাডমিন নম্বর সেট করেননি</b></div><button type="button" id="subCopy">কপি</button></div>
-   <p id="subPayInstruction" class="sub-muted">প্যাকেজ নির্বাচন করে দেখানো নম্বরে পেমেন্ট করুন।</p>
-   <form id="subPayForm">
-    <label>যে নম্বর থেকে টাকা পাঠিয়েছেন<input id="subSender" inputmode="tel" maxlength="14" placeholder="01XXXXXXXXX" required></label>
-    <label>Transaction ID<input id="subTxn" maxlength="80" autocapitalize="characters" placeholder="ট্রানজেকশন আইডি লিখুন" required></label>
-    <label>পেমেন্টের স্ক্রিনশট<input id="subShot" type="file" accept="image/*"></label>
-     <button class="sub-submit" type="submit" id="subSubmit">পেমেন্ট যাচাইয়ের জন্য জমা দিন</button>
-   </form><div id="subMsg" role="status"></div>
-  </div>
-  <h3>পেমেন্ট হিস্টোরি</h3><div id="subHistory" class="sub-history">এখনো কোনো পেমেন্ট রিকোয়েস্ট নেই।</div>
-  </section>
-</div>
-<div id="tgpop" class="hide" role="dialog" aria-modal="true"><div class="lkc"><h3>অ্যাপটি পুনরায় চালু করতে Admin-এর সাথে যোগাযোগ করুন।</h3><a class="tgl" href="https://t.me/qsmarufa" target="_blank" rel="noopener"><span class="pl"><i data-ic="plane" class="ico"></i></span><span>Telegram</span></a><div><button type="button" class="lnk" id="tgx">বন্ধ করুন</button></div></div></div>
-<div id="mdl" class="hide"><div class="card" style="max-width:340px;width:100%;margin:0"><div id="mtx" style="margin-bottom:12px"></div><div class="tools"><button id="myes">হ্যাঁ</button><button id="mno">না</button></div></div></div>
+<div id="drwbg"></div><aside class="drw" id="drw"><button data-d="home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Home</button><button data-d="casino"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="11" height="16" rx="2"/><path d="M15 7l5 1-3 12-4-1"/></svg>Casino</button><button data-d="hist"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8M4 4v5h5M12 8v4l3 2"/></svg>History</button><button data-d="set"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</button></aside><div id="mdl" class="hide"><div class="card" style="max-width:340px;width:100%;margin:0"><div id="mtx" style="margin-bottom:12px"></div><div class="tools"><button id="myes">হ্যাঁ</button><button id="mno">না</button></div></div></div>
 
 <script>window.alert=function(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:16px;right:16px;top:40%;z-index:2147483647;background:#141c1f;color:#fff;border:1px solid #f2b134;border-radius:14px;padding:18px;text-align:center';d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d);setTimeout(function(){d.remove()},4000)};</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2491,8 +2518,8 @@ function render(){
       '<div class="muted" style="margin-top:6px">বিশ্লেষিত শেষ <b>'+(p.W||'—')+'</b> হাত · শনাক্ত প্যাটার্ন: <b>'+esc(p.rule||'—')+'</b></div>'+
       '<div class="muted">'+p.txt+(p.cls==='med'?' · আত্মবিশ্বাস সীমিত':'')+'</div>'+(p.cal?'<div class="muted">বাস্তব ফলাফল ('+p.cal+'টি) মিলিয়ে কনফিডেন্স সংশোধিত।</div>':'')+(p.N<100?'<div class="warn">প্রশিক্ষণ ডেটা কম ('+p.N+' হাত), তাই নিশ্চয়তা সীমিত।</div>':'');
   }
-  var lk=!!(window.proLocked&&window.proLocked());
-  if(lk){el.className='card sig';el.innerHTML=window.pkgCta()}else if(h===null){fanSig(id,p,el);bank(id,p,document.createElement('div'))}else{el.innerHTML=h;bank(id,p,el)}
+  var lk=false;
+  if(h===null){fanSig(id,p,el);bank(id,p,document.createElement('div'))}else{el.innerHTML=h;bank(id,p,el)}
   if(g.rl)rlShow(b,id,p,tm||lk);
   if(g.A[0]==='DRAGON'&&g.B[0]==='TIGER'){var dS=!tm&&!lk&&(p.cls==='good'||p.cls==='med')?p.side:null,dR=dS?replay(id):null;dtShow(b,dS,dS?pct(p.ps):0,dR&&!dR.bust&&!dR.halt?Math.round(dR.st):0)}if(!tm&&synOn(id)&&!SYN[id])0;
   document.getElementById('lPN').style.display=g.N?'':'none';
@@ -3388,134 +3415,14 @@ if(S.synSeed===undefined){S.synSeed=newSeed();save()}
 /* ---- account: local registration, TOTP (RFC 6238), 12h idle session ---- */
 var AK='pattern-ai-acct',LK='pattern-ai-last',IDLE=43200000,fails=0,lockTill=0,A=null;
 try{A=JSON.parse(localStorage.getItem(AK))}catch(e){}
-var _q1='f3767cc075e5df25bbd719f5213383646d51430e',_q2='f6124373530351d9074632c6dcd47bbeed8796e8';
-function ksec(){var o=new Uint8Array(20);for(var i=0;i<20;i++)o[i]=parseInt(_q1.substr(i*2,2),16)^parseInt(_q2.substr(i*2,2),16);return o}
 function sA(){try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}}
 function unb32(s){var Z='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',v=0,n=0,o=[];for(var i=0;i<s.length;i++){v=((v<<5)|Z.indexOf(s[i]))&4095;n+=5;if(n>=8){n-=8;o.push((v>>n)&255)}}return new Uint8Array(o)}
 function enb32(u){var Z='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',v=0,n=0,o='';for(var i=0;i<u.length;i++){v=(v<<8)|u[i];n+=8;while(n>=5){n-=5;o+=Z[(v>>n)&31]}v&=(1<<n)-1}if(n>0)o+=Z[(v<<(5-n))&31];return o}
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
 function unhex(s){var o=new Uint8Array(s.length/2);for(var i=0;i<o.length;i++)o[i]=parseInt(s.substr(i*2,2),16);return o}
 function hashPw(pw,salt){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},k,256)}).then(hex)}
-function totp(key,step){
-  var m=new Uint8Array(8),n=step;for(var i=7;i>=0;i--){m[i]=n%256;n=Math.floor(n/256)}
-  return crypto.subtle.sign('HMAC',key,m).then(function(s){var d=new Uint8Array(s),o=d[19]&15;
-    var v=((d[o]&127)*16777216+d[o+1]*65536+d[o+2]*256+d[o+3])%1000000;return ('00000'+v).slice(-6)});
-}
-function chkCode(code){
-  if(!/^[0-9]{6}$/.test(code))return Promise.resolve(false);
-  return crypto.subtle.importKey('raw',ksec(),{name:'HMAC',hash:'SHA-1'},false,['sign']).then(function(k){
-    var t=Math.floor(Date.now()/30000),st=[t-1,t,t+1],ls=0;
-    try{ls=+localStorage.getItem('pattern-ai-ls')||0}catch(e){}
-    return Promise.all(st.map(function(x){return totp(k,x)})).then(function(l){
-      for(var i=0;i<3;i++)if(l[i]===code&&st[i]>ls){try{localStorage.setItem('pattern-ai-ls',String(st[i]))}catch(e){}return true}
-      return false})});
-}
-/* =====================================================================
-   Free Trial / App Lock / Device Authorization
-   CFG_API খালি = লোকাল মোড। worker.js ডেপ্লয় করে URL বসালে সার্ভার মোড চালু হয়।
-   ===================================================================== */
-var CFG_API='';
-var LKEY='pattern-ai-lic',TKEY='pattern-ai-tm',DAY=86400000,TRIAL=30*60000,AUTHD=30*DAY,LIC={},SO=0,SYNCED=false,lastSt='',okBusy=false;
-try{LIC=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){LIC={}}
-function sL(){try{localStorage.setItem(LKEY,JSON.stringify(LIC))}catch(e){}}
-function rid(){try{return hex(crypto.getRandomValues(new Uint8Array(16)))}catch(e){return (Math.random().toString(16)+Date.now().toString(16)).replace(/\./g,'')}}
-/* নিরাপদ সময়: সার্ভারের সময় (পেলে), নইলে ঘড়ির সর্বোচ্চ দেখা মান। ঘড়ি পিছিয়ে দিলে সময় থেমে থাকে, ফিরে আসে না */
-function tnow(){
-  var n=Date.now()+(SYNCED?SO:0),m=0;
-  try{m=+localStorage.getItem(TKEY)||0}catch(e){}
-  if(n<m)return m;
-  if(n-m>5000){try{localStorage.setItem(TKEY,String(n))}catch(e){}}
-  return n;
-}
-function lstate(){
-  var n=tnow();
-  if(n<(window.AWSUB||0))return 'ok';
-  return 'locked';
-}
-function api(p,b){return fetch(CFG_API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
-function syncLic(){
-  if(!CFG_API||!A)return;
-  api('/status',{u:A.u,d:LIC.did,tok:LIC.tk||'',t0:LIC.t0}).then(function(r){
-    if(!r||!r.ok)return;
-    SO=r.now-Date.now();SYNCED=true;try{localStorage.setItem(TKEY,String(r.now))}catch(e){}
-    if(r.t0&&r.t0<LIC.t0)LIC.t0=r.t0;
-    if(r.until&&r.until>r.now){LIC.until=r.until}else{delete LIC.until;delete LIC.tk}
-    sL();lastSt='';applyLock();tick();
-  }).catch(function(){});
-}
-function ensureLic(){
-  if(!LIC.did)LIC.did=rid();
-  if(!LIC.t0)LIC.t0=tnow();
-  LIC.u=A&&A.u;sL();syncLic();
-}
-function activate(code){
-  if(CFG_API)return api('/activate',{u:A.u,d:LIC.did,code:code}).then(function(r){
-    if(r&&r.ok){LIC.tk=r.tok;LIC.until=r.until;SO=r.now-Date.now();SYNCED=true;try{localStorage.setItem(TKEY,String(r.now))}catch(e){}sL();return 'ok'}
-    return (r&&r.err==='rate')?'rate':'bad';
-  }).catch(function(){return 'net'});
-  return chkCode(code).then(function(ok){
-    if(!ok)return 'bad';
-    LIC.tk='local';LIC.until=tnow()+AUTHD;sL();return 'ok';
-  });
-}
-function applyLock(){
-  if(okBusy)return;
-  var st=lstate(),L=false,ap=$('app');document.body.classList.toggle('pro-locked',live_()&&st==='locked');
-  $('lock').className=L?'':'hide';
-  $('trial').className=(st==='trial')?'trial':'trial hide';
-  if(L){ap.setAttribute('inert','');ap.setAttribute('aria-hidden','true');if(location.hash)location.hash=''}
-  else{ap.removeAttribute('inert');ap.removeAttribute('aria-hidden')}
-}
-window.proLocked=function(){return live_()&&lstate()==='locked'};
-function tick(){
-  if(!live_())return;
-  var st=lstate();
-  if(st!==lastSt){lastSt=st;applyLock();try{if(cur&&location.hash)render()}catch(e){}try{window.__prRender&&window.__prRender()}catch(e){}}
-  if(st==='trial'){
-    var left=Math.min(TRIAL,Math.max(0,LIC.t0+TRIAL-tnow())),s=Math.max(0,Math.ceil(left/1000)-1);
-    $('tH').textContent=p2(Math.floor(s/3600));$('tM').textContent=p2(Math.floor(s%3600/60));$('tS').textContent=p2(s%60);
-  }
-}
-setInterval(tick,1000);
-function giftSvg(u){return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="gr'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a52"/><stop offset="1" stop-color="#9a0712"/></linearGradient><linearGradient id="gg'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe68a"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs><rect x="14" y="46" width="72" height="44" rx="4" fill="url(#gr'+u+')"/><rect x="9" y="32" width="82" height="19" rx="4" fill="#d81f2b" stroke="#7a0610"/><rect x="44" y="32" width="12" height="58" fill="url(#gg'+u+')"/><path d="M50 32C34 10 16 22 30 30c6 3 13 2 20 2zM50 32C66 10 84 22 70 30c-6 3-13 2-20 2z" fill="url(#gg'+u+')" stroke="#8a5a08" stroke-width="1.2"/><circle cx="50" cy="31" r="5.5" fill="#ffd34d" stroke="#8a5a08"/></svg>'}
-[].forEach.call(document.querySelectorAll('[data-gift]'),function(e,i){e.innerHTML=giftSvg('g'+i)});
-var af=0,al=0;
-function lkFail(t){var er=$('lkerr');er.style.color='';er.textContent=t;er.classList.remove('shake');void er.offsetWidth;er.classList.add('shake');SND.play('lose')}
-function okFx(){
-  var er=$('lkerr');okBusy=true;er.style.color='#2fd47a';er.textContent='🎉 অভিনন্দন! ৩০ দিন ব্যবহার করার জন্য আপনার অনুমোদনটি সফলভাবে সম্পন্ন হয়েছে।';
-  try{confetti();SND.play('win')}catch(x){}
-  setTimeout(function(){
-    okBusy=false;er.style.color='';er.textContent='';$('otp').value='';
-    $('lkB').classList.add('hide');$('lkA').classList.remove('hide');
-    lastSt='';applyLock();tick();
-  },2800);
-}
-$('giftBtn').onclick=function(){$('lkA').classList.add('hide');$('lkB').classList.remove('hide');$('lkerr').textContent='';setTimeout(function(){try{$('otp').focus()}catch(e){}},120)};
-$('actBack').onclick=function(){$('lkB').classList.add('hide');$('lkA').classList.remove('hide')};
-$('otp').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6)};
-$('fAct').onsubmit=function(e){
-  e.preventDefault();
-  var c=$('otp').value.trim(),btn=$('actBtn');
-  if(Date.now()<al){lkFail('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।');return}
-  if(!/^[0-9]{6}$/.test(c)){lkFail('আপনার দেওয়া কোডটি সঠিক নয়। আবার চেষ্টা করুন।');return}
-  btn.disabled=true;
-  activate(c).then(function(r){
-    btn.disabled=false;
-    if(r==='ok'){af=0;okFx()}
-    else if(r==='net')lkFail('সার্ভারের সঙ্গে যোগাযোগ হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।');
-    else if(r==='rate'){al=Date.now()+60000;lkFail('অনেকবার ভুল হয়েছে। ১ মিনিট পরে চেষ্টা করুন।')}
-    else{if(++af>=5){af=0;al=Date.now()+60000}lkFail('আপনার দেওয়া কোডটি সঠিক নয়। আবার চেষ্টা করুন।')}
-  }).catch(function(){btn.disabled=false;lkFail('আপনার দেওয়া কোডটি সঠিক নয়। আবার চেষ্টা করুন।')});
-};
-/* Lock অবস্থায় Gift Box ছাড়া অন্য যেকোনো জায়গায় ক্লিক = Admin popup */
-$('lock').addEventListener('click',function(e){if(e.target===this){$('tgpop').className='';SND.play('warn')}});
-$('tgpop').addEventListener('click',function(e){if(e.target===this||e.target.id==='tgx')this.className='hide'});
-
-window.pkgCta=function(){return '<button type="button" data-pkg="1" style="display:block;width:100%;order:3;margin:0 0 12px;padding:16px 12px;border:0;border-radius:14px;background:linear-gradient(90deg,#ffc928,#ff8a1f,#ff4fa3);color:#2a0a00;font:inherit;font-size:17px;font-weight:800;cursor:pointer">🔒 সিগন্যাল দেখতে প্যাকেজ অ্যাক্টিভ করুন</button>'};
-document.addEventListener('click',function(e){var t=(e.composedPath?e.composedPath()[0]:e.target);if(t&&t.closest&&t.closest('[data-pkg]')){e.preventDefault();e.stopImmediatePropagation();if(window.openPro)window.openPro()}},true);
 function live_(){return !$('app').classList.contains('hide')}
-document.addEventListener('visibilitychange',function(){if(live_()){tick();syncLic()}});
-function open_(){$('app').className='';ensureLic();route();lastSt='';applyLock();tick()}
+function open_(){$('app').className='';route()}
 if(!A)A={u:'',ph:''};
 open_();
 </script>
@@ -3698,7 +3605,7 @@ function p2(n){return n<10?'0'+n:''+n}
 function tm(t){if(!t)return '';var d=new Date(t);if(isNaN(d))return esc(t);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
 function lc(v){return v>=58?'s':(v>=46?'m':'l')}
 function lab(v){return v>=58?'Strong':(v>=46?'Medium':'Low confidence')}
-function LK(){return !!(window.proLocked&&window.proLocked())}
+function LK(){return false}
 function N(s){return LK()?'<span class="tlock">🔒 ••••••</span>':esc(s)}
 function hue(s){var h=0,i;s=String(s||'');for(i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function bdg(n){if(LK())return '<span class="tb lk">🔒</span>';var s=String(n==null?'?':n).trim(),w=s.split(/\s+/),t=(w.length>1?w[0].charAt(0)+w[1].charAt(0):s.slice(0,2)).toUpperCase();return '<span class="tb" style="background:hsl('+hue(s)+',52%,42%)">'+esc(t)+'</span>'}
@@ -3760,7 +3667,6 @@ function ydHtml(){
 /* ---- cards ---- */
 function fbCard(m){
   var o='<div class="sc fb">'+sh('⚽',m.time,'',m.comp)+'<div class="st">'+tr(m.home)+tr(m.away)+'</div>';
-  if(LK())return o+window.pkgCta()+'</div>';
   if(!m.p)return o+'<div class="sn">Not enough stats for this match (cup or new league), so no prediction was made.</div></div>';
   var h=Math.round(m.p[0]),d=Math.round(m.p[1]),a=Math.round(m.p[2]),pk=m.pick,who=pk==='H'?m.home:(pk==='A'?m.away:null);
   return o+'<div class="og">'+bx('W1',h,pk==='H')+bx('DRAW',d,pk!=='H'&&pk!=='A')+bx('W2',a,pk==='A')+bx('1X',h+d,0,1)+bx('12',h+a,0,1)+'</div>'+
@@ -3768,7 +3674,6 @@ function fbCard(m){
 }
 function crCard(m){
   var o='<div class="sc cr">'+sh('🏏',m.time,m.live?' <b class="lv">LIVE</b>':'',(m.type||'').toUpperCase())+'<div class="st">'+tr(m.a)+tr(m.b)+'</div>';
-  if(LK())return o+window.pkgCta()+'</div>';
   if(!m.p)return o+'<div class="sn">No team rating for this match (women, club or league teams), so no prediction was made.</div></div>';
   var w=m.pick==='A'?m.a:m.b;
   return o+'<div class="og two">'+bx('W1 · TEAM 1',m.p[0],m.pick==='A')+bx('W2 · TEAM 2',m.p[1],m.pick!=='A')+'</div>'+
@@ -3909,51 +3814,7 @@ function run(){
 }
 run();
 })();</script>
-<div id="pro" class="pr" role="dialog" aria-modal="true" aria-labelledby="prT">
-<div class="pr-bg" data-x="1"></div>
-<div class="pr-sh">
-<button class="pr-x" data-x="1" aria-label="বন্ধ করুন">✕</button>
-<div class="pr-crown">👑</div>
-<h2 id="prT">PRO SUBSCRIPTION</h2>
-<p class="pr-sub">প্রিমিয়াম আনলক করতে গোপন কোড প্রদান করুন</p>
-<div id="prSt" class="pr-st" role="status"></div>
-<div id="prCodeBox" class="pr-code"><label>Google Authenticator-এর ৬ সংখ্যার কোড<input id="prCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="------"></label><button type="button" id="prVerify">✅ Verify &amp; Activate</button></div>
-<a id="prTgL" class="pr-tgl" href="https://t.me/qsmarufa?text=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%8B%20%E0%A6%B8%E0%A6%BE%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AA%E0%A6%B6%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%95%E0%A7%8B%E0%A6%A1%20%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%B9%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">✈ কোড সংগ্রহ করুন</a>
-<p class="pr-note">গোপন কোড সংগ্রহ করতে টেলিগ্রামে যোগাযোগ করুন</p>
-</div></div>
-<script>(function(){
-var $=function(i){return document.getElementById(i)},pro=$('pro');
-if(!pro)return;
-var st=$('prSt');
-function msg(t,c){st.className='pr-st on '+(c||'ok');st.textContent=t}
-function clr(){st.className='pr-st';st.textContent=''}
-function open(){clr();pro.classList.add('on');document.body.classList.add('pr-open');setTimeout(function(){try{$('prCode').focus()}catch(e){}},350)}
-window.openPro=open;
-function close(){pro.classList.remove('on');document.body.classList.remove('pr-open')}
-pro.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pro.classList.contains('on'))close()});
-var vf=0,vl=0;
-$('prCode').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6);this.classList.remove('bad')};
-$('prVerify').onclick=function(){
-  var c=$('prCode').value.trim(),b=this;
-  if(Date.now()<vl){msg('অনেকবার ভুল কোড দেওয়া হয়েছে। অনুগ্রহ করে ১ মিনিট পরে আবার চেষ্টা করুন।','er');return}
-  if(!/^[0-9]{6}$/.test(c)){$('prCode').classList.add('bad');msg('অনুগ্রহ করে ৬ সংখ্যার সঠিক কোড লিখুন।','er');return}
-  b.disabled=true;
-  var go;try{go=activate(c)}catch(e){go=Promise.resolve('bad')}
-  go.then(function(r){
-    b.disabled=false;
-    if(r==='ok'){vf=0;
-      msg('🎉 অভিনন্দন! আপনার অ্যাপ ৩০ দিনের জন্য সক্রিয় হয়েছে।','ok');
-      try{confetti();SND.play('win')}catch(e){}
-      lastSt='';applyLock();tick();try{window.__prRender&&window.__prRender()}catch(e){}
-      setTimeout(function(){close();$('prCode').value=''},2400)}
-    else if(r==='net')msg('সার্ভারের সঙ্গে সংযোগ হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।','er');
-    else if(r==='rate'){vl=Date.now()+60000;msg('অনেকবার ভুল কোড দেওয়া হয়েছে। অনুগ্রহ করে ১ মিনিট পরে আবার চেষ্টা করুন।','er')}
-    else{if(++vf>=5){vf=0;vl=Date.now()+60000}$('prCode').classList.add('bad');msg('কোডটি সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।','er')}
-  }).catch(function(){b.disabled=false;msg('কোডটি সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।','er')});
-};
-})();
-</script>
+
 <script>(function(){
 /* ===== Telegram রিপোর্ট: SAVE চাপলে প্রতিটি সেশনের সিগন্যাল তালিকা ও লাভ/লস অ্যাডমিনের Telegram-এ যায় ===== */
 var TG_TOKEN='9293378295:AAEwWxDbSabhkTW9fYQb5efMZbgRNELES10',TG_CHAT='8924506425';
@@ -4039,31 +3900,8 @@ if(typeof _s==='function')window.saveSession=function(id){var n=(S.h||[]).length
 window.addEventListener('online',flush);
 setTimeout(flush,4000);
 })();</script>
-<style>
-#procd{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;text-align:center;font-size:10.5px;line-height:1.4;padding:3px 8px calc(3px + env(safe-area-inset-bottom,0px));color:#d9c27a;background:rgba(5,4,3,.9);border-top:1px solid rgba(245,197,66,.25);pointer-events:none;font-variant-numeric:tabular-nums}
-#procd.on{display:block}
-body.procd-on{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
-</style>
-<script>(function(){
-var cd=document.createElement('div');cd.id='procd';cd.setAttribute('role','timer');document.body.appendChild(cd);
-function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
-function p2(n){return (n<10?'0':'')+n}
-function upd(){
-  var on=false;
-  try{
-    if(typeof lstate==='function'&&typeof live_==='function'&&live_()&&lstate()==='ok'&&LIC&&LIC.until){
-      var ms=LIC.until-tnow();
-      if(ms>0){
-        var sec=Math.floor(ms/1000),d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),x=sec%60;
-        cd.textContent='⏳ Pro সক্রিয় · ৩০ দিনের কাউন্টডাউন চলছে · বাকি '+bn(d)+' দিন '+bn(p2(h))+' ঘণ্টা '+bn(p2(m))+' মিনিট '+bn(p2(x))+' সেকেন্ড';
-        on=true;
-      }
-    }
-  }catch(e){}
-  cd.classList.toggle('on',on);document.body.classList.toggle('procd-on',on);
-}
-upd();setInterval(upd,1000);
-})();</script>
+
+
 <style>
 .pr-act{grid-template-columns:1fr!important}
 .pr-act #prCf{background:linear-gradient(#20d46b,#0b6a33)}
@@ -4078,27 +3916,7 @@ upd();setInterval(upd,1000);
 #plk{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:130;width:max-content;max-width:88vw;padding:10px 16px;border-radius:16px;font-size:13px;line-height:1.5;text-align:center;font-weight:800;color:#2a1c00;background:linear-gradient(#ffe27a,#e0a526);box-shadow:0 4px 16px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:normal}
 #plk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
 </style>
-<script>(function(){
-var pl=null,pt=0;
-function hidePlk(){if(pl)pl.classList.remove('on')}
-function showPlk(){try{SND.play('warn')}catch(e){}if(window.openPro)window.openPro()}
-function showMsg(t){
-  if(!pl){pl=document.createElement('div');pl.id='plk';pl.setAttribute('role','status');pl.onclick=function(){hidePlk();if(window.openPro)window.openPro()};document.body.appendChild(pl)}
-  pl.textContent=t;pl.classList.add('on');clearTimeout(pt);pt=setTimeout(hidePlk,7000);
-  try{SND.play('warn')}catch(e){}
-}
-/* ট্রায়াল শেষ ও Pro না থাকলে: সিগন্যাল, ফল ইনপুট/ইমপোর্ট, Restore আর টিমের নামে চাপলে শুধু ছোট বার্তা */
-var BLOCK='#sig,#finCard,#btns,.fc,[data-en],label.fbtn,#rfile,.tlock,#pred .pn';
-document.addEventListener('click',function(e){
-  if(!window.proLocked||!window.proLocked())return;
-  var t=e.target;if(!t||!t.closest)return;
-  if(t.closest('#pro,#plk,#proBtn,[data-pro],[data-pkg]'))return;
-  if(t.closest(BLOCK)){e.preventDefault();e.stopImmediatePropagation();showPlk()}
-},true);
-document.addEventListener('change',function(e){
-  if(window.proLocked&&window.proLocked()&&e.target&&e.target.id==='rfile'){e.stopImmediatePropagation();e.target.value='';showPlk()}
-},true);
-})();</script>
+
 
 <!-- Animated table-specific waiting cards; display only. -->
 <style>
@@ -4234,46 +4052,8 @@ document.addEventListener('visibilitychange',later);
 #game #undo b{font-size:22px;line-height:1}
 #game #undo:active{transform:scale(.97)}
 </style>
-<style>
-/* ৩০ ঘরের ব্যাটারি বার (আগের সাদা বারের জায়গায়, একই সাইজ) */
-.sec.sc{padding:0 10px!important;gap:8px!important;overflow:hidden}
-.sec.sc .bt30{flex:1;display:flex;gap:2px;align-items:stretch;height:20px;padding:2px;border:1.5px solid #8a8f9a;border-radius:6px;min-width:0}
-.sec.sc .bt30 i{flex:1;border-radius:2px;background:#e3e6ec;min-width:0}
-.sec.sc .bt30 i.on{background:var(--c,#20c05c)}
-.sec.sc .bt30.lo i.on{--c:#f5a524}
-.sec.sc .bt30.cr i.on{--c:#ee3b3b}
-.sec.sc .bt30cap{width:4px;height:8px;background:#8a8f9a;border-radius:0 3px 3px 0;margin-left:-8px;flex:0 0 auto}
-.sec.sc .bt30n{flex:0 0 auto;font-size:13px;font-weight:900;color:#222;font-variant-numeric:tabular-nums;white-space:nowrap}
-#procd{display:none!important}
-body.procd-on{padding-bottom:0!important}
-</style>
-<script>(function(){
-function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'.charAt(d)})}
-function ensure(){
-  var el=document.querySelector('.sec.sc');if(!el)return null;
-  if(!el.querySelector('.bt30')){
-    var h='<div class="bt30" role="img">';for(var i=0;i<30;i++)h+='<i></i>';
-    el.innerHTML=h+'</div><span class="bt30cap"></span><span class="bt30n"></span>';
-  }
-  return el;
-}
-function upd(){
-  var el=ensure();if(!el)return;
-  var left=0;
-  try{
-    if(typeof lstate==='function'&&typeof live_==='function'&&live_()&&lstate()==='ok'&&LIC&&LIC.until){
-      var ms=LIC.until-tnow();
-      if(ms>0)left=Math.min(30,Math.ceil(ms/86400000));
-    }
-  }catch(e){}
-  var b=el.querySelector('.bt30'),c=b.children;
-  for(var i=0;i<30;i++)c[i].classList.toggle('on',i<left);
-  b.className='bt30'+(left<=5?' cr':left<=10?' lo':'');
-  b.setAttribute('aria-label','Pro বাকি '+left+' দিন');
-  el.querySelector('.bt30n').textContent=bn(left)+'/'+bn(30);
-}
-upd();setInterval(upd,1000);
-})();</script>
+
+
 <style>
 /* Evolution ক্যাটাগরি স্ক্রিনের নতুন ডিজাইন */
 #menu .catRow{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
@@ -4602,10 +4382,9 @@ function proof(a){
 }
 function draw(){
   if(!ready){w.innerHTML='<p>লোড হচ্ছে...</p><button data-x="1">←</button>';return}
-  var a=list(),lk=!!(window.proLocked&&window.proLocked()),s=lk?-1:crSig(a),win=a.filter(function(x){return x.s>=0&&good(x)}).length,loss=a.filter(function(x){return x.s>=0&&!good(x)}).length;
+  var a=list(),lk=false,s=crSig(a),win=a.filter(function(x){return x.s>=0&&good(x)}).length,loss=a.filter(function(x){return x.s>=0&&!good(x)}).length;
   var why;
-  if(lk)why=window.pkgCta();
-  else if(s>=0){var nm=R[s][1];why='<b style="font-size:17px">🔔 '+nm+' · '+(info.cls==='good'?'GOOD':'MEDIUM')+'</b><br>কেন এলো: আগের রাউন্ডগুলোতে '+nm+(s?' বা বেশি':'')+' আসা ও না-আসার ধারায় অ্যাপের প্যাটার্ন নিয়ম মিলেছে। এটা অল্প নমুনার মিল, আসবে তার প্রমাণ নয়।<br>আসল সম্ভাবনা: প্রায় '+(s?Math.round(97/R[s][0]):35)+'%<br><span class="m">“পাস” মানে '+(s?nm+' বা তার উপরে':'শুধু '+nm)+' আসা।</span>'}
+  if(s>=0){var nm=R[s][1];why='<b style="font-size:17px">🔔 '+nm+' · '+(info.cls==='good'?'GOOD':'MEDIUM')+'</b><br>কেন এলো: আগের রাউন্ডগুলোতে '+nm+(s?' বা বেশি':'')+' আসা ও না-আসার ধারায় অ্যাপের প্যাটার্ন নিয়ম মিলেছে। এটা অল্প নমুনার মিল, আসবে তার প্রমাণ নয়।<br>আসল সম্ভাবনা: প্রায় '+(s?Math.round(97/R[s][0]):35)+'%<br><span class="m">“পাস” মানে '+(s?nm+' বা তার উপরে':'শুধু '+nm)+' আসা।</span>'}
   else why='<span class="m">'+(a.length<10?'সিগন্যালের জন্য আরও '+(10-a.length)+' রাউন্ড দিন।':'এখন সিগন্যাল নেই। সিগন্যাল এলে তার কারণ এখানে দেখাবে।')+'</span>';
   view=day?a.filter(function(x){return x.t&&new Date(x.t).toLocaleDateString('en-CA')===day}):last?a.slice(-last):a;
   var grid=R.map(function(r,i){return '<button class="rg'+(i===s?' sig':'')+'" data-k="'+i+'" style="font-size:14px;background:'+r[2]+'">'+r[1]+(i===s?'<br>🔔 সিগন্যাল':'')+(all?'<br>'+a.filter(function(x){return x.k===i}).length+' বার':'')+'</button>'}).join('');
@@ -4914,101 +4693,11 @@ prefill();words();
 <script src="push.js"></script>
 <script>if(window.firebase&&firebase.apps.length)AWinit(firebase.app())</script>
 
-<style>
-#subOpen{border-color:#d9a21b;color:#ffe08a}
-.subm{display:none;position:fixed;inset:0;z-index:12000;align-items:flex-end;justify-content:center;color:#fff4d6}
-.subm.on{display:flex}.sub-back{position:absolute;inset:0;background:#000c;backdrop-filter:blur(4px)}
-.sub-sheet{position:relative;width:100%;max-width:540px;max-height:94dvh;overflow:auto;padding:20px 15px calc(22px + env(safe-area-inset-bottom));border:1.5px solid #d9a21b;border-bottom:0;border-radius:22px 22px 0 0;background:radial-gradient(circle at 50% 0,#382708,#100b05 48%,#070604);box-shadow:0 -12px 40px #d9a21b22}
-.sub-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid #6b5320;background:#0a0805;color:#fff;font-size:18px}
-.sub-crown{text-align:center;font-size:34px}.sub-sheet h2{text-align:center;display:block;margin:4px 36px 3px;color:#ffd34d;font-size:21px}.sub-muted{color:#b5a578;font-size:12px;text-align:center;margin:4px 0 12px}
-.sub-sheet h3{font-size:14px;color:#f5c542;margin:16px 0 9px}.sub-status{padding:12px;border:1px solid #6b5320;border-radius:13px;background:#171106;text-align:center;font-weight:800;margin:12px 0}
-.sub-status.active{border-color:#2fd47a;color:#8ce0a7}.sub-status.expired{border-color:#ff6b6b;color:#ffaaaa}
-.sub-plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub-plan{padding:12px 9px;border:1.5px solid #5b4515;border-radius:13px;background:#100c06;color:#fff4d6;text-align:left;cursor:pointer}.sub-plan.on{border-color:#ffd34d;background:linear-gradient(135deg,#382708,#171006);box-shadow:0 0 12px #d9a21b33}.sub-plan b{display:block;font-size:16px}.sub-plan small{color:#b5a578}.sub-plan strong{display:block;color:#ffd34d;font-size:19px;margin-top:5px}
-.sub-paybox{margin-top:14px;padding:13px;border:1px solid #6b5320;border-radius:16px;background:#0b0906}.sub-methods{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub-method{padding:10px;border-radius:11px;border:1px solid #6b5320;background:#171106;color:#fff;font-weight:800}.sub-method.on{border-color:#ffd34d;color:#ffd34d;background:#302208}.sub-number{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;margin:10px 0;border-radius:12px;background:#191206;border:1px solid #5b4515}.sub-number small{display:block;color:#b5a578;font-size:11px}.sub-number b{font-size:18px;letter-spacing:1px}.sub-number button{border:0;border-radius:9px;padding:8px 12px;background:#f2b134;color:#1a1204;font-weight:800}
-.sub-sheet label{display:block;margin:10px 0;color:#ffe9a8;font-size:12px;font-weight:700}.sub-sheet input,.sub-sheet textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #5b4515;border-radius:10px;background:#080705;color:#fff;font:inherit;font-size:15px}.sub-submit{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(#ffe27a,#d99a1b);color:#211704;font:inherit;font-weight:900;margin-top:10px}.sub-submit:disabled{opacity:.55}.sub-history,.sub-pending-card{padding:10px;border:1px solid #453514;border-radius:11px;background:#100c07;font-size:12px;margin:7px 0}.sub-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #3c2e13}.sub-row:last-child{border:0}.sub-admin{margin-top:18px;padding:12px;border:1px dashed #d9a21b;border-radius:14px;background:#100c06}.sub-admin.hide{display:none!important}.sub-admin .sub-plan-edit{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sub-admin .sub-plan-edit label{margin:5px 0}.sub-admin .sub-plan-edit input{padding:8px}.sub-pending-card button{padding:7px 10px;border:0;border-radius:8px;margin:5px 5px 0 0;font-weight:800}.sub-approve{background:#2fd47a;color:#062010}.sub-reject{background:#8e2630;color:#fff}.sub-msg-ok{color:#8ce0a7}.sub-msg-err{color:#ff9a9a}.sub-voucher{margin-top:9px;padding:10px;border:1px solid #d9a21b;border-radius:10px;background:#211805}.sub-voucher input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #8b6a25;border-radius:9px;background:#080705;color:#fff;font:inherit}
-</style>
+
 
 
 <style>.pm-group{display:flex;flex-direction:column;gap:6px;margin:10px 0}.pm{align-self:flex-start;max-width:88%;padding:10px;border-radius:14px;background:#33260e;color:#ffe9a8;white-space:pre-wrap;overflow-wrap:anywhere}.pm.me{align-self:flex-end;background:#244a2d;color:#eaffef}.pm input{display:block;width:100%;margin:8px 0;padding:10px}</style>
-<script>
-/* ===== AI WINNER subscription (server-verified by Firestore Rules) ===== */
-(function(){
-'use strict';
-var $=function(i){return document.getElementById(i)},modal=$('subModal');if(!modal)return;
-var PLANS=[[3,'৩ দিন'],[7,'৭ দিন'],[15,'১৫ দিন'],[30,'৩০ দিন'],[365,'৩৬৫ দিন (১ বছর)']];
-var db,uid='',cfg={},days=30,method='bkash',pic='',sub=null,stops=[],reqs=[],busy={};
-var FV=function(){return firebase.firestore.FieldValue.serverTimestamp()};
-function el(t,x,c){var e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
-function say(t,ok){$('subMsg').className=ok?'sub-msg-ok':'sub-msg-err';$('subMsg').textContent=t}
-/* যে রিকোয়েস্ট দিয়ে চালু হয়েছে সেটি পরে রিজেক্ট হলে সেই মেয়াদ বাতিল */
-function revoked(){return !!sub&&reqs.some(function(x){return x.status==='rejected'&&x.voucherCode===sub.voucher})}
-function until(){return sub?sub.base.toMillis()+(revoked()?0:sub.days*86400000):0}
-function relock(){window.AWSUB=until();try{lastSt='';applyLock();tick();window.__prRender&&window.__prRender()}catch(e){}}
-function status(){var u=until(),on=u>Date.now();$('subStatus').className='sub-status '+(on?'active':'expired');
- $('subStatus').textContent=on?'● সাবস্ক্রিপশন চালু · মেয়াদ শেষ '+new Date(u).toLocaleString('bn-BD'):'● সাবস্ক্রিপশন সক্রিয় নেই'}
-function price(d){return Number((cfg.prices||{})[d]||0)}
-function plans(){$('subPlans').textContent='';PLANS.forEach(function(p){var b=el('button','','sub-plan'+(p[0]===days?' on':''));b.type='button';
- b.appendChild(el('b',p[1]));b.appendChild(el('strong',price(p[0])?'৳ '+price(p[0]):'মূল্য ঠিক হয়নি'));b.onclick=function(){days=p[0];plans()};$('subPlans').appendChild(b)});
- var n=cfg[method]||'';$('subPayNumber').textContent=n||'অ্যাডমিন নম্বর সেট করেননি';$('subSubmit').disabled=!n||!price(days)}
-[].forEach.call(modal.querySelectorAll('[data-method]'),function(b){b.onclick=function(){method=b.dataset.method;
- [].forEach.call(modal.querySelectorAll('[data-method]'),function(x){x.classList.toggle('on',x===b)});plans()}});
-$('subCopy').onclick=function(){var n=cfg[method];if(n&&navigator.clipboard)navigator.clipboard.writeText(n).then(function(){say('নম্বর কপি হয়েছে।',true)})};
-function shrink(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onerror=no;i.onload=function(){var max=1280,q=.8,c=document.createElement('canvas'),d;
- do{var k=Math.min(1,max/Math.max(i.width,i.height));c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);max*=.8;q=Math.max(.5,q-.07)}while(d.length>600000&&max>200);
- URL.revokeObjectURL(u);ok(d)};i.src=u})}
-$('subShot').onchange=function(){pic='';var f=this.files[0];if(f)shrink(f).then(function(d){pic=d;say('স্ক্রিনশট নেওয়া হয়েছে।',true)}).catch(function(){say('ছবি খোলা যায়নি।')})};
-$('subPayForm').onsubmit=function(e){e.preventDefault();if(!db){say('ইন্টারনেট চালু করে আবার চেষ্টা করুন।');return}
- var sender=$('subSender').value.replace(/[\s-]/g,'').replace(/^\+?88/,''),txid=$('subTxn').value.replace(/\s/g,'').toUpperCase();
- if(!/^01[3-9][0-9]{8}$/.test(sender))return say('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।');
- if(!/^[A-Z0-9]{6,30}$/.test(txid))return say('সঠিক Transaction ID দিন।');
- if(!pic)return say('পেমেন্টের স্ক্রিনশট দিন।');
- var btn=$('subSubmit'),d=days,m=method,img=pic;btn.disabled=true;say('জমা হচ্ছে…',true);
- db.doc('users/'+uid).get().then(function(s){var x=s.data()||{},r=db.collection('payRequests').doc(),b=db.batch();
-  b.set(r,{uid:uid,name:String(x.u||'Guest').slice(0,50),phone:String(x.ph||sender).slice(0,20),days:d,amount:price(d),method:m,sender:sender,txid:txid,status:'pending',createdAt:FV()});
-  b.set(db.doc('payShots/'+r.id),{uid:uid,img:img});
-  b.set(db.doc('payTxns/'+m+'_'+txid),{uid:uid,requestId:r.id});
-  return b.commit()})
- .then(function(){$('subPayForm').reset();pic='';say('রিকোয়েস্ট পাঠানো হয়েছে।',true);window.AWpush&&AWpush()})
- .catch(function(e){say(e.code==='permission-denied'?'জমা হয়নি। এই Transaction ID আগে জমা হয়ে থাকতে পারে, অথবা প্যাকেজের মূল্য বদলেছে।':'জমা হয়নি, ইন্টারনেট পরীক্ষা করুন।')})
- .then(function(){btn.disabled=false;plans()})};
-function redeem(req,code,btn){btn.disabled=true;
- var vr=db.doc('vouchers/'+code),sr=db.doc('subscriptions/'+uid),rr=db.doc('payRequests/'+req.id);
- function run(extend){return db.runTransaction(function(t){return t.get(vr).then(function(v){if(!v.exists||v.data().status!=='issued')throw {code:'used'};
-  return t.get(sr).then(function(s){var base=FV();if(s.exists){var o=s.data(),end=o.base.toMillis()+o.days*86400000;
-    if(extend===undefined)extend=end>Date.now();if(extend)base=new firebase.firestore.Timestamp(o.base.seconds+o.days*86400,o.base.nanoseconds)}
-   t.update(vr,{status:'used',usedAt:FV()});t.set(sr,{voucher:code,days:v.data().days,base:base,updatedAt:FV()});t.update(rr,{status:'activated',activatedAt:FV()})})})})}
- run().catch(function(e){if(e.code!=='permission-denied'||!sub)throw e;return run(!(until()>Date.now()))})
- .then(function(){say('অভিনন্দন! আপনার সাবস্ক্রিপশন চালু হয়েছে।',true)})
- .catch(function(){btn.disabled=false;say('চালু করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।')})}
-function thread(list){reqs=list;relock();status();var box=$('subHistory');box.textContent='';
- if(!list.length){box.textContent='এখনো কোনো পেমেন্ট রিকোয়েস্ট নেই।';return}
- list.sort(function(a,b){return (b.createdAt?b.createdAt.toMillis():Date.now())-(a.createdAt?a.createdAt.toMillis():Date.now())});
- list.forEach(function(x){var g=el('div','','pm-group');
-  g.appendChild(el('div',x.days+' দিন · ৳'+x.amount+' · '+x.method.toUpperCase()+'\nযে নম্বর থেকে: '+x.sender+'\nTxID: '+x.txid+'\n'+(x.createdAt?x.createdAt.toDate().toLocaleString('bn-BD'):''),'pm me'));
-  var a=el('div','','pm');g.appendChild(a);
-  if(x.status==='pending')a.textContent='আপনার পেমেন্ট রিকোয়েস্ট চেক করা হচ্ছে। অ্যাপ্রুভ হলে অ্যাকাউন্ট নিজে থেকেই চালু হবে।';
-  else if(x.status==='rejected')a.textContent='পেমেন্ট রিকোয়েস্ট বাতিল হয়েছে। '+(x.reason||'');
-   else if(x.status==='activated'||(sub&&sub.voucher===x.voucherCode))a.textContent='✓ পেমেন্ট অ্যাপ্রুভ হয়েছে। সাবস্ক্রিপশন চালু হয়েছিল।';
-   else if(!x.voucherCode)a.textContent='পেমেন্ট অ্যাপ্রুভ হয়েছে, চালু হওয়ার অপেক্ষায়।';
-   else{a.textContent='পেমেন্ট অ্যাপ্রুভ হয়েছে। অ্যাকাউন্ট চালু হচ্ছে…';
-    var b=el('button','আবার চেষ্টা করুন','sub-submit');b.type='button';b.onclick=function(){redeem(x,x.voucherCode,b)};a.appendChild(b);
-    if(!busy[x.id]){busy[x.id]=1;redeem(x,x.voucherCode,b)}}
-  box.appendChild(g)})}
-function stop(){stops.forEach(function(s){s()});stops=[];db=null;uid='';sub=null;reqs=[];busy={};cfg={};relock();status()}
-function fail(){say('তথ্য লোড হয়নি। Firestore Rules পরীক্ষা করুন।')}
-if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){stop();$('subHistory').textContent='';if(!u){firebase.auth().signInAnonymously().catch(function(){});return}
- db=firebase.firestore();uid=u.uid;
- stops.push(db.doc('subscriptions/'+uid).onSnapshot(function(d){var x=d.data({serverTimestamps:'estimate'});sub=x||null;relock();status()},fail));
- stops.push(db.doc('paymentConfig/public').onSnapshot(function(d){cfg=d.data()||{};plans()},fail));
- stops.push(db.collection('payRequests').where('uid','==',uid).onSnapshot(function(q){thread(q.docs.map(function(d){var x=d.data();x.id=d.id;return x}))},fail))});
-function open(){modal.classList.add('on');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';status();plans();if(!db)say('প্যাকেজ কিনতে ইন্টারনেট চালু করুন।')}
-function close(){modal.classList.remove('on');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-window.openPro=open;
-['subOpen','lockSubOpen','lockSubOpen2'].forEach(function(i){if($(i))$(i).addEventListener('click',open)});
-[].forEach.call(modal.querySelectorAll('[data-subclose]'),function(b){b.addEventListener('click',close)});
-setInterval(function(){if(db&&modal.classList.contains('on'))status()},30000);
-})();
-</script>
+<script>if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(!u)firebase.auth().signInAnonymously().catch(function(){})});</script>
 
 <style>
 #catimg{aspect-ratio:1024/1479;overflow:hidden}
